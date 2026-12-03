@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#141a2e" />
+<meta name="description" content="Kira, fatura ve aboneliklerini tek yerden takip et. Ayın kaçında ödeneceğini gör, yaklaşınca uyarı al, ay sonu ne kadar harcadığını bil. İnternetsiz çalışır." />
+<title>Ödeme Takvimi · Aylık Harcama ve Abonelik Takibi</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Ödeme Takvimi" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="uygulama">
+
+  <header class="ust-bar">
+    <div class="marka">
+      <svg class="marka-isaret" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="5" width="28" height="25" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M2 12h28" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M10 2v6M22 2v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="16" cy="21" r="3.2" fill="currentColor"/>
+      </svg>
+      <div class="marka-yazi">
+        <strong>Ödeme Takvimi</strong>
+        <span id="ustAltYazi">Bu ay</span>
+      </div>
+    </div>
+    <button type="button" class="dugme dugme-birincil dugme-kucuk" id="ekleUst">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      <span>Ekle</span>
+    </button>
+  </header>
+
+  <main class="icerik" id="icerik">
+
+    <!-- ÖZET -->
+    <section class="ozet" aria-labelledby="ozetBaslik">
+      <h1 class="gizli-baslik" id="ozetBaslik">Özet</h1>
+
+      <div class="ozet-kart">
+        <div class="ozet-ust">
+          <button type="button" class="ay-gez" id="oncekiAy" aria-label="Önceki ay">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="ozet-ay" id="ozetAy">—</span>
+          <button type="button" class="ay-gez" id="sonrakiAy" aria-label="Sonraki ay">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+
+        <p class="ozet-etiket">Bu ay toplam harcama</p>
+        <p class="ozet-tutar" id="ozetTutar">0,00 ₺</p>
+        <p class="ozet-alt" id="ozetAlt"></p>
+
+        <div class="ozet-serit">
+          <div class="serit-parca"><span class="serit-etiket">Ödenen</span><strong id="ozetOdenen">0,00 ₺</strong></div>
+          <div class="serit-parca"><span class="serit-etiket">Kalan</span><strong id="ozetKalan">0,00 ₺</strong></div>
+          <div class="serit-parca"><span class="serit-etiket">Ödeme sayısı</span><strong id="ozetAdet">0</strong></div>
+        </div>
+
+        <div class="ilerleme" role="img" aria-labelledby="ilerlemeYazi">
+          <div class="ilerleme-dolu" id="ilerlemeDolu"></div>
+        </div>
+        <p class="ilerleme-yazi" id="ilerlemeYazi">Bu ay ödenecek bir şey yok.</p>
+      </div>
+
+      <button type="button" class="uyari-kart" id="uyariKart" hidden></button>
+    </section>
+
+    <!-- SEKMELER -->
+    <nav class="sekmeler" role="tablist" aria-label="Görünüm seçimi">
+      <button type="button" role="tab" class="sekme sekme-aktif" data-gorunum="takvim" aria-selected="true">Takvim</button>
+      <button type="button" role="tab" class="sekme" data-gorunum="liste" aria-selected="false">Liste</button>
+      <button type="button" role="tab" class="sekme" data-gorunum="ozet" aria-selected="false">Dağılım</button>
+    </nav>
+
+    <!-- TAKVİM -->
+    <section class="panel" id="panelTakvim" role="tabpanel" aria-labelledby="takvimBaslik">
+      <h2 class="gizli-baslik" id="takvimBaslik">Aylık ödeme takvimi</h2>
+      <div class="takvim-baslik">
+        <span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span>
+      </div>
+      <div class="takvim" id="takvim"></div>
+      <div class="takvim-alt" id="gunDetay" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- LİSTE -->
+    <section class="panel" id="panelListe" role="tabpanel" aria-labelledby="listeBaslik" hidden>
+      <h2 class="panel-baslik" id="listeBaslik">Ödemeler</h2>
+      <div class="liste" id="liste"></div>
+    </section>
+
+    <!-- DAĞILIM -->
+    <section class="panel" id="panelOzet" role="tabpanel" aria-labelledby="dagitimBaslik" hidden>
+      <h2 class="panel-baslik" id="dagitimBaslik">Kategori dağılımı</h2>
+      <div class="dagitim" id="dagitim"></div>
+
+      <h2 class="panel-baslik panel-baslik-ikinci">Aylık düzenli giderler</h2>
+      <p class="ipucu" id="duzenliIpucu">Her ay otomatik tekrarlanan ödemelerin toplam yükü.</p>
+      <div class="duzenli" id="duzenli"></div>
+    </section>
+
+  </main>
+
+  <nav class="alt-bar" aria-label="Sayfa gezinme">
+    <div class="alt-bar-ic">
+      <button type="button" class="alt-dugme" id="altEkle">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>Ödeme ekle</span>
+      </button>
+      <button type="button" class="alt-dugme" id="altBildirim">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon" id="bildirimIkon"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="altBildirimYazi">Hatırlatıcı</span>
+      </button>
+    </div>
+  </nav>
+
+</div>
+
+<!-- ÖDEME EKLEME / DÜZENLEME KARTI -->
+<div class="perde" id="perde" hidden>
+  <div class="kart" role="dialog" aria-modal="true" aria-labelledby="kartBaslik" id="kart">
+    <div class="kart-tutamac" aria-hidden="true"></div>
+    <div class="kart-ust">
+      <h2 class="kart-baslik" id="kartBaslik">Ödeme ekle</h2>
+      <button type="button" class="kapat" id="kartKapat" aria-label="Kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ikon"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <form id="odemeForm" novalidate>
+      <label class="alan">
+        <span class="alan-etiket">Ad</span>
+        <input type="text" id="alanAd" name="ad" maxlength="40" placeholder="Örn. Netflix, Kira, Elektrik" autocomplete="off" required />
+      </label>
+
+      <div class="alan">
+        <span class="alan-etiket">Kategori</span>
+        <div class="kategori-sec" id="kategoriSec" role="radiogroup" aria-label="Kategori"></div>
+      </div>
+
+      <label class="alan">
+        <span class="alan-etiket">Tutar</span>
+        <span class="tutar-girdi">
+          <input type="text" id="alanTutar" name="tutar" inputmode="decimal" placeholder="0,00" autocomplete="off" required />
+          <span class="tutar-birim">₺</span>
+        </span>
+      </label>
+
+      <label class="alan">
+        <span class="alan-etiket">Her ayın kaçında ödenir</span>
+        <select id="alanGun" name="gun"></select>
+      </label>
+
+      <div class="alan">
+        <span class="alan-etiket">Tekrar</span>
+        <div class="secim-satir" id="tekrarSec" role="radiogroup" aria-label="Tekrar sıklığı">
+          <button type="button" class="secim secim-aktif" data-tekrar="aylik" role="radio" aria-checked="true">Her ay</button>
+          <button type="button" class="secim" data-tekrar="yillik" role="radio" aria-checked="false">Yılda bir</button>
+          <button type="button" class="secim" data-tekrar="tek" role="radio" aria-checked="false">Tek seferlik</button>
+        </div>
+      </div>
+
+      <label class="alan" id="yilAyAlani" hidden>
+        <span class="alan-etiket">Hangi ay (yılda bir / tek seferlik)</span>
+        <select id="alanYilAy" name="yilAy"></select>
+      </label>
+
+      <label class="alan">
+        <span class="alan-etiket">Not <span class="alan-ek">(isteğe bağlı)</span></span>
+        <input type="text" id="alanNot" name="not" maxlength="80" placeholder="Örn. aile paketi, otomatik ödeme" autocomplete="off" />
+      </label>
+
+      <p class="form-hata" id="formHata" role="alert" hidden></p>
+
+      <div class="kart-butonlar">
+        <button type="submit" class="dugme dugme-birincil" id="kaydetDugme">Kaydet</button>
+        <button type="button" class="dugme dugme-tehlike" id="silDugme" hidden>Sil</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ONAY KARTI -->
+<div class="perde" id="onayPerde" hidden>
+  <div class="onay-kart" role="dialog" aria-modal="true" aria-labelledby="onayBaslik">
+    <h2 class="onay-baslik" id="onayBaslik">Emin misin?</h2>
+    <p class="onay-metin" id="onayMetin"></p>
+    <div class="onay-butonlar">
+      <button type="button" class="dugme dugme-sade" id="onayVazgec">Vazgeç</button>
+      <button type="button" class="dugme dugme-tehlike" id="onayTamam">Sil</button>
+    </div>
+  </div>
+</div>
+
+<div class="bildirim-katlari" id="bildirimKat" aria-live="polite"></div>
+
+<script src="uygulama.js"></script>
+</body>
+</html>

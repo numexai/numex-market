@@ -1,6 +1,6 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **105 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **107 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
@@ -104,7 +104,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 |---|---|
 | [**İnsan Vücudu — Sinir ve Dolaşım Laboratuvarı**](human-body-lab/) | Tarayıcıda çalışan, canlı verilerle tepki veren interaktif insan vücudu simülasyonu — kalp ritmi, kan akışı, sinir yolları. (Node/Express) |
 
-## 📦 Diğer (42)
+## 📦 Diğer (44)
 
 | Uygulama | Ne yapar |
 |---|---|
@@ -113,6 +113,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Akıllı Kesim ve Fire Optimizasyonu**](testdusunce/) | Levha (stok) ve parça listesinden **gerçek, deterministik bir 2B yerleşim** üreten |
 | [**Akıllı Konteyner Terminali**](akilli-konteyner-terminali/) | Türkçe, tek klasörde çalışan, etkileşimli liman operasyon ve konteyner yerleştirme simülatörü. |
 | [**ana okulu wep sitesi**](sdasdasdasdasdasd/) | Rengârenk, hareketli ve oynanabilir bir anaokulu tanıtım sitesi. Okul yönetim sistemi değildir; kayıt, ödeme, veli paneli veya veritabanı yoktur. Çocuklardan kişisel bilgi toplanmaz. |
+| [**aylık harcamalarım**](yeni-klasor-30/) | Kira, fatura ve abonelikleri tek yerden takip eden, **internetsiz çalışan** mobil uygulama. |
 | [**baglantiSuresiAyarla**](testkosu/) |  |
 | [**Çılgın Makineler Atölyesi**](mutluluk/) | Tarayıcıda çalışan, gerçek zamanlı fizik simülasyonuna dayalı Rube Goldberg makine atölyesi. |
 | [**çizgi roman yapımı**](cizgi-roman/) |  |
@@ -123,6 +124,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**KAYIP ESER DOSYASI**](kayip-eser-dosyasi/) | Sarnıç Müzesi'nin Doğu Salonu'ndan çalınan **Yıldız Küresi** vakasını çözdüğün, tarayıcıda oynanan tek kişilik dedektiflik oyunu. Kurulum, derleme ve sunucu gerekmez. |
 | [**kuaför randevu**](testyeniiii/) | Kuaför randevu uygulaması - 15 dakikalık dilimlerle, çakışma korumalı; Node sunucu + tek sayfa arayüz |
 | [**Lazer Kesim Tasarım Stüdyosu**](lazer-kesim-tasarim-studyosu/) |  |
+| [**market listesi**](yeni-klasor-31/) | İstek: vde her hafta ne pişireceğimize karar veremiyoruz, markete de hep bir şey unutuyoruz. Bana bir uygulama yap: haftanın günlerine yemek yazayım, her yemeğin malzemelerini gireyim, hafta bitince bana tek bir market listesi çıkarsın; aynı malzemeler birleşsin, aldıklarımı işaretleyebileyim. Telef |
 | [**mektup**](mektup/) |  |
 | [**motifler**](testanadolu/) |  |
 | [**numex Abonelik, Fatura ve Düzenli Ödeme Dedektifi**](numex-abonelik-fatura-ve-duzenli-odeme-dedektifi/) | "Neye ne kadar ödüyorum?" sorusunu tek ekranda cevaplayan, **tamamen yerel** çalışan Türkçe kişisel gider farkındalık uygulaması. |
