@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aidat Takip</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- GİRİŞ -->
+<section id="giris" class="ekran">
+  <div class="giris-kart">
+    <div class="logo">A</div>
+    <h1>Aidat Takip</h1>
+    <p class="alt">Apartmanımızın ortak hesabı</p>
+
+    <div class="sekme-grubu">
+      <button class="sekme aktif" data-rol="daire">Daire sakini</button>
+      <button class="sekme" data-rol="yonetici">Yönetici</button>
+    </div>
+
+    <form id="girisForm" autocomplete="on">
+      <label id="daireAlani">Daire numarası
+        <input type="text" id="daireNo" inputmode="numeric" placeholder="Örn. 7" autocomplete="username">
+      </label>
+      <label>Şifre
+        <input type="password" id="sifre" placeholder="Şifreniz" autocomplete="current-password" required>
+      </label>
+      <div class="hata" id="girisHata" hidden></div>
+      <button type="submit" class="btn birincil genis">Giriş yap</button>
+    </form>
+    <p class="ipucu">Şifrenizi bilmiyorsanız yöneticiye sorun.</p>
+  </div>
+</section>
+
+<!-- DAİRE EKRANI -->
+<section id="daireEkrani" class="ekran" hidden>
+  <header class="ust">
+    <div>
+      <strong id="daireBaslik">Daire</strong>
+      <span class="alt-bilgi" id="yilSeciciAlan"></span>
+    </div>
+    <button class="btn hayalet kucuk" id="cikisBtn">Çıkış</button>
+  </header>
+
+  <main class="icerik">
+    <div class="kart borc-karti">
+      <div>
+        <span class="etiket">Ödenmesi gereken</span>
+        <div class="buyuk" id="dbBorc">0 TL</div>
+        <span class="kucuk-bilgi" id="dbGecikmeBilgi"></span>
+      </div>
+      <div class="mini-kutular">
+        <div><span class="etiket">Ödenen</span><strong id="dbOdenen">0 TL</strong></div>
+        <div><span class="etiket">Aylık aidat</span><strong id="dbAidat">750 TL</strong></div>
+      </div>
+    </div>
+
+    <h2>Aylar</h2>
+    <div class="ay-liste" id="dbAylar"></div>
+
+    <h2>Apartman giderleri</h2>
+    <p class="kucuk-bilgi">Ortak alanlara harcanan tutarlar — herkese bilgi amaçlı gösterilir.</p>
+    <div class="kart tablo-kart">
+      <table class="tablo" id="dbGiderler">
+        <thead><tr><th>Ay</th><th>Kalem</th><th class="sag">Tutar</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td colspan="2">Toplam</td><td class="sag" id="dbGiderToplam">0 TL</td></tr></tfoot>
+      </table>
+    </div>
+
+    <details class="kart sifre-kart">
+      <summary>Şifremi değiştir</summary>
+      <form id="daireSifreForm">
+        <label>Mevcut şifre<input type="password" id="dMevcut"></label>
+        <label>Yeni şifre<input type="password" id="dYeni" minlength="6"></label>
+        <button class="btn birincil" type="submit">Kaydet</button>
+      </form>
+    </details>
+  </main>
+</section>
+
+<!-- YÖNETİCİ EKRANI -->
+<section id="yoneticiEkrani" class="ekran" hidden>
+  <header class="ust">
+    <div>
+      <strong>Yönetici paneli</strong>
+      <span class="alt-bilgi">
+        <select id="yilSecimY" class="yil-secim"></select>
+      </span>
+    </div>
+    <button class="btn hayalet kucuk" id="cikisBtnY">Çıkış</button>
+  </header>
+
+  <nav class="ust-sekmeler">
+    <button class="ust-sekme aktif" data-gorunum="ozet">Yıl özeti</button>
+    <button class="ust-sekme" data-gorunum="daireler">Daireler</button>
+    <button class="ust-sekme" data-gorunum="odeme">Ödeme gir</button>
+    <button class="ust-sekme" data-gorunum="gider">Giderler</button>
+    <button class="ust-sekme" data-gorunum="ayar">Ayarlar</button>
+  </nav>
+
+  <main class="icerik">
+    <!-- YIL ÖZETİ -->
+    <div class="gorunum" id="g-ozet">
+      <div class="ozet-kutular" id="ozetKutular"></div>
+
+      <div class="kart tablo-kart">
+        <h2>Aylık toplam</h2>
+        <table class="tablo" id="aylikTablo">
+          <thead><tr><th>Ay</th><th class="sag">Toplanan</th><th class="sag">Harcanan</th><th class="sag">Fark</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="ikili">
+        <div class="kart">
+          <h2>Gider dağılımı</h2>
+          <div id="kategoriListe"></div>
+        </div>
+        <div class="kart">
+          <h2>Gecikenler</h2>
+          <div id="gecikenListe"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAİRELER -->
+    <div class="gorunum" id="g-daireler" hidden>
+      <p class="kucuk-bilgi">Bir dairenin adını/şifresini düzenlemek için satıra dokunun.</p>
+      <div class="kart tablo-kart">
+        <table class="tablo" id="daireTablo">
+          <thead><tr><th>No</th><th>İsim</th><th class="sag">Ödenen ay</th><th class="sag">Borç</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="kart" id="daireDuzenleKart" hidden>
+        <h2><span id="ddBaslik">Daire düzenle</span></h2>
+        <form id="daireDuzenleForm" class="form-satir">
+          <label>Daire no<input type="text" id="ddNo" disabled></label>
+          <label>Sakin adı<input type="text" id="ddSakin" placeholder="Örn. Ayşe Yılmaz"></label>
+          <label>Yeni şifre<input type="text" id="ddSifre" placeholder="Boş bırakırsanız değişmez"></label>
+          <button class="btn birincil" type="submit">Kaydet</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ÖDEME GİR -->
+    <div class="gorunum" id="g-odeme" hidden>
+      <div class="kart">
+        <h2>Ödeme gir</h2>
+        <form id="odemeForm" class="form-izgara">
+          <label>Daire
+            <select id="oDaire" required></select>
+          </label>
+          <label>Ay
+            <select id="oAy" required></select>
+          </label>
+          <label>Tutar (TL)
+            <input type="number" id="oTutar" value="750" min="0" step="0.01">
+          </label>
+          <label>Tarih
+            <input type="date" id="oTarih">
+          </label>
+          <label class="genis-alan">Not (isteğe bağlı)
+            <input type="text" id="oNot" placeholder="Örn. banka havalesi">
+          </label>
+          <button class="btn birincil" type="submit">Ödemeyi kaydet</button>
+        </form>
+      </div>
+
+      <div class="kart tablo-kart">
+        <h2>Bu yılın ödemeleri</h2>
+        <table class="tablo" id="odemeTablo">
+          <thead><tr><th>Daire</th><th>Ay</th><th class="sag">Tutar</th><th>Tarih</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GİDERLER -->
+    <div class="gorunum" id="g-gider" hidden>
+      <div class="kart">
+        <h2>Gider ekle</h2>
+        <form id="giderForm" class="form-izgara">
+          <label>Ay
+            <select id="gAy" required></select>
+          </label>
+          <label>Kategori
+            <select id="gKategori">
+              <option>Asansör bakımı</option>
+              <option>Temizlik</option>
+              <option>Elektrik</option>
+              <option>Su</option>
+              <option>Doğalgaz / kalorifer</option>
+              <option>Kapıcı / personel</option>
+              <option>Bakım ve onarım</option>
+              <option>Bahçe</option>
+              <option>Sigorta / vergi</option>
+              <option>Diğer</option>
+            </select>
+          </label>
+          <label>Tutar (TL)
+            <input type="number" id="gTutar" min="0.01" step="0.01" required>
+          </label>
+          <label>Tarih
+            <input type="date" id="gTarih">
+          </label>
+          <label class="genis-alan">Açıklama (isteğe bağlı)
+            <input type="text" id="gAciklama" placeholder="Örn. Kasım asansör bakımı">
+          </label>
+          <button class="btn birincil" type="submit">Gideri kaydet</button>
+        </form>
+      </div>
+
+      <div class="kart tablo-kart">
+        <h2>Bu yılın giderleri</h2>
+        <table class="tablo" id="giderTablo">
+          <thead><tr><th>Ay</th><th>Kategori</th><th>Açıklama</th><th class="sag">Tutar</th><th></th></tr></thead>
+          <tbody></tbody>
+          <tfoot><tr><td colspan="3">Toplam</td><td class="sag" id="giderToplamT">0 TL</td><td></td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- AYARLAR -->
+    <div class="gorunum" id="g-ayar" hidden>
+      <div class="kart">
+        <h2>Aidat ayarları</h2>
+        <form id="ayarForm" class="form-izgara">
+          <label>Aylık aidat (TL)
+            <input type="number" id="aAidat" min="1" step="1">
+          </label>
+          <label>Gecikme farkı (%)
+            <input type="number" id="aOran" min="0" max="100" step="0.1">
+          </label>
+          <button class="btn birincil" type="submit">Kaydet</button>
+        </form>
+        <p class="kucuk-bilgi">Aidat değişikliği bundan sonraki hesaplamalara uygulanır.</p>
+      </div>
+
+      <div class="kart">
+        <h2>Yönetici şifresi</h2>
+        <form id="yoneticiSifreForm" class="form-izgara">
+          <label>Mevcut şifre<input type="password" id="yMevcut" required></label>
+          <label>Yeni şifre<input type="password" id="yYeni" minlength="6" required></label>
+          <button class="btn birincil" type="submit">Şifreyi değiştir</button>
+        </form>
+      </div>
+
+      <div class="kart">
+        <h2>Yedek al</h2>
+        <p class="kucuk-bilgi">Tüm veriler sunucudaki <code>veri/aidat.db</code> dosyasında tutulur. Düzenli yedek almanız önerilir.</p>
+        <a class="btn" href="/api/yonetici/yedek">Veritabanı yedeğini indir</a>
+      </div>
+    </div>
+  </main>
+</section>
+
+<div id="bildirim" class="bildirim" hidden></div>
+
+<script src="uygulama.js"></script>
+</body>
+</html>

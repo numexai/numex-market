@@ -1,24 +1,31 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **107 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **108 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
 **Etiketler:** `açık kaynak` · `türkçe` · `yapay zeka ile yapıldı` · `open source` · `javascript` · `ai generated` · `numex ai` · `html5` · `web apps` · `free apps`
 
-## 🎮 Oyunlar (7)
+## 🎮 Oyunlar (14)
 
 | Uygulama | Ne yapar |
 |---|---|
 | [**Hız Yarışı**](hiz-yarisi/) | PWA destekli tarayıcı yarış oyunu — skor tablosu ve mobil dokunmatik kontroller. |
 | [**Işın İzleyici 3D Labirent**](raycaster-3d/) | Saf JavaScript ile yazılmış DOOM-vari 3D raycasting oyun motoru — duvarlar, dokular ve akıcı hareket. |
+| [**Kayıp Eser Dosyası — Sarnıç Müzesi**](kayip-eser-dosyasi/) | Sarnıç Müzesi'nden çalınan Yıldız Küresi vakasını çözdüğün tek kişilik dedektiflik oyunu: delil masası, mantar pano, tanıklar ve zaman çizelgesi. |
 | [**Numex Candy**](numex-candy/) | Candy Crush tarzı, bölümlü şeker eşleştirme oyunu. Numex AI tarafından geliştirildi. |
+| [**Numex Contraption Lab — Çılgın Makineler Atölyesi**](mutluluk/) | Gerçek zamanlı fizik motoruyla zincirleme makineler kur: parçaları yerleştir, zili çaldır, bölümleri geç ya da serbest atölyede kendi makineni yap. |
+| [**Numex İpek Yolu — Ticaret İmparatorluğu**](ipek-yolu/) | İpek Yolu'nda kervan ticareti oyunu: akçe sermayesiyle şehirler arasında mal al-sat, pazarın nabzını izle, ticaret ağını büyüt. |
+| [**Numex Kozmik Çekirdek**](zsdsdfsdf/) | Çekirdeğe tıkla, enerjisi dışa taşsın: tarayıcıda küçük, etkileşimli bir kozmik animasyon. |
+| [**Numex Little Planet — Küçük Gezegenini Tasarla**](numex-renkli-dunyam/) | Dönen minyatür bir gezegen tasarla: nesneleri yerleştir, gece-gündüz değiştir, kaydet ya da PNG olarak indir. |
+| [**Numex Minyatür Dünya**](numex-minyatur-dunya/) | Masanın üstünde kendi 3B minyatür dioramanı kur: 29 nesne, canlı tren, akan su, gündüz-gece, yağmur ve kar. |
+| [**Numex Paper World — Kâğıt Dünyası Stüdyosu**](numex-rengareng-neseli/) | Kâğıttan sahneni kur: 26 nesneyi kes, boya ve yerleştir; gökyüzü ve zemin renklerini seç, PNG ya da SVG olarak indir. |
 | [**Okey — Türk Klasik Okey**](okey-turk-klasik/) | Klasik Türk Okey oyunu — taş dizme, atma/çekme, oyun mantığı. |
 | [**Pişti — Gerçek Kart Oyunu**](pisti-kart-oyunu/) | Türk Pişti kart oyunu — gerçek kurallar, yapay zekâ rakipler, görsel kart masası. TypeScript + Vite; oyun motoru 91 testle doğrulanmış. |
 | [**Ritim Avcısı**](cyberbeats/) | Tarayıcıda çalışan ritim tabanlı müzik oyunu — klavye ile notaları yakala. |
 | [**Süper Racing — Araba Yarışı**](super-racing-yaris/) | Tarayıcıda araba yarışı — garaj mağazası ve araç yükseltmeleri. |
 
-## 🧪 Simülasyon (18)
+## 🧪 Simülasyon (25)
 
 | Uygulama | Ne yapar |
 |---|---|
@@ -34,10 +41,17 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Kütüphane 3D — Gezilebilir Halk Kütüphanesi**](kutuphane-3d/) | Tarayıcıda gezilebilen iki katlı halk kütüphanesi: 12 kitaplıkta 8.573 kitap, okuma salonları, danışma bankosu, bilgisayar alanı, balkonlu ikinci kat. Dış/iç kamera, WASD ile yürüyüş, gece/gündüz, kat ve çatı gizleme, kitaplığa tıklayınca kategori kartı. |
 | [**Nexus — Parçacık Akışı**](nexus-parcacik/) | İnteraktif parçacık akışı görsel deneyimi — akışkan, canlı bir parçacık simülasyonu. |
 | [**Nexus Yörüngeler**](nexus-orbits/) | İnteraktif güneş sistemi simülasyonu — gezegenlerin yörüngelerini keşfet. |
+| [**Numex Afet — Tahliye Planlama Simülatörü**](numex-tahliye-simulatoru/) | Kurgusal bir şehirde afet senaryosu: nüfusu toplanma alanlarına yerleştirir, kapalı yollara göre rotaları yeniden planlar. |
+| [**Numex Atlas — Su Şebekesi ve Kriz Simülatörü**](su-pompasi/) | Su deposu, dağıtım düğümleri ve mahallelerle şebeke kur; basıncı ve kriz senaryolarını izle, mühendislik özeti çıkar. |
+| [**Numex Liman — Akıllı Konteyner Terminali**](akilli-konteyner-terminali/) | Liman operasyonu ve konteyner yerleştirme simülatörü: vinçler, saha doluluğu, acil yük ve arıza senaryoları. |
+| [**Numex Operasyon — Akıllı Fabrika Simülasyonu**](operasyon-merkezi/) | Mini fabrika yönetim merkezi: üretim emirleri, kuyruk, stok ve maliyet; hızlandırılabilir simülasyon saatiyle canlı izlenir. |
+| [**Numex Rescue — Otonom Afet Koordinasyon Merkezi**](test125/) | Drone filosuyla arama-kurtarma simülasyonu: gelen çağrılar, yasak bölgeler, arızalar ve canlı operasyon telemetrisi. |
+| [**Numex Smart City — Trafik Komuta Merkezi**](test126/) | Gece-gündüz döngülü bir şehirde canlı trafik simülasyonu: araçlar, kazalar, ambulanslar ve kapanan yollar tek ekranda. |
 | [**Olay Ufku — Kara Delik Simülatörü**](karadelik/) | Gerçek zamanlı ışın izlemeli kara delik simülatörü: bükülen ışık, yığılma diski ve olay ufku tarayıcıda WebGL ile hesaplanır. Kütle, kamera mesafesi/eğimi, disk yarıçapı, sıcaklık ve türbülans ayarlanır; uzak gözlemci, disk yörüngesi, olay ufkuna yaklaşma ve sinematik tur hazır konumları. Kurulum gerektirmez. |
 | [**Sinir Ağı Görselleştirici**](sinir-sim/) | Sinir hücresi / ağ davranışını tarayıcıda canlandıran etkileşimli görselleştirme. |
 | [**Sky Command — Hava Trafik Kontrol Simülatörü**](hava-trafik/) | Otonom hava trafik kontrol simülatörü: canlı radarda 25 uçak, uçuş listesi ve telemetri, 3B İstanbul Havalimanı (5 pist, kuleler, terminal, apron), kriz senaryoları ve tek tıkla uygulanan çözüm önerileri. Veriler kurgusaldır; tarayıcıda, kurulum gerektirmeden çalışır. |
 | [**Uyuyan Şehir — Kendi kendine yaşayan minyatür şehir**](uyuyan-sehir/) | Kodla üretilmiş, kendi kendine yaşayan sinematik minyatür şehir: binalar, raylarda dolaşan tren, arabalar, yayalar, sokak lambaları ve saat kulesi. Gündüz, gün batımı ve gece; yağmur ve kar; binaya ya da tek pencereye tıklayıp ışığı yak-söndür; sinematik şehir turu ve ortam sesi. Tarayıcıda çalışır, kurulum gerektirmez. |
+| [**Yaşayan Mahalle**](test2655yasayan-mahelle/) | Tarayıcıda gezilebilen, kendi kendine yaşayan küçük bir Türk mahallesi: günün saatleri, yağmur, kar, sis; sokakta insanlar ve araçlar. |
 | [**Yerçekimi Laboratuvarı**](yercekimi-lab/) | Binlerce parçacıkla etkileşimli yerçekimi simülasyonu: sol tık çeker, sağ tık iter, çift tık kalıcı kütle bırakır. Çekim gücü, parçacık sayısı, iz uzunluğu ve hız ayarlanır; renk paletleri, sinematik mod ve otomatik kalite. Tarayıcıda çalışır, kurulum gerektirmez. |
 | [**Zen Bahçesi — Biraz huzur, biraz teknoloji**](zen-bahcesi/) | Açıp birkaç dakika huzurla izlemek için 3B zen bahçesi: koi balıklı gölet, ahşap köprü, taş fenerler ve rüzgârda yaprak döken kiraz ağacı; yapraklara dokunulabilir. Sabah, gün batımı ve gece atmosferleri; rüzgâr ve yaprak yoğunluğu ayarı, sinematik tur. Tarayıcıda çalışır, kurulum gerektirmez. |
 
@@ -50,10 +64,11 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Sinir Akışı**](neuralflow/) | Sinir ağı katmanlarını görsel olarak kurup eğitimi canlı izleyebildiğin etkileşimli araç. |
 | [**Yol Bulucu — Yapay Zekâ**](pathfinder-ai/) | A* ve Dijkstra yol bulma algoritmalarını canlı gösteren etkileşimli görselleştirme. |
 
-## 🛠️ Araçlar (17)
+## 🛠️ Araçlar (30)
 
 | Uygulama | Ne yapar |
 |---|---|
+| [**Aidat Takip — Apartman Yönetimi**](yeni-klasor-4/) | Apartman aidat ve gider takibi: daire sakini ve yönetici girişi, ödenen ve kalan tutarlar, ortak alan giderleri. |
 | [**Canlı Döviz**](canli-doviz/) | Döviz ve altın kurlarını takip etmek için sade bir kur panosu. |
 | [**Depo Yönetim Sistemi**](depo-yonetim/) | Ürün, stok ve depo hareketlerini tek panelden yöneten depo yönetim arayüzü. |
 | [**Envanter API Belgeleri**](envanter-dokuman/) | Bir envanter API'sinin uç noktalarını ve kullanımını anlatan interaktif belge sayfası. |
@@ -61,94 +76,75 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Hava Durumu**](hava-durumu/) | Şehir bazında hava durumunu gösteren temiz ve modern arayüz. |
 | [**İlan Platformu**](numex-ilan/) | İlan verme, arama ve listeleme özellikli örnek ilan/pazar platformu: emlak, vasıta, ikinci el ve hizmet kategorileri, filtreler, ilan detayı ve mesajlaşma. Express sunucusu; canlı demoda eklenen ilanlar 30 dakikada bir silinir. |
 | [**Kelime & Karakter Sayacı**](kelime-sayaci/) | Metnindeki kelime, karakter ve cümle sayısını anlık gösteren pratik araç. |
+| [**Kuaför Randevu Sistemi**](testyeniiii/) | 15 dakikalık dilimlerle, çakışmayı engelleyen kuaför randevu uygulaması: hizmet, çalışan ve saat seçimi; yönetici ekranında günün randevuları. |
 | [**Mahalle Fırını Sipariş Takibi**](mahalle-firini/) | Fırın için sipariş takibi: simit, poğaça, açma, ekmek; müşteri adıyla sipariş, hazır/teslim işareti, gün sonu cirosu. Veriler tarayıcıda saklanır, telefonda da rahat kullanılır. |
 | [**Nöbetçi Operasyon Merkezi**](nobetci-operasyon/) | Operasyon izleme ve nöbet yönetim paneli. |
+| [**Numex Çizgi — Akıllı Kesim ve Fire Optimizasyonu**](testdusunce/) | Levha ve parça listesinden gerçek 2B kesim yerleşimi üretir; farklı yerleşim stratejileriyle fireyi en aza indirir. |
+| [**Numex Data Detective — Verilerdeki Gizli Hatalar**](numex-data/) | İki dosyayı karşılaştırıp eksik ödeme, çift kayıt, tutar ve tarih uyuşmazlıklarını kaynak satırlarıyla bulur; banka-satış ve stok mutabakatı örnekleri. |
+| [**Numex Data Story — Verinin Hikâyesi**](numex-data-store/) | CSV/XLSX dosyanı yükle; veri kalitesini denetle, sürükle-bırak rapor paneli kur, PDF ve CSV olarak çıkar. |
+| [**Numex Dijital Olay Dedektifi**](dijital-olay-dedektifi/) | Olay kayıtlarını (CSV/JSON) yükleyip analiz eden, kök nedeni araştıran ve rapor çıkaran adli analiz merkezi; tarayıcıda çalışır. |
 | [**Numex E-Ticaret — Mağaza Başlangıç İskeleti**](numex-eticaret/) | Kendi mağazanızı kurmak için açık kaynak başlangıç iskeleti: vitrin, arama ve kategori, ürün detayı, sepet, kapıda ödeme, sipariş takibi ve yönetim paneli (ürün, kategori, sipariş, satış grafiği). Node.js, Express, SQLite ve EJS ile tek komutla çalışır, ayrı veritabanı sunucusu gerekmez. Stripe bağlantısı ve imzalı webhook kodda hazırdır, kendi anahtarınızla denenmelidir; iyzico deneyseldir, henüz çalışmaz. Hazır mağaza değildir: canlı satıştan önce ödeme, güvenlik ve yasal metinler gözden geçirilmelidir. Canlı demoda ürünler temsilîdir, panel salt okunurdur (demo@ornek.com / demo1234). MIT lisanslı. |
+| [**Numex Floorplan — 2D/3D İç Mekân Planlama**](numex-floorplan/) | Evinin planını çiz, duvar, kapı ve pencere ekle, mobilya yerleştir, 3B görünümde gez; SVG/PNG çıktısı ve proje kaydı. |
 | [**Numex Görsel Dönüştürücü — PNG · JPG · WebP**](gorsel-donusturucu/) | Görselleri cihazınızdan çıkmadan PNG, JPG ve WebP'ye dönüştürün: sürükle-bırak ile çoklu dosya, kalite ayarı, saydam alanlar için arka plan rengi, yüzde/genişlik/çerçeveye göre yeniden boyutlandırma, tek tek indirme ya da hepsini ZIP. Sunucu yok, hesap yok; tamamen tarayıcıda çalışır, kurulum gerektirmez. |
 | [**Numex İşletme — Sipariş, Stok ve Risk Paneli**](numex-isletme/) | Küçük işletme için yönetim paneli: müşteri, sipariş, stok, ödeme ve teslimat. Aynı anda gelen siparişlerde çift satış ve eksi stok olmaz, ödeme sırasında sunucu çökerse açılışta kurtarılır, geciken siparişler kanıtıyla risk listesine düşer; müşteri silme gibi yıkıcı işlemler onaysız yapılmaz. Express + SQLite; canlı demoda veriler 30 dakikada bir sıfırlanır. |
 | [**Numex Kaşe Stüdyo — Lazer Markalama**](numex-kase-studyo/) | Kaşe/lazer markalama tasarım arayüzü — G-code üretimi ve baskı simülasyonu. |
+| [**Numex Kökler — Dijital Soyağacı**](soy-agaci/) | Aile tarihini kaydet: kişi ekle, akrabalık hesapla, baba ve anne kolunu süz, zaman çizelgesi ve istatistik; GEDCOM, JSON ve SVG çıktısı. |
+| [**Numex Laser Pro — Lazer Kesim Tasarım Stüdyosu**](lazer-kesim-tasarim-studyosu/) | Milimetre tabanlı vektör çizim stüdyosu: dikdörtgen, daire, çokgen, serbest çizim ve metin; SVG, DXF (R12) ve PNG çıktısı. |
+| [**Numex Nöbet — Akıllı İş ve Kaynak Planlama**](divanihumayun/) | İşleri makinelere ve sürelere göre çizelgeleyen planlama motoru: öncelik ya da erken bitirme stratejisi, makine arızası ve acil iş senaryoları. |
+| [**Numex Ödeme Dedektifi — Abonelik ve Fatura Takibi**](numex-abonelik-fatura-ve-duzenli-odeme-dedektifi/) | Neye ne kadar ödüyorsun? Abonelik, fatura ve düzenli ödemeleri takvim ve 12 aylık nakit akışıyla gösterir; tamamen cihazında çalışır. |
 | [**Numex QR Studio — QR Kod Tasarla**](qr-studio/) | Bağlantı, metin, telefon, e-posta ve Wi-Fi için QR kod tasarlayın: kare, yuvarlatılmış ve noktalı stil, iki renkli gradyan, ortaya logo (hata düzeltme otomatik H), şeffaf ya da renkli zemin, hazır şablonlar. Çıktı vektörel SVG ve en çok 4096 piksel PNG. Üretilen kodlar bağımsız bir okuyucuyla okunarak sınandı. Tamamen tarayıcıda çalışır; içerik hiçbir sunucuya gitmez, kurulum gerektirmez. |
+| [**Ödeme Takvimi — Aylık Harcama Takibi**](yeni-klasor-30/) | Kira, fatura ve abonelikleri tek yerden takip et: ödeme günlerini takvimde gör, ay sonu ne kadar harcadığını bil; internetsiz çalışır. |
 | [**Randevu Sistemi**](randevu-sistemi/) | Randevu oluşturma, listeleme ve takip için sade bir randevu yönetim arayüzü. |
 | [**Resim Düzenleyici**](resim-duzenleyici/) | Tarayıcıda çalışan; kırpma, filtre ve ayarlarla fotoğraf düzenleme aracı. |
+| [**Sofra Planı — Haftalık Yemek ve Market**](yeni-klasor-31/) | Haftanın günlerine yemek yaz, malzemeleri gir; market listesi miktarlarıyla birlikte kendiliğinden toplanır. |
 | [**Yerinde Tamir Vitrini**](yerinde-tamir/) | Hizmet, süreç, şeffaf fiyat ve randevu formu içeren dark temalı tek sayfa işletme vitrini. |
 
-## ⚡ Üretkenlik (9)
+## ⚡ Üretkenlik (18)
 
 | Uygulama | Ne yapar |
 |---|---|
+| [**Anadolu Atölyesi — Geometrik Desen Stüdyosu**](testanadolu/) | Anadolu motifleriyle vektör tabanlı geometrik desen tasarımı: katmanlar, örnek kompozisyonlar, SVG ve PNG çıktısı. |
 | [**Markdown Not Defteri**](markdown-defter/) | Markdown ile yazıp anlık önizleme yapabildiğin modern not defteri. |
 | [**Nexus Komuta Merkezi**](nexus-command-center/) | Proje yönetim ve operasyon paneli: projeler, sürükle-bırak görev panosu, ekip iş yükü, geciken işler ve aktivite günlüğü; ilerleme görevlerden otomatik hesaplanır. Node/Express + JSON veri; canlı demoda veriler 30 dakikada bir sıfırlanır. |
 | [**NexusYazı**](nexusyazi/) | Word / Google Docs havasında modern kelime işlemci — zengin metin, otomatik kayıt, HTML/TXT dışa aktarma. |
+| [**Numex Dream Studio — İnteraktif Hayal Atölyesi**](interaktif-jayal-dunyasi/) | Binlerce ışık parçacığıyla kendi görsel eserini üret: galaksi, kalp, kelebek, çiçek, yıldız ya da kendi ismin. Tamamen tarayıcıda çalışır. |
+| [**Numex Flow — Görsel Otomasyon Stüdyosu**](numex-flow/) | Düğümlerle kod yazmadan otomasyon kur: koşul dalları (IF/ELSE), hesaplama, veri filtreleme ve rapor; hazır örnekler, SVG/PNG çıktısı. |
+| [**Numex Flow Engine — Akış Editörü**](testkosu/) | Düğümleri sürükleyip bağlayarak akış kurduğun görsel editör; bağlantılara süre verilir, akış çalıştırılır, kaydedilir, dışa ve içe aktarılır. |
 | [**Numex Görev Paneli**](numex-gorev-paneli/) | Görev yönetim paneli: görev ekle, durumunu değiştir, sil; yanında WebSocket ile saniyeler içinde akan canlı sistem günlüğü ve durum özeti. Python FastAPI + WebSocket; canlı demoda görevler 30 dakikada bir sıfırlanır. |
+| [**Numex Magic Letter — Sihirli Mektup Atölyesi**](mektup/) | Kendi mektubunu tasarla, zarfa koy, mumla mühürle ve sevdiğine gönder. Veriler cihazından çıkmaz. |
+| [**Numex Renk Stüdyosu — Renk ve Sanat Atölyesi**](etkilesimli-renk-ve-sanat-studyosu/) | Renk karıştırma, akıllı palet üretimi, gradyan tasarımı ve hareketli sanat modları; PNG, SVG, CSS ve JSON çıktısı. |
+| [**Numex Story Forge — Çizgi Roman Atölyesi**](cizgi-roman/) | Tarayıcıda çizgi roman stüdyosu: karakterler, mekânlar, paneller ve konuşma balonları; okuma modu, PNG ve PDF çıktısı. |
+| [**Numex Studio — Animasyon Üretim Motoru**](numex-sehir/) | Kod yazmadan animasyon üret: hareketli logo, reklam afişi gibi hazır örnekler; PNG kare ve WebM video çıktısı. |
+| [**Numex Studio X — Tasarım Editörü**](numex-studio-x/) | Tarayıcıda çalışan tasarım editörü: şablonlar, metin, başlık, görsel ve şekillerle tuvalde tasarım; PNG, SVG ve PDF olarak dışa aktarım. |
 | [**Odak Sayacı (Pomodoro)**](pomodoro/) | Pomodoro tekniğiyle odaklanmanı sağlayan sade zamanlayıcı — çalış/mola döngüsü. |
 | [**Okuma Ekranı (Prompter)**](teleprompter/) | Kamera önü için ayarlanabilir hızda akan metin sağlayan sade teleprompter uygulaması. |
 | [**PulseBoard**](pulseboard/) | Günlük görev ve alışkanlık takibi için premium kişisel çalışma paneli. Sıfır bağımlılık, veriler localStorage'da. |
 | [**PulseDesk — Destek Operasyon Merkezi**](pulsedesk-destek/) | Mini destek/ticket operasyon merkezi paneli. |
 | [**Yapılacaklar Listesi**](yapilacaklar/) | Görevlerini ekle, tamamla ve takip et — sade ve hızlı bir yapılacaklar (to-do) uygulaması. |
 
-## 🖥️ Web / OS (7)
+## 🖥️ Web / OS (14)
 
 | Uygulama | Ne yapar |
 |---|---|
+| [**Ada Lune — Piyanist Tanıtım Sitesi**](canli-piyano/) | Gece yarısı piyanisti Ada Lune için tanıtım sitesi: sahne, hikâye ve repertuvar; tuşlara dokunup çalınabilir. |
+| [**Atelier — E-Ticaret Sitesi**](eticaret/) | Ev dekorasyonu, aydınlatma ve seramik satan premium bir e-ticaret vitrini: kategoriler, sepet ve yönetim paneli; kurulum gerektirmez. |
 | [**Aura — Tarayıcı Masaüstü**](aura-os/) | Tarayıcıda çalışan tam teşekküllü web işletim sistemi — pencere yöneticisi, dosya sistemi ve gömülü uygulamalar. |
+| [**Demo E-Ticaret Mağazası**](test-eticaret-sitesi/) | Aydınlatma, seramik, tekstil ve yaşam objeleri satan, tam çalışan demo e-ticaret mağazası; sunucu ve veritabanı gerektirmez. |
 | [**Kütüphane Tanıtım Sitesi — 3D Gezintili**](kutuphane-sitesi/) | Halk kütüphanesi için tek sayfa tanıtım sitesi: gece cephe görseliyle açılış, hakkımızda, koleksiyonlar, hizmetler, çalışma saatleri ve etkinlikler. Görseller gerçek zamanlı 3D sahneden alındı; "3D Gezintiyi Başlat" düğmesi binayı tarayıcıda gezdirir. Ad, adres ve iletişim bilgileri örnektir. |
 | [**Mimarlık Ofisi Sitesi — Teknik Çizim ve 3D Villa**](mimarlik-ofisi-3d/) | Mimarlık ofisi için çok sayfalı tanıtım sitesi: projeler, AutoCAD estetiğinde teknik çizimler (plan, kesit, tesisat şemaları), hizmetler, çalışma süreci, hakkımızda ve iletişim. "3D Keşif" sayfasında modern villa tarayıcıda gezilir: çatıyı ve katları gizle/göster, gece/gündüz, malzeme değiştir. Projeler ve iletişim bilgileri temsilîdir. |
+| [**Minik Yıldızlar Anaokulu — Tanıtım Sitesi**](sdasdasdasdasdasd/) | Rengârenk, hareketli ve oynanabilir anaokulu tanıtım sitesi: hakkımızda, sınıflar, etkinlikler ve iletişim; içinde küçük bir renk oyunu. |
 | [**NovaX Akıllı Saat**](novax-saat/) | Akıllı saat konseptini tanıtan etkileşimli, animasyonlu ürün deneyimi sayfası. |
+| [**Numex Çekirdek — Tanıtım Sitesi**](numex-cekirdek/) | Numex Çekirdek'in tanıtım sitesi: katmanlar, modüller (Numex AI, CLI, Codex, SDK) ve özellikler. |
+| [**Numex Soft ID — Giriş Ekranı Tasarımı**](3d-sablon/) | Yumuşak (neumorphic) tasarımlı giriş ve kayıt ekranı şablonu; hazır demo hesabıyla denenir. |
 | [**NumexShop — E-Ticaret Vitrini**](numexshop-eticaret/) | Saf mantık e-ticaret vitrin demosu — ürün listeleme, sepet, kategori. |
+| [**Ozan Şiir Sitesi**](bana-yeni-uygulama/) | Üç boyutlu dijital şiir kitabı ve şair tanıtım sitesi: kitap, koleksiyon ve hakkında bölümleri. |
 | [**Tasarımcı Portfolyosu**](tasarimci-portfolyo/) | Grafik tasarımcı için örnek portfolyo sitesi: proje kartları ve büyük görünüm, kalıcı karanlık mod, e-posta doğrulamalı iletişim formu, mobil uyumlu. |
 | [**Zümrüt Kuyumculuk — Vitrin Sitesi**](zumrut-kuyumculuk/) | Kuyumcu/altın-döviz kurumsal vitrin sitesi — ürün galerisi, iletişim, güncel kur alanı. |
 
-## 🎓 Eğitim (1)
+## 🎓 Eğitim (3)
 
 | Uygulama | Ne yapar |
 |---|---|
 | [**İnsan Vücudu — Sinir ve Dolaşım Laboratuvarı**](human-body-lab/) | Tarayıcıda çalışan, canlı verilerle tepki veren interaktif insan vücudu simülasyonu — kalp ritmi, kan akışı, sinir yolları. (Node/Express) |
-
-## 📦 Diğer (44)
-
-| Uygulama | Ne yapar |
-|---|---|
-| [**Akıllı Elektronik Laboratuvarı**](tessdusunce2/) |  |
-| [**Akıllı iş ve kaynak planlama motoru**](divanihumayun/) |  |
-| [**Akıllı Kesim ve Fire Optimizasyonu**](testdusunce/) | Levha (stok) ve parça listesinden **gerçek, deterministik bir 2B yerleşim** üreten |
-| [**Akıllı Konteyner Terminali**](akilli-konteyner-terminali/) | Türkçe, tek klasörde çalışan, etkileşimli liman operasyon ve konteyner yerleştirme simülatörü. |
-| [**ana okulu wep sitesi**](sdasdasdasdasdasd/) | Rengârenk, hareketli ve oynanabilir bir anaokulu tanıtım sitesi. Okul yönetim sistemi değildir; kayıt, ödeme, veli paneli veya veritabanı yoktur. Çocuklardan kişisel bilgi toplanmaz. |
-| [**aylık harcamalarım**](yeni-klasor-30/) | Kira, fatura ve abonelikleri tek yerden takip eden, **internetsiz çalışan** mobil uygulama. |
-| [**baglantiSuresiAyarla**](testkosu/) |  |
-| [**Çılgın Makineler Atölyesi**](mutluluk/) | Tarayıcıda çalışan, gerçek zamanlı fizik simülasyonuna dayalı Rube Goldberg makine atölyesi. |
-| [**çizgi roman yapımı**](cizgi-roman/) |  |
-| [**Demo E-Ticaret Mağazası**](test-eticaret-sitesi/) | Türkçe, tam çalışan bir demo e-ticaret mağazası. Kurulum yok, sunucu yok, veritabanı yok: |
-| [**Dijital Olay Dedektifi**](dijital-olay-dedektifi/) | Sıfırdan yazılmış, tarayıcıda çalışan olay analizi ve kök neden araştırma platformu. |
-| [**interaktif hayal dünyası**](interaktif-jayal-dunyasi/) | Tarayıcıda çalışan, tamamen yerel (model API'si gerektirmeyen) parçacık sanatı uygulaması. |
-| [**ipek yolu**](ipek-yolu/) |  |
-| [**KAYIP ESER DOSYASI**](kayip-eser-dosyasi/) | Sarnıç Müzesi'nin Doğu Salonu'ndan çalınan **Yıldız Küresi** vakasını çözdüğün, tarayıcıda oynanan tek kişilik dedektiflik oyunu. Kurulum, derleme ve sunucu gerekmez. |
-| [**kuaför randevu**](testyeniiii/) | Kuaför randevu uygulaması - 15 dakikalık dilimlerle, çakışma korumalı; Node sunucu + tek sayfa arayüz |
-| [**Lazer Kesim Tasarım Stüdyosu**](lazer-kesim-tasarim-studyosu/) |  |
-| [**market listesi**](yeni-klasor-31/) | İstek: vde her hafta ne pişireceğimize karar veremiyoruz, markete de hep bir şey unutuyoruz. Bana bir uygulama yap: haftanın günlerine yemek yazayım, her yemeğin malzemelerini gireyim, hafta bitince bana tek bir market listesi çıkarsın; aynı malzemeler birleşsin, aldıklarımı işaretleyebileyim. Telef |
-| [**mektup**](mektup/) |  |
-| [**motifler**](testanadolu/) |  |
-| [**numex Abonelik, Fatura ve Düzenli Ödeme Dedektifi**](numex-abonelik-fatura-ve-duzenli-odeme-dedektifi/) | "Neye ne kadar ödüyorum?" sorusunu tek ekranda cevaplayan, **tamamen yerel** çalışan Türkçe kişisel gider farkındalık uygulaması. |
-| [**NUMEX CANLI PİYANO**](canli-piyano/) |  |
-| [**numex data**](numex-data/) | Numex Data Detective — iki dosyayı karşılaştırıp gizli hataları kaynak satırlarıyla bulan dedektif |
-| [**numex data store**](numex-data-store/) | CSV / XLSX dosyalarını içe aktarıp üzerinde çalışan, veri kalitesini denetleyen ve sürükle-bırak rapor paneline dönüştüren tek sayfalık web uygulaması. |
-| [**numex dron acil durum kordinat merkezi**](test125/) |  |
-| [**numex E-ticaret sitesi**](eticaret/) | Türkçe, premium bir e-ticaret vitrini. **Kurulum yok, derleme yok, harici servis yok.** |
-| [**numex Etkileşimli Renk ve Sanat Stüdyosu**](etkilesimli-renk-ve-sanat-studyosu/) | Tek klasörde çalışan, bağımlılığı olmayan renk tasarım uygulaması. `index.html` çift tıklanınca açılır — sunucu, kurulum, internet gerekmez. |
-| [**NUMEX FLOORPLAN**](numex-floorplan/) | Tarayıcıda çalışan 2D/3D iç mekân planlama stüdyosu. Kendi evinizin planını çizer, mobilya yerleştirir, 3B görünümde gezer ve projeyi kaydedersiniz. |
-| [**numex flow**](numex-flow/) |  |
-| [**Numex Kozmik Çekirdek**](zsdsdfsdf/) |  |
-| [**Numex Minyatür Dünya**](numex-minyatur-dunya/) | Numex Minyatür Dünya - tarayıcıda 3D diorama atölyesi |
-| [**numex nesnelerle zman çizelgesi**](numex-sehir/) | Tarayıcıda çalışan, kod yazmadan animasyon üreten ve düzenleyen tek dosyalık stüdyo. Dış bağımlılık yok: `index.html` içinde HTML + CSS + JavaScript. |
-| [**numex rengareng neşeli**](numex-rengareng-neseli/) |  |
-| [**numex renkli dünyam**](numex-renkli-dunyam/) |  |
-| [**NUMEX SOFT ID — 3D NEUMORPHIC AUTH EXPERIENCE**](3d-sablon/) |  |
-| [**numex Tahliye Simülatörü**](numex-tahliye-simulatoru/) | Kurgusal bir şehirde afet senaryosu ve tahliye planlaması yapan, **tamamen yerel** çalışan statik web uygulaması. |
-| [**numex-cekirdek**](numex-cekirdek/) |  |
-| [**numex-studio-x**](numex-studio-x/) |  |
-| [**operasyon merkezi**](operasyon-merkezi/) | Mini Fabrika Yönetim Merkezi - üretim planlama, iş emri, stok ve maliyet motoru |
-| [**Optik Laboratuvar**](optik-labaratuvar/) |  |
-| [**Ozan Şiir Sitesi**](bana-yeni-uygulama/) | Numex AI ile geliştirilmiş, üç boyutlu dijital şiir kitabı. |
-| [**soy ağacı**](soy-agaci/) | Tek klasörde çalışan, Türkçe, etkileşimli bir aile tarihi ve soyağacı uygulaması. |
-| [**su pompası**](su-pompasi/) | Tek klasörde çalışan, Türkçe, etkileşimli su dağıtım şebekesi simülatörü. |
-| [**Yaşayan Mahalle**](test2655yasayan-mahelle/) |  |
-| [**Yaşayan Şehir**](test126/) |  |
+| [**Numex Devre — Akıllı Elektronik Laboratuvarı**](tessdusunce2/) | Gerçek elektriksel hesaplama yapan etkileşimli DC devre simülatörü: pil, direnç, LED ve anahtarlarla devre kur; seri, paralel ve kısa devre örnekleri. |
+| [**Optik Laboratuvar**](optik-labaratuvar/) | Işık kaynakları, aynalar ve merceklerle ışının yolunu canlı izlediğin etkileşimli optik deney ortamı; SVG/PNG ve rapor çıktısı. |
