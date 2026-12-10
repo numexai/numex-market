@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Kor — Ateş Mutfağı · Karaköy</title>
+<meta name="description" content="Kor bir ateş mutfağı. Tek ocak, meşe ve kiraz odunu; menü, neyin iyi yandığına göre yazılıyor. Karaköy, İstanbul." />
+<meta name="theme-color" content="#0C0708" />
+<meta property="og:title" content="Kor — Ateş Mutfağı" />
+<meta property="og:description" content="Gece bastığında hâlâ sıcak. Tek ocak, on iki sandalye, hepsi ateşe bakar." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230C0708'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23FF6A1A'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23FFD9A8'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="is-loading">
+
+<!-- ── ön yükleme: piksellerden çözülen sahne + 000→100 sayacı ───────────── -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__count"><span id="preNum">000</span><i>%</i></div>
+  <div class="preloader__foot">
+    <span class="label">Kor — ateş mutfağı</span>
+    <span class="label" id="preState">kor tutuşuyor</span>
+  </div>
+  <div class="preloader__rail"><i id="preBar"></i></div>
+</div>
+
+<!-- ── üst bar ──────────────────────────────────────────────────────────── -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Kor, başa dön">
+    <span class="brand__name">Kor</span>
+    <span class="brand__dot" aria-hidden="true"></span>
+  </a>
+
+  <nav class="pillnav" aria-label="Ana menü">
+    <a href="#menu">Menü</a>
+    <a href="#ocak">Ocak</a>
+    <a href="#kiler">Kiler</a>
+    <a href="#ozel">Özel</a>
+    <a href="#gunluk">Günlük</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+
+  <button class="round-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer" aria-label="Menüyü aç">
+    <span></span><span></span>
+  </button>
+</header>
+
+<!-- ── mobil çekmece ───────────────────────────────────────────────────── -->
+<div class="drawer" id="drawer" hidden>
+  <nav aria-label="Mobil menü">
+    <a href="#menu">Menü</a>
+    <a href="#ocak">Ocak</a>
+    <a href="#kiler">Kiler</a>
+    <a href="#ozel">Özel</a>
+    <a href="#gunluk">Günlük</a>
+    <a href="#iletisim">İletişim</a>
+  </nav>
+  <p class="drawer__foot">Kemankeş Mah. Mumhane Cd. 12<br>Karaköy · İstanbul</p>
+</div>
+
+<main id="main">
+
+  <!-- ── hero ──────────────────────────────────────────────────────────── -->
+  <section class="hero" id="top">
+    <canvas class="hero__canvas" id="gl" aria-hidden="true"></canvas>
+    <div class="hero__fallback" aria-hidden="true"></div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+
+    <h1 class="headline anim" style="--d:.10s">
+      <span class="headline__l1">Hâlâ sıcak</span>
+      <span class="headline__l2">gece bastığında.</span>
+    </h1>
+
+    <p class="hero__lede anim" style="--d:.34s">
+      Kor bir ateş mutfağı. Tek ocak, meşe ve kiraz odunu; menü, neyin iyi
+      yandığına göre yazılıyor.
+    </p>
+
+    <div class="hero__foot">
+      <a class="scrollcue anim" style="--d:.62s" href="#ocak">
+        <span class="scrollcue__dot" aria-hidden="true"></span>
+        <span>Daha fazlası için kaydır</span>
+      </a>
+
+      <div class="hero__cta">
+        <p class="hero__note anim" style="--d:.50s">
+          Ateşi öğlen yakıyoruz, korları gece yarısına kadar canlı tutuyoruz.
+          On iki kişilik yer; hepsi ocağa bakar.
+        </p>
+        <div class="hero__actions anim" style="--d:.66s">
+          <a class="btn" href="#iletisim">Ocağı ayırt</a>
+          <button class="chip" id="pauseBtn" aria-pressed="false">duraklat</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hint" id="hint" aria-hidden="true">
+      <span class="hint__dot"></span>İmleci korun üzerinde gezdir
+    </p>
+  </section>
+
+  <!-- ── 01 ocak ───────────────────────────────────────────────────────── -->
+  <section class="section" id="ocak">
+    <div class="section__head reveal">
+      <span class="label">01 — Ocak</span>
+      <span class="label">Karaköy · İstanbul</span>
+    </div>
+
+    <div class="split">
+      <h2 class="display reveal">
+        Tek bir ocak.<br />
+        <em>Akşam boyunca</em><br />
+        sönmeyen bir ateş.
+      </h2>
+
+      <div class="split__side">
+        <p class="body-copy reveal">
+          Kor, ateşin etrafına kurulmuş on iki kişilik bir mutfak. Meşe ile
+          başlıyoruz, kiraz odunuyla sürdürüyoruz. Menü yazılı bir liste değil;
+          o akşam ateşin neyi sevdiğinin kaydı.
+        </p>
+        <ul class="stats reveal">
+          <li><b>12</b><span>ocak başı sandalye</span></li>
+          <li><b>480&nbsp;°C</b><span>kor sıcaklığı</span></li>
+          <li><b>2019</b><span>yılının ilk ateşi</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <blockquote class="quote reveal">
+      “Ateş acele etmez; <em>yemeğin saati onun saatidir.</em>”
+      <cite>— Ocak başı, 21:40</cite>
+    </blockquote>
+  </section>
+
+  <!-- ── 02 menü ───────────────────────────────────────────────────────── -->
+  <section class="section section--menu" id="menu">
+    <div class="section__head reveal">
+      <span class="label">02 — Menü</span>
+      <span class="label">Aralık · 2026</span>
+    </div>
+
+    <h2 class="display display--sm reveal">
+      Neyin <em>iyi yandığı</em>
+    </h2>
+
+    <ul class="menu">
+      <li class="menu__row reveal">
+        <span class="menu__no">01</span>
+        <span class="menu__name">Közde pancar<em>ısırgan, ceviz, kor yağı</em></span>
+        <span class="menu__price">240</span>
+      </li>
+      <li class="menu__row reveal">
+        <span class="menu__no">02</span>
+        <span class="menu__name">Meşede kuzu kaburga<em>altı saat, kimyon, ekşi elma</em></span>
+        <span class="menu__price">620</span>
+      </li>
+      <li class="menu__row reveal">
+        <span class="menu__no">03</span>
+        <span class="menu__name">Kömürde levrek<em>rezene, limon közü, tereyağı</em></span>
+        <span class="menu__price">480</span>
+      </li>
+      <li class="menu__row reveal">
+        <span class="menu__no">04</span>
+        <span class="menu__name">Kiraz odununda bal kabağı<em>tahin, kakule</em></span>
+        <span class="menu__price">260</span>
+      </li>
+      <li class="menu__row reveal">
+        <span class="menu__no">05</span>
+        <span class="menu__name">Korda enginar<em>zeytinyağı, sarımsak közü</em></span>
+        <span class="menu__price">290</span>
+      </li>
+      <li class="menu__row reveal">
+        <span class="menu__no">06</span>
+        <span class="menu__name">Külünde elma<em>kaymak, ceviz, bal</em></span>
+        <span class="menu__price">180</span>
+      </li>
+    </ul>
+
+    <p class="menu__foot reveal">
+      Menü her akşam yeniden yazılır; ocağın o gün neyi sevdiğine bağlıdır.
+      Alerjenler için söyleyin, ateşe göre bir yol buluruz.
+    </p>
+  </section>
+
+  <!-- ── 03 kiler / özel ───────────────────────────────────────────────── -->
+  <section class="section section--duo" id="kiler">
+    <div class="duo">
+      <div class="duo__cell reveal">
+        <span class="label">03 — Kiler</span>
+        <h3 class="display display--xs">Ateşin <em>yanındaki</em> raflar</h3>
+        <p class="body-copy">
+          Kiler, ocakla konuşan şişelerden kurulu: Anadolu bağlarından
+          karaf, Karadeniz'den tütsülü çay, kor üstünde demlenen
+          acılı-baharatlı likörler.
+        </p>
+      </div>
+      <div class="duo__cell reveal" id="ozel">
+        <span class="label">04 — Özel</span>
+        <h3 class="display display--xs">On iki kişilik <em>tek masa</em></h3>
+        <p class="body-copy">
+          Ocağın karşısındaki uzun masa, akşamın tek oturumu. Şef menüsü altı
+          durak; ateşin önünde, elde tabak, ayakta başlıyor.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 05 iletişim ───────────────────────────────────────────────────── -->
+  <section class="section section--contact" id="iletisim">
+    <span class="label reveal">05 — İletişim</span>
+    <h2 class="display contact__title reveal">
+      Ocağın başında<br /><em>bir sandalye</em> var.
+    </h2>
+
+    <div class="contact__grid reveal">
+      <div>
+        <span class="label">Adres</span>
+        <p>Kemankeş Mah. Mumhane Cd. 12<br />Karaköy · İstanbul</p>
+      </div>
+      <div>
+        <span class="label">Saatler</span>
+        <p>Salı–Cumart 18:00–00:30<br />Pazar 17:00–23:00 · Pazartesi kapalı</p>
+      </div>
+      <div>
+        <span class="label">Rezervasyon</span>
+        <p><a href="tel:+902120000000">+90 212 000 00 00</a><br /><a href="mailto:ocak@kor.rest">ocak@kor.rest</a></p>
+      </div>
+    </div>
+
+    <a class="btn btn--xl reveal" href="mailto:ocak@kor.rest?subject=Ocak%20rezervasyonu">Ocağı ayırt</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__row">
+      <span class="footer__mark">Kor</span>
+      <span class="label">Ateş mutfağı · 2019'dan beri</span>
+      <span class="label">Kor <em>değil</em>, kor.</span>
+    </div>
+    <p class="footer__credit">
+      Kurgusal bir arayüz denemesi. Ateş fotoğrafı: kewl ·
+      <a href="https://www.flickr.com/photos/58411470@N00/54243937957" rel="noopener">CC BY 2.0</a>
+    </p>
+  </footer>
+
+</main>
+
+<noscript>
+  <p class="noscript">Bu sayfanın ateşi için JavaScript gerekiyor. Rezervasyon: ocak@kor.rest</p>
+</noscript>
+
+<script src="assets/js/ember.js" defer></script>
+</body>
+</html>

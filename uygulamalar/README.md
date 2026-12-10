@@ -1,6 +1,6 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **108 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **109 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
@@ -148,3 +148,9 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**İnsan Vücudu — Sinir ve Dolaşım Laboratuvarı**](human-body-lab/) | Tarayıcıda çalışan, canlı verilerle tepki veren interaktif insan vücudu simülasyonu — kalp ritmi, kan akışı, sinir yolları. (Node/Express) |
 | [**Numex Devre — Akıllı Elektronik Laboratuvarı**](tessdusunce2/) | Gerçek elektriksel hesaplama yapan etkileşimli DC devre simülatörü: pil, direnç, LED ve anahtarlarla devre kur; seri, paralel ve kısa devre örnekleri. |
 | [**Optik Laboratuvar**](optik-labaratuvar/) | Işık kaynakları, aynalar ve merceklerle ışının yolunu canlı izlediğin etkileşimli optik deney ortamı; SVG/PNG ve rapor çıktısı. |
+
+## 📦 Diğer (1)
+
+| Uygulama | Ne yapar |
+|---|---|
+| [**kor ates**](kor-ates/) | `uberdesigner.ai/t/easylog/ember` şablonunun mekaniğinden esinlenilmiş, sıfırdan yazılmış tek sayfalık bir restoran arayüzü. Şablonun görseli/kodu kullanılmadı; etkileşim fikri (piksellerden çözülen ön yükleme, imlecin boyadığı kor) yeniden kuruldu. |
