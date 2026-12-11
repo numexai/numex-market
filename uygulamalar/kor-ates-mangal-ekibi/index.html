@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kor Ateş Mangal Ekibi — Korun üstünde pişen hikâye</title>
+<meta name="description" content="Kor Ateş Mangal Ekibi: meşe közünde, ustaların elinde pişen şişler, kebaplar ve ocak başı lezzetleri. Menü, ekip ve rezervasyon.">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Crect width='24' height='32' fill='%230b0806'/%3E%3Cpath d='M12 4c1 4.8-2.3 6.5-2.3 10 0 2 1.4 3.2 2.7 3.2 1.7 0 2.8-1.5 2.3-3.5 3 2.3 4.8 5.3 4.8 8.5C19.5 27 16.1 30.7 12 30.7S4.5 27 4.5 22.2c0-2 .6-3.8 1.7-5.5.2 2.1 1.3 3.2 2.7 3.2 1.2 0 2-.9 2-2.1C10.9 14 13.8 10.6 12 4Z' fill='%23ff7a29'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="ust-bar">
+  <a class="brand" href="#top" aria-label="Kor Ateş Mangal Ekibi, başa dön">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 32" fill="none" aria-hidden="true">
+        <path d="M12 1c1.2 5.4-2.6 7.3-2.6 11.2 0 2.2 1.6 3.6 3 3.6 1.9 0 3.1-1.7 2.6-3.9 3.4 2.6 5.4 6 5.4 9.6C20.4 26.8 16.6 31 12 31S3.6 26.8 3.6 21.5c0-2.2.7-4.3 1.9-6.2.2 2.4 1.5 3.6 3 3.6 1.4 0 2.2-1 2.2-2.4C10.7 12.4 14 8.6 12 1Z" fill="url(#flameGrad)"/>
+        <defs>
+          <linearGradient id="flameGrad" x1="12" y1="1" x2="12" y2="31" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffd79a"/><stop offset=".55" stop-color="#ff8a2b"/><stop offset="1" stop-color="#d6431a"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </span>
+    <span class="brand-text">KOR ATEŞ<small>MANGAL EKİBİ</small></span>
+  </a>
+
+  <nav class="nav-links" aria-label="Ana menü">
+    <a href="#hikaye">Hikâye</a>
+    <a href="#menu">Menü</a>
+    <a href="#ritim">Ateşin ritmi</a>
+    <a href="#ekip">Ekip</a>
+    <a href="#rezervasyon">Rezervasyon</a>
+  </nav>
+
+  <a class="btn btn-ghost nav-tel" href="tel:+905551234567">
+    <span class="dot" aria-hidden="true"></span> 0555 123 45 67
+  </a>
+</header>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-media">
+      <img src="assets/korates.jpg" alt="Kor ateş mangal ekibi ustaları, meşe közünde şişleri çevirirken" fetchpriority="high">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <canvas class="fire-canvas" id="fireCanvas" aria-hidden="true"></canvas>
+    <div class="hero-smoke" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> 2014'ten beri ocak başı</p>
+      <h1>Korun üstünde<br>pişen bir <em>hikâye</em>.</h1>
+      <p class="lede">Meşe kömürünün közü, sabırla bekleyen bir şiş ve ustaların eli. Biz mangalı bir iş değil, her akşam yeniden kurulan bir ritüel sayıyoruz.</p>
+      <div class="hero-actions">
+        <a class="btn btn-fire" href="#menu">Menüyü keşfet</a>
+        <a class="btn btn-ghost" href="#rezervasyon">Masa ayırt</a>
+      </div>
+
+      <div class="heat-panel">
+        <div class="heat-top">
+          <span class="heat-label">Kor sıcaklığı</span>
+          <output class="heat-value" id="heatValue" aria-live="off">320 °C</output>
+        </div>
+        <div class="heat-bar" aria-hidden="true"><i id="heatBar"></i></div>
+        <p class="heat-hint">İmleci ateşin üstüne getir — köz seninle konuşur.</p>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#hikaye" aria-label="Aşağı kaydır">
+      <span>Ateşe in</span>
+      <svg width="14" height="24" viewBox="0 0 14 24" fill="none" aria-hidden="true"><path d="M7 1v20M1 15l6 6 6-6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    </a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Kuzu kuşbaşı şiş</span><b>✦</b><span>Adana kebap</span><b>✦</b><span>Kor ateş</span><b>✦</b><span>Kuzu pirzola</span><b>✦</b><span>Sucuk ekmek</span><b>✦</b><span>Meşe kömürü</span><b>✦</b>
+      <span>Kuzu kuşbaşı şiş</span><b>✦</b><span>Adana kebap</span><b>✦</b><span>Kor ateş</span><b>✦</b><span>Kuzu pirzola</span><b>✦</b><span>Sucuk ekmek</span><b>✦</b><span>Meşe kömürü</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- ============ RAKAMLAR ============ -->
+  <section class="stats" aria-label="Kor Ateş rakamlarla">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>12</b><span>kişilik ocak başı</span></div>
+      <div class="stat"><b>40<span>dk</span></b><span>köz olana kadar sabır</span></div>
+      <div class="stat"><b>3</b><span>usta, tek ritim</span></div>
+      <div class="stat"><b>2014</b><span>yılından bu yana aynı köz</span></div>
+    </div>
+  </section>
+
+  <!-- ============ HİKÂYE ============ -->
+  <section class="section story" id="hikaye">
+    <div class="wrap story-grid">
+      <figure class="story-media reveal">
+        <div class="photo-box story-photo" role="img" aria-label="Mangalda közlenen şişler ve yükselen duman"></div>
+        <figcaption>Meşe közü · 40 dakikalık sabır</figcaption>
+      </figure>
+
+      <div class="story-copy reveal">
+        <p class="kicker">Bizim işimiz</p>
+        <h2>Ateşle konuşmayı öğrenen bir ekip.</h2>
+        <p>Kor ateş, acele edenle konuşmaz. Kömürü yakarız, alevi bekleriz, köz olana kadar başında dururuz. Et tuzu en son görür; tuz erken gelirse etin suyunu çeker, biz de onu bekletenlerden değiliz.</p>
+        <p>Tezgâhımızda döner bir slogan yok: sadece zırhla çekilmiş kıyma, kemik üstünde pirzola, sabah gelen tavuk ve bolca köz. Gerisini ateş yapıyor.</p>
+
+        <blockquote class="pull">
+          “İyi mangal, dumanı üstünde değil; <em>közü altında</em> anlaşılır.”
+          <cite>— Usta Cemal, ocak başı</cite>
+        </blockquote>
+
+        <ul class="ticks">
+          <li><b>Meşe kömürü</b> — sert odun, uzun köz, is yapmayan duman.</li>
+          <li><b>Günlük et</b> — sabah kasaptan, akşam ocakta; dondurulmuş yok.</li>
+          <li><b>Tek sıra şiş</b> — acelesi yok, sırası bozulmaz.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENÜ ============ -->
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <div>
+          <p class="kicker">Ocaktan</p>
+          <h2>Menü</h2>
+        </div>
+        <p class="section-note">Fiyatlar kişi başı porsiyon içindir. Şişler közde, kebaplar zırhta, ekmek taş fırında.</p>
+      </header>
+
+      <div class="chips reveal" role="group" aria-label="Menüyü süz">
+        <button class="chip is-on" data-filter="tumu" aria-pressed="true">Tümü</button>
+        <button class="chip" data-filter="sis" aria-pressed="false">Şişler</button>
+        <button class="chip" data-filter="kebap" aria-pressed="false">Kebaplar</button>
+        <button class="chip" data-filter="ocak" aria-pressed="false">Ocaktan</button>
+        <button class="chip" data-filter="yaninda" aria-pressed="false">Yanında</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+
+        <article class="dish reveal" data-cat="sis">
+          <div class="dish-head"><h3>Kuzu Kuşbaşı Şiş</h3><span class="price">420 TL</span></div>
+          <p>Zırhla çekilmiş kuzu kuşbaşı, aralarda kuyruk yağı; tuz ve kekik.</p>
+          <span class="tag">Şefin seçkisi</span>
+        </article>
+
+        <article class="dish reveal" data-cat="sis">
+          <div class="dish-head"><h3>Tavuk Şiş</h3><span class="price">320 TL</span></div>
+          <p>Yoğurt, zeytinyağı ve pul biberle on iki saat marine; közde yavaş.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="sis">
+          <div class="dish-head"><h3>Ciğer Şiş</h3><span class="price">380 TL</span></div>
+          <p>Kuzu ciğeri, kuyruk yağı ve soğan suyu; hızlı ateş, pembe iç.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="kebap">
+          <div class="dish-head"><h3>Adana Kebap</h3><span class="price">460 TL</span></div>
+          <p>Kuzu kaburga kıyması, acı biber, zırh; közde döne döne.</p>
+          <span class="tag">Şefin seçkisi</span>
+        </article>
+
+        <article class="dish reveal" data-cat="kebap">
+          <div class="dish-head"><h3>Urfa Kebap</h3><span class="price">460 TL</span></div>
+          <p>Adana'nın acısız kardeşi; aynı zırh, bol sumaklı soğan.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="kebap">
+          <div class="dish-head"><h3>Beyti Kebap</h3><span class="price">520 TL</span></div>
+          <p>Lavaş arasında kebap, üstünde yoğurt ve közlenmiş tereyağı.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="ocak">
+          <div class="dish-head"><h3>Kuzu Pirzola</h3><span class="price">640 TL</span></div>
+          <p>Kemik üstünde, önce mühür sonra köz; dışı karamel, içi sulu.</p>
+          <span class="tag">Şefin seçkisi</span>
+        </article>
+
+        <article class="dish reveal" data-cat="ocak">
+          <div class="dish-head"><h3>Kaburga</h3><span class="price">590 TL</span></div>
+          <p>Sekiz saat dinlendirilmiş kuzu kaburga, közde ağır ağır.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="ocak">
+          <div class="dish-head"><h3>Sucuk Ekmek</h3><span class="price">180 TL</span></div>
+          <p>Mangalda çatlayan sucuk, taze somun arasında; közde domates.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="yaninda">
+          <div class="dish-head"><h3>Köz Patlıcan</h3><span class="price">160 TL</span></div>
+          <p>Közde kabuğu yanan patlıcan, sarımsaklı yoğurt, zeytinyağı.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="yaninda">
+          <div class="dish-head"><h3>Gökkuşağı Ezme</h3><span class="price">90 TL</span></div>
+          <p>Biber, domates, ceviz; zırhla çekilmiş, limonla dengelenmiş.</p>
+        </article>
+
+        <article class="dish reveal" data-cat="yaninda">
+          <div class="dish-head"><h3>Sumaklı Soğan &amp; Mangal Çayı</h3><span class="price">70 TL</span></div>
+          <p>Kebap sofrasının olmazsa olmazı; semaverden demlik çay.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RİTİM ============ -->
+  <section class="section ritim" id="ritim">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <div>
+          <p class="kicker">Dört adım</p>
+          <h2>Ateşin ritmi</h2>
+        </div>
+        <p class="section-note">Bir porsiyonun arkasında dört saatlik bir hazırlık var. Sırası değişmez.</p>
+      </header>
+
+      <ol class="steps">
+        <li class="reveal">
+          <span class="step-no">01</span>
+          <h3>Odun seçimi</h3>
+          <p>Meşe ve gürgen; yaş odun duman yapar, kuru odun köz verir.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-no">02</span>
+          <h3>Körük ve köz</h3>
+          <p>Alev biter, köz kalır: kırk dakika. Beyaz kül, kırmızı göz.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-no">03</span>
+          <h3>Tuzun zamanı</h3>
+          <p>Tuz en son; etin suyunu içinde tutan tek kural bu.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-no">04</span>
+          <h3>Ocaktan sofraya</h3>
+          <p>Şiş ateşten indiği an servis; bekleyen şiş bizde geri döner.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ GALERİ ============ -->
+  <section class="section galeri" id="galeri">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <div>
+          <p class="kicker">Sahadan</p>
+          <h2>Köz, şiş, el</h2>
+        </div>
+        <p class="section-note">Fotoğraf: Kor Ateş ocak başı arşivi.</p>
+      </header>
+
+      <div class="gallery">
+        <figure class="shot shot-a reveal">
+          <div class="photo-box shot-img" role="img" aria-label="Ocakta közlenen şişler"></div>
+          <figcaption><b>Köz</b> — kömürün kırmızı gözü</figcaption>
+        </figure>
+        <figure class="shot shot-b reveal">
+          <div class="photo-box shot-img" role="img" aria-label="Ustanın maşasıyla şişleri çevirmesi"></div>
+          <figcaption><b>El</b> — maşa, ustaya ancak yetişir</figcaption>
+        </figure>
+        <figure class="shot shot-c reveal">
+          <div class="photo-box shot-img" role="img" aria-label="Mangalda pişen etler ve yükselen kıvılcımlar"></div>
+          <figcaption><b>Kıvılcım</b> — işin en güzel yan ürünü</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EKİP ============ -->
+  <section class="section ekip" id="ekip">
+    <div class="wrap ekip-grid">
+      <div class="ekip-copy reveal">
+        <p class="kicker">Ekip</p>
+        <h2>Ocağın başında üç kişi, tek ritim.</h2>
+        <p>Mangal ekip işidir: biri közü, biri şişi, biri sofrayı düşünür. Vardiya değişse de köz aynı yerde yanar.</p>
+
+        <ul class="crew">
+          <li>
+            <span class="crew-role">Ocak başı · 22 yıl</span>
+            <b>Usta Cemal</b>
+            <span class="crew-note">Közün renginden etin dakikasını okur.</span>
+          </li>
+          <li>
+            <span class="crew-role">Kebap · 14 yıl</span>
+            <b>Usta Hakan</b>
+            <span class="crew-note">Zırhın ritmi bozulunca kıymayı hisseder.</span>
+          </li>
+          <li>
+            <span class="crew-role">Servis &amp; misafir · 9 yıl</span>
+            <b>Elif</b>
+            <span class="crew-note">Sofranın sırasını ateşin sırasına göre kurar.</span>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="ekip-media reveal">
+        <div class="photo-box ekip-photo" role="img" aria-label="Kor Ateş ekibi mangal başında çalışırken"></div>
+        <figcaption>10 Aralık 2026 · akşam servisi öncesi</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ REZERVASYON ============ -->
+  <section class="section rez" id="rezervasyon">
+    <div class="wrap rez-grid">
+      <div class="rez-copy reveal">
+        <p class="kicker">Rezervasyon</p>
+        <h2>Masanı ayır, közü biz hazırlarız.</h2>
+        <p>Ocak başı on iki kişilik. Akşam servisi için iki gün önceden haber vermeniz yeterli.</p>
+
+        <dl class="rez-info">
+          <div><dt>Adres</dt><dd>Sahil Yolu No 22, Sapanca / Sakarya</dd></div>
+          <div><dt>Telefon</dt><dd><a href="tel:+905551234567">0555 123 45 67</a></dd></div>
+          <div><dt>Çalışma saatleri</dt><dd>Salı–Pazar 12:00–23:30 <br><span>Pazartesi ocak dinlenir.</span></dd></div>
+        </dl>
+      </div>
+
+      <form class="rez-form reveal" id="rezForm" novalidate>
+        <div class="field">
+          <label for="ad">Ad soyad</label>
+          <input id="ad" name="ad" type="text" autocomplete="name" placeholder="Adınız" required>
+        </div>
+        <div class="field">
+          <label for="tel">Telefon</label>
+          <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="tarih">Tarih</label>
+            <input id="tarih" name="tarih" type="date" required>
+          </div>
+          <div class="field">
+            <label for="kisi">Kişi</label>
+            <select id="kisi" name="kisi">
+              <option>2 kişi</option>
+              <option selected>4 kişi</option>
+              <option>6 kişi</option>
+              <option>8 kişi</option>
+              <option>Ocak başı (12 kişi)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="not">Not <span>(isteğe bağlı)</span></label>
+          <textarea id="not" name="not" rows="2" placeholder="Az pişmiş, pencereli masa, doğum günü…"></textarea>
+        </div>
+        <button class="btn btn-fire btn-wide" type="submit">Rezervasyon talebi gönder</button>
+        <p class="form-note" id="formNote" role="status">Talebiniz bu sayfada tutulmaz; telefonla teyit edilir.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <span class="brand-text">KOR ATEŞ<small>MANGAL EKİBİ</small></span>
+      <p>Meşe közü, günlük et, sabırlı bir ekip.<br>Sapanca'da, 2014'ten beri.</p>
+    </div>
+    <nav class="footer-links" aria-label="Alt menü">
+      <a href="#menu">Menü</a>
+      <a href="#ritim">Ateşin ritmi</a>
+      <a href="#ekip">Ekip</a>
+      <a href="#rezervasyon">Rezervasyon</a>
+    </nav>
+    <div class="footer-meta">
+      <p>© 2026 Kor Ateş Mangal Ekibi</p>
+      <p class="muted">Bu sayfa bir tanıtım demosudur.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/fire.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

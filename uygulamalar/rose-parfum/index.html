@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NUMEX Parfums — Rose Essence | Gülün sessiz dili</title>
+<meta name="description" content="Isparta güllerinden damıtılan Rose Essence. NUMEX Parfums'un 2026 koleksiyonu: kadife yapraklar, altın ışık, unutulmaz bir iz.">
+<meta name="theme-color" content="#0b0406">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<!-- AÇILIŞ PERDESİ -->
+<div class="perde" id="perde" aria-hidden="true">
+  <div class="perde-ic">
+    <span class="perde-marka">NUMEX</span>
+    <span class="perde-cizgi"><i></i></span>
+    <span class="perde-not">PARFUMS &nbsp;·&nbsp; EST. 1998</span>
+  </div>
+</div>
+
+<div class="imlec-isik" id="imlecIsik" aria-hidden="true"></div>
+<div class="ilerleme" id="ilerleme" aria-hidden="true"><i></i></div>
+
+<!-- ÜST ÇUBUK -->
+<header class="ust" id="ust">
+  <a class="logo" href="#kapi" aria-label="NUMEX ana sayfa">
+    <svg viewBox="0 0 44 44" class="logo-isaret" aria-hidden="true">
+      <path d="M22 3 L26 15 L38 15 L28.5 22 L32 34 L22 27 L12 34 L15.5 22 L6 15 L18 15 Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+      <circle cx="22" cy="22" r="18.5" fill="none" stroke="currentColor" stroke-width="0.6" opacity=".45"/>
+    </svg>
+    <span class="logo-yazi">NUMEX<span>PARFUMS</span></span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Ana menü">
+    <a href="#hikaye">Hikâye</a>
+    <a href="#notalar">Notalar</a>
+    <a href="#koleksiyon">Koleksiyon</a>
+    <a href="#siparis">Sipariş</a>
+  </nav>
+  <a class="dugme dugme--kucuk" href="#siparis">Şişeyi keşfet</a>
+  <button class="menu-dugme" id="menuDugme" aria-label="Menüyü aç" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<main>
+
+  <!-- 1. ANA SAHNE -->
+  <section class="kapi" id="kapi">
+    <div class="kapi-gorsel" id="kapiGorsel">
+      <img src="varliklar/hero.jpg" alt="Kadife dokulu kırmızı güller arasında, altın bir sıvı şeritle sarılmış NUMEX Rose Essence parfüm şişesi" fetchpriority="high">
+    </div>
+
+    <div class="kapi-isik" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </div>
+
+    <svg class="kapi-kurdele" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="altinCizgi" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e6c58a" stop-opacity="0"/>
+          <stop offset="35%" stop-color="#f3dcae" stop-opacity=".75"/>
+          <stop offset="70%" stop-color="#b3122f" stop-opacity=".5"/>
+          <stop offset="100%" stop-color="#e6c58a" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="kurdele-yol" d="M120,700 C260,520 200,420 420,470 C620,515 700,640 860,520 C1000,415 940,300 1080,250" />
+      <path class="kurdele-yol kurdele-yol--2" d="M60,420 C240,380 330,560 520,520 C700,482 760,330 930,360 C1050,382 1100,300 1160,320" />
+    </svg>
+
+    <canvas class="yaprak-tuvali" id="yaprakTuvali" aria-hidden="true"></canvas>
+    <div class="kapi-perde" aria-hidden="true"></div>
+
+    <div class="kapi-ic">
+      <p class="ust-yazi bol" data-gecikme="120">Yeni koleksiyon <b>·</b> 2026</p>
+      <h1 class="dev-baslik bol" data-gecikme="220">Gülün<br><em>sessiz</em> dili.</h1>
+      <p class="kapi-alt bol" data-gecikme="380">
+        Isparta güllerinden damıtılan Rose Essence; kadife yaprakların üzerinde gezinen
+        altın bir ışık gibi tende açılıyor, gün boyu iz bırakıyor.
+      </p>
+      <div class="kapi-dugme bol" data-gecikme="500">
+        <a class="dugme dugme--altin" href="#siparis">Kokuyu keşfet</a>
+        <a class="dugme dugme--cizgi" href="#notalar">Notaları gör</a>
+      </div>
+    </div>
+
+    <div class="kapi-altbilgi bol" data-gecikme="640">
+      <span>50 ml</span><i></i><span>Eau de Parfum</span><i></i><span>%18 esans</span>
+    </div>
+
+    <a class="kaydir" href="#hikaye" aria-label="Aşağı kaydır">
+      <span>kaydır</span><i></i>
+    </a>
+    <span class="cerceve" aria-hidden="true"></span>
+  </section>
+
+  <!-- 2. AKAN ŞERİT -->
+  <div class="akan" aria-hidden="true">
+    <div class="akan-ic" id="akanIc">
+      <span>Rose Essence</span><b>✦</b><span>Isparta Gülü</span><b>✦</b><span>Eau de Parfum</span><b>✦</b><span>1000 yaprak = 1 damla</span><b>✦</b><span>Nişantaşı · İstanbul</span><b>✦</b>
+      <span>Rose Essence</span><b>✦</b><span>Isparta Gülü</span><b>✦</b><span>Eau de Parfum</span><b>✦</b><span>1000 yaprak = 1 damla</span><b>✦</b><span>Nişantaşı · İstanbul</span><b>✦</b>
+      <span>Rose Essence</span><b>✦</b><span>Isparta Gülü</span><b>✦</b><span>Eau de Parfum</span><b>✦</b><span>1000 yaprak = 1 damla</span><b>✦</b><span>Nişantaşı · İstanbul</span><b>✦</b>
+    </div>
+  </div>
+
+  <!-- 3. HİKÂYE -->
+  <section class="hikaye" id="hikaye">
+    <div class="hikaye-metin">
+      <p class="etiket bol">Hikâye</p>
+      <h2 class="orta-baslik bol">Bir damla,<br><em>bir bahçe.</em></h2>
+      <p class="bol">
+        Mayıs sabahı, gül bahçesi henüz uyanmadan toplanır yapraklar. Buhar damıtımıyla
+        saatler boyunca ağır ağır süzülür; bin yapraktan bir damla kalır geriye.
+        Rose Essence, o damlanın hikâyesidir.
+      </p>
+      <p class="bol">
+        Üstte bergamotun berrak ışığı, ortada gülün kadifesi, dipte amberin sıcaklığı.
+        Tende açıldıkça derinleşen, odaya değil hafızaya yerleşen bir koku.
+      </p>
+      <div class="imza bol">
+        <span class="imza-cizgi"></span>
+        <span>Isabelle Moreau<br><small>Baş parfümör, Grasse</small></span>
+      </div>
+      <div class="hikaye-rakam bol">
+        <div><b>1.000</b><small>yaprak</small></div>
+        <div><b>1</b><small>damla esans</small></div>
+        <div><b>18</b><small>saat damıtım</small></div>
+      </div>
+    </div>
+
+    <div class="hikaye-gorsel bol" data-hiz="-40">
+      <div class="cerceveli">
+        <img src="varliklar/sise-dikey.jpg" alt="Gül bahçesinin ortasında, altın sıvı kıvrımlarıyla sarılmış Rose Essence şişesi">
+        <span class="cerceve cerceve--kose" aria-hidden="true"></span>
+      </div>
+      <p class="gorsel-not">Grasse · 05:40</p>
+    </div>
+  </section>
+
+  <!-- 4. NOTALAR -->
+  <section class="notalar" id="notalar">
+    <div class="bolum-bas">
+      <p class="etiket bol">Koku piramidi</p>
+      <h2 class="orta-baslik bol">Üç katman,<br><em>tek bir iz.</em></h2>
+    </div>
+
+    <div class="piramit">
+      <article class="nota bol" data-gecikme="80">
+        <span class="nota-no">01</span>
+        <h3>Tepe</h3>
+        <p class="nota-alt">İlk on dakika</p>
+        <ul><li>Bergamot</li><li>Pembe biber</li><li>Safran</li></ul>
+        <span class="nota-cizgi" aria-hidden="true"></span>
+      </article>
+      <article class="nota bol" data-gecikme="220">
+        <span class="nota-no">02</span>
+        <h3>Kalp</h3>
+        <p class="nota-alt">İlk üç saat</p>
+        <ul><li>Isparta gülü</li><li>Şakayık</li><li>Menekşe yaprağı</li></ul>
+        <span class="nota-cizgi" aria-hidden="true"></span>
+      </article>
+      <article class="nota bol" data-gecikme="360">
+        <span class="nota-no">03</span>
+        <h3>Dip</h3>
+        <p class="nota-alt">Gün boyu</p>
+        <ul><li>Paçuli</li><li>Beyaz misk</li><li>Amber</li></ul>
+        <span class="nota-cizgi" aria-hidden="true"></span>
+      </article>
+    </div>
+
+    <div class="olcu">
+      <div class="olcu-satir bol">
+        <span>Kalıcılık</span>
+        <div class="bar"><i style="--d:88%"></i></div>
+        <span>10–12 saat</span>
+      </div>
+      <div class="olcu-satir bol" data-gecikme="120">
+        <span>İz (sillage)</span>
+        <div class="bar"><i style="--d:72%"></i></div>
+        <span>Belirgin</span>
+      </div>
+      <div class="olcu-satir bol" data-gecikme="240">
+        <span>Karakter</span>
+        <div class="bar"><i style="--d:94%"></i></div>
+        <span>Çiçeksi · odunsu</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. KOLEKSİYON -->
+  <section class="koleksiyon" id="koleksiyon">
+    <div class="bolum-bas bolum-bas--yatay">
+      <div>
+        <p class="etiket bol">Koleksiyon</p>
+        <h2 class="orta-baslik bol">Üç koku,<br><em>tek imza.</em></h2>
+      </div>
+      <p class="bolum-not bol">Her şişe, Isabelle'in elinden çıkan numaralı bir seridir. Yılda yalnızca 400 adet.</p>
+    </div>
+
+    <div class="kartlar">
+      <article class="kart bol" data-gecikme="60">
+        <div class="kart-gorsel">
+          <img src="varliklar/koku-1.jpg" alt="Gül bahçesinde su damlalarıyla parlayan NUMEX Rose Essence şişesi, tam boy">
+        </div>
+        <div class="kart-alt">
+          <h3>Rose Essence</h3>
+          <p>Eau de Parfum · Isparta gülü</p>
+          <span class="fiyat">50 ml · 3.400 ₺</span>
+        </div>
+        <span class="kart-ok" aria-hidden="true">→</span>
+      </article>
+
+      <article class="kart bol" data-gecikme="180">
+        <div class="kart-gorsel kart-gorsel--altin">
+          <img src="varliklar/koku-2.jpg" alt="Kristal kapaklı NUMEX Rose Essence şişesi, çevresinde altın sıvı kıvrımları">
+        </div>
+        <div class="kart-alt">
+          <h3>Nuit d'Or</h3>
+          <p>Extrait de Parfum · Amber &amp; safran</p>
+          <span class="fiyat">30 ml · 4.250 ₺</span>
+        </div>
+        <span class="kart-ok" aria-hidden="true">→</span>
+      </article>
+
+      <article class="kart bol" data-gecikme="300">
+        <div class="kart-gorsel kart-gorsel--koyu">
+          <img src="varliklar/koku-3.jpg" alt="Gül yaprakları arasında yakın plan NUMEX Rose Essence şişesi">
+        </div>
+        <div class="kart-alt">
+          <h3>Velvet Oud</h3>
+          <p>Eau de Parfum · Paçuli &amp; oud</p>
+          <span class="fiyat">100 ml · 5.100 ₺</span>
+        </div>
+        <span class="kart-ok" aria-hidden="true">→</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. PARALAKS BANT -->
+  <section class="bant" aria-label="Rose Essence detay">
+    <div class="bant-gorsel" data-hiz="-70">
+              <img src="varliklar/bant.jpg" alt="Kadife kırmızı gül ve ıslak yapraklar, altın ışık yansımaları">
+    </div>
+    <div class="bant-karartma"></div>
+    <div class="bant-ic">
+      <svg class="donen-yazi" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><path id="donenYol" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0"/></defs>
+        <text>
+          <textPath href="#donenYol" startOffset="0">NUMEX PARFUMS · ROSE ESSENCE · EAU DE PARFUM · ISPArta GÜLÜ · </textPath>
+        </text>
+      </svg>
+      <blockquote class="bol">
+        “Bir koku, kapanmış bir kapıyı aralar;<br>içeride kim varsa dışarı çıkar.”
+      </blockquote>
+      <p class="bant-imza bol">— Maison Numex, 1998</p>
+    </div>
+  </section>
+
+  <!-- 7. SİPARİŞ -->
+  <section class="siparis" id="siparis">
+    <div class="siparis-sol">
+      <p class="etiket bol">Sipariş</p>
+      <h2 class="orta-baslik bol">Rose Essence</h2>
+      <p class="siparis-alt bol">
+        Elle doldurulur, mumla mühürlenir, ipek kâğıda sarılır. Siparişiniz 48 saat içinde
+        Nişantaşı atölyesinden yola çıkar.
+      </p>
+
+      <div class="boylar bol" role="group" aria-label="Şişe boyutu">
+        <button class="boy" data-ml="30" data-fiyat="2250">30 ml<small>2.250 ₺</small></button>
+        <button class="boy secili" data-ml="50" data-fiyat="3400" aria-pressed="true">50 ml<small>3.400 ₺</small></button>
+        <button class="boy" data-ml="100" data-fiyat="5100">100 ml<small>5.100 ₺</small></button>
+      </div>
+
+      <div class="sepet-satir bol">
+        <div class="tutar"><small>Toplam</small><span id="tutar">3.400 <b>₺</b></span></div>
+        <button class="dugme dugme--altin dugme--buyuk" id="sepetEkle">
+          <span>Sepete ekle</span>
+        </button>
+      </div>
+      <p class="kucuk-not bol">Ücretsiz kargo · 14 gün içinde iade · Numuneyle birlikte</p>
+    </div>
+
+    <div class="siparis-sag bol">
+      <div class="sise-kart">
+        <img src="varliklar/koku-1.jpg" alt="Rose Essence şişesi, gül bahçesinde ıslak yapraklar ve altın ışık arasında, tam boy">
+        <span class="parilti" aria-hidden="true"></span>
+      </div>
+      <ul class="ozellik">
+        <li><span>01</span> Elle doldurulmuş, numaralı şişe</li>
+        <li><span>02</span> %18 esans yoğunluğu</li>
+        <li><span>03</span> Isparta gülü, Grasse harmanı</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="alt-bilgi">
+  <div class="alt-izgara">
+    <div>
+      <a class="logo logo--alt" href="#kapi">
+        <svg viewBox="0 0 44 44" class="logo-isaret" aria-hidden="true">
+          <path d="M22 3 L26 15 L38 15 L28.5 22 L32 34 L22 27 L12 34 L15.5 22 L6 15 L18 15 Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/>
+          <circle cx="22" cy="22" r="18.5" fill="none" stroke="currentColor" stroke-width="0.6" opacity=".45"/>
+        </svg>
+        <span class="logo-yazi">NUMEX<span>PARFUMS</span></span>
+      </a>
+      <p class="foot-soz">Gül, kendini yalnızca<br>sabırlı olana açar.</p>
+    </div>
+    <div>
+      <h4>Butik</h4>
+      <p>Teşvikiye Cad. 24/1<br>Nişantaşı, İstanbul<br>+90 212 000 00 00</p>
+    </div>
+    <div>
+      <h4>Saatler</h4>
+      <p>Pazartesi – Cumartesi<br>10:00 – 20:00<br>Pazar: kapalı</p>
+    </div>
+    <div>
+      <h4>Bağlantı</h4>
+      <p><a href="#">Instagram</a><br><a href="#">E-posta</a><br><a href="#siparis">Sipariş</a></p>
+    </div>
+  </div>
+  <div class="alt-cizgi">
+    <span>© 2026 NUMEX Parfums</span>
+    <span>Grasse · Isparta · İstanbul</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-isaret">✦</span>
+  <span id="toastMetin">Sepete eklendi</span>
+</div>
+
+<div class="puf" id="puf" aria-hidden="true"></div>
+
+<script src="animasyon.js"></script>
+</body>
+</html>
