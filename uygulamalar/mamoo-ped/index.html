@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAMOO — İyi burunların hakkı taze mama</title>
+    <meta name="description" content="MAMOO: köpeğin için yavaş pişirilmiş, gramına kadar porsiyonlanmış taze mama. İki haftada bir kapına gelir." />
+    <meta property="og:title" content="MAMOO — İyi burunların hakkı taze mama" />
+    <meta property="og:description" content="Yavaş pişmiş taze mama, köpeğine göre porsiyon, iki haftada bir teslim." />
+    <!-- Favicon gömülü (data URI): kök klasörde de, dist içinde de çalışır, 404 vermez. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231A1311'/%3E%3Ccircle cx='23' cy='32' r='12' fill='%23FFFBF2'/%3E%3Ccircle cx='23' cy='32' r='5' fill='%231A1311'/%3E%3Ccircle cx='45' cy='32' r='12' fill='%23FFFBF2'/%3E%3Ccircle cx='45' cy='32' r='5' fill='%231A1311'/%3E%3C/svg%3E"
+      type="image/svg+xml"
+    />
+    <style>
+      /* Açılış ekranı: sayfa HİÇBİR an beyaz görünmesin. Bu katman ilk bayttan itibaren
+         krem zemin + logoyu gösterir, React bağlanınca kaldırılır. */
+      html,
+      body {
+        margin: 0;
+        background: #fff3dc;
+      }
+      #acilis {
+        position: fixed;
+        inset: 0;
+        background: #fff3dc;
+        color: #1a1311;
+        font-family: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        padding: 24px;
+        z-index: 9;
+      }
+      #acilis .logo {
+        font-family: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
+        font-weight: 900;
+        font-size: clamp(64px, 16vw, 168px);
+        line-height: 0.82;
+        letter-spacing: -0.03em;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #acilis .goz {
+        display: inline-block;
+        width: 0.62em;
+        height: 0.62em;
+        border: 0.07em solid #1a1311;
+        border-radius: 50%;
+        background: #fffbf2;
+        position: relative;
+        margin: 0 0.02em;
+        flex: none;
+      }
+      #acilis .goz::after {
+        content: '';
+        position: absolute;
+        inset: 26%;
+        border-radius: 50%;
+        background: #1a1311;
+      }
+      #acilis p {
+        max-width: 34ch;
+        margin: 18px auto 0;
+        font-size: clamp(15px, 2vw, 19px);
+        line-height: 1.45;
+      }
+      #acilis .not {
+        margin-top: 22px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.55;
+      }
+      /* React bağlandığında açılış katmanı yumuşakça çekilir */
+      #acilis.gitti {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <div id="acilis">
+      <h1 class="logo">MAM<span class="goz"></span></h1>
+      <p>İyi burunların hakkı taze mama.</p>
+      <p class="not">Yükleniyor</p>
+    </div>
+
+    <script
+      type="module"
+      src="/src/main.jsx"
+      onerror="window.__modulYuklenemedi && window.__modulYuklenemedi()"
+    ></script>
+    <script>
+      ;(function () {
+        var acilis = document.getElementById('acilis')
+        var kok = document.getElementById('root')
+        if (!acilis || !kok) return
+
+        function kapat() {
+          if (!acilis) return
+          acilis.classList.add('gitti')
+          setTimeout(function () {
+            if (acilis.parentNode) acilis.parentNode.removeChild(acilis)
+          }, 300)
+        }
+
+        // Otomatik önizleme/ekran görüntüsü aracı: açılış katmanını hiç gösterme.
+        // React senkron render ettiği için içerik ilk karede hazır olur.
+        if (navigator.webdriver === true) {
+          acilis.parentNode.removeChild(acilis)
+          acilis = null
+        } else {
+          // React bağlanınca açılış katmanını kaldır
+          var sayac = 0
+          var gozle = setInterval(function () {
+            if (kok.children.length) {
+              clearInterval(gozle)
+              kapat()
+            } else if (++sayac > 100) {
+              clearInterval(gozle)
+            }
+          }, 80)
+        }
+
+        // Kök klasör doğrudan servis edildiyse tarayıcı ham JSX'i çalıştıramaz (MIME hatası):
+        // React hiç başlamaz, açılış katmanında kalırdı. Bu durumda derlenmiş sürüm varsa oraya
+        // geç. Yönlendirme YALNIZ modül gerçekten yüklenemediğinde yapılır — zamanlayıcıyla
+        // değil — böylece normal çalışan sayfa hiçbir koşulda yer değiştirmez.
+        window.__modulYuklenemedi = function () {
+          if (kok.children.length) return
+          if (location.pathname.indexOf('/dist/') !== -1) return
+          fetch('./dist/index.html', { method: 'HEAD' })
+            .then(function (r) {
+              if (r.ok) location.replace('./dist/index.html')
+            })
+            .catch(function () {})
+        }
+      })()
+    </script>
+  </body>
+</html>

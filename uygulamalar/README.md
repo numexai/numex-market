@@ -1,6 +1,6 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **112 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **113 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
@@ -149,11 +149,12 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Numex Devre — Akıllı Elektronik Laboratuvarı**](tessdusunce2/) | Gerçek elektriksel hesaplama yapan etkileşimli DC devre simülatörü: pil, direnç, LED ve anahtarlarla devre kur; seri, paralel ve kısa devre örnekleri. |
 | [**Optik Laboratuvar**](optik-labaratuvar/) | Işık kaynakları, aynalar ve merceklerle ışının yolunu canlı izlediğin etkileşimli optik deney ortamı; SVG/PNG ve rapor çıktısı. |
 
-## 📦 Diğer (4)
+## 📦 Diğer (5)
 
 | Uygulama | Ne yapar |
 |---|---|
 | [**kor ates**](kor-ates/) | `uberdesigner.ai/t/easylog/ember` şablonunun mekaniğinden esinlenilmiş, sıfırdan yazılmış tek sayfalık bir restoran arayüzü. Şablonun görseli/kodu kullanılmadı; etkileşim fikri (piksellerden çözülen ön yükleme, imlecin boyadığı kor) yeniden kuruldu. |
 | [**kor ates mangal ekibi**](kor-ates-mangal-ekibi/) | İstek: İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web sitesi canlı olacak mouse ile ateşin üzerine geldiğimizde ateş daha çok kızacak karanlık tema yazıların böyle okunaklı olmasını istiyorum senin de böyle dolu dolu güzel görünmesini istiyorum animasyonunu site bekl |
+| [**mamoo ped**](mamoo-ped/) | Köpek maması markası MAMOO için tek sayfalık, animasyonlu tanıtım sitesi. |
 | [**Numex Widget**](numex-widget/) | Tek dosyalık, bağımlılıksız hareketli widget gridi (3 × 2). Referans: uiverse.io "six widgets" bileşeni. |
 | [**rose parfum**](rose-parfum/) |  |
