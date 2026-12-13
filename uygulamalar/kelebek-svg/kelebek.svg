@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 18 800 600" width="800" height="600"
+     role="img" aria-labelledby="kbTitle kbDesc">
+  <title id="kbTitle">Gerçekçi monark kelebeği</title>
+  <desc id="kbDesc">Kanatları iki yana açık bir monark kelebeği: turuncu kanat zemininde siyah damarlar, kenarlarda beyaz benekler.</desc>
+
+  <defs>
+    <linearGradient id="gFore" x1="0.1" y1="0.95" x2="0.9" y2="0.05">
+      <stop offset="0" stop-color="#A83A0B"/>
+      <stop offset="0.32" stop-color="#DE5F1B"/>
+      <stop offset="0.66" stop-color="#F69333"/>
+      <stop offset="0.86" stop-color="#F9A344"/>
+      <stop offset="1" stop-color="#E87420"/>
+    </linearGradient>
+
+    <linearGradient id="gHind" x1="0.15" y1="0.05" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#C64E16"/>
+      <stop offset="0.40" stop-color="#EC7722"/>
+      <stop offset="0.75" stop-color="#F8A044"/>
+      <stop offset="1" stop-color="#FCC079"/>
+    </linearGradient>
+
+    <radialGradient id="gRoot" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="0" stop-color="#4A1704" stop-opacity="0.42"/>
+      <stop offset="0.45" stop-color="#4A1704" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#4A1704" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="gBody" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#3B2618"/>
+      <stop offset="0.35" stop-color="#543A26"/>
+      <stop offset="0.70" stop-color="#332113"/>
+      <stop offset="1" stop-color="#1C1108"/>
+    </linearGradient>
+
+    <linearGradient id="gSheen" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="pScales" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#6B2A06" opacity="0.40"/>
+      <circle cx="6.5" cy="6.5" r="1.1" fill="#FFD9A0" opacity="0.30"/>
+    </pattern>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#20100A" flood-opacity="0.22"/>
+    </filter>
+
+    <filter id="fSoft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+
+    <filter id="fEdge" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+
+    <!-- kanat konturları -->
+    <path id="pFore" d="M 409 236 C 452 196 512 164 566 146 C 592 137 612 138 617 153
+                         C 627 179 616 225 598 263 C 580 301 552 337 516 359
+                         C 480 381 440 367 418 331 C 404 307 402 264 409 236 Z"/>
+    <path id="pHind" d="M 412 306 C 462 292 520 306 552 342 C 582 376 588 428 560 470
+                         C 528 518 470 528 438 498 C 414 476 406 430 408 386
+                         C 409 356 408 328 412 306 Z"/>
+
+    <clipPath id="cpFore"><use xlink:href="#pFore"/></clipPath>
+    <clipPath id="cpHind"><use xlink:href="#pHind"/></clipPath>
+  </defs>
+
+  <g filter="url(#softShadow)">
+
+    <!-- tek yarım: sağ kanatlar, sonra aynalanır -->
+    <g id="half">
+
+      <!-- kanat kenarı saçağı -->
+      <use xlink:href="#pHind" fill="none" stroke="#8A4413" stroke-width="5" stroke-dasharray="1.6 3.6" opacity="0.75"/>
+      <use xlink:href="#pFore" fill="none" stroke="#8A4413" stroke-width="5" stroke-dasharray="1.6 3.6" opacity="0.75"/>
+
+      <!-- ARKA KANAT -->
+      <g clip-path="url(#cpHind)">
+        <use xlink:href="#pHind" fill="url(#gHind)"/>
+        <use xlink:href="#pHind" fill="url(#pScales)" opacity="0.5"/>
+        <use xlink:href="#pHind" fill="url(#gRoot)"/>
+        <use xlink:href="#pHind" fill="none" stroke="#2A1608" stroke-width="30" opacity="0.38" filter="url(#fSoft)"/>
+        <g stroke="#3A1B07" fill="none" stroke-linecap="round" opacity="0.82">
+          <path d="M 413 330 Q 480 330 542 328" stroke-width="3.2"/>
+          <path d="M 413 330 Q 500 355 580 382" stroke-width="3.0"/>
+          <path d="M 413 330 Q 512 400 582 436" stroke-width="3.0"/>
+          <path d="M 413 330 Q 512 452 548 480" stroke-width="2.8"/>
+          <path d="M 413 330 Q 478 452 470 512" stroke-width="2.6"/>
+          <path d="M 413 330 Q 448 448 424 505" stroke-width="2.2"/>
+        </g>
+        <use xlink:href="#pHind" fill="none" stroke="#1C0E05" stroke-width="17" stroke-linejoin="round"/>
+        <g fill="#F7EEDC">
+          <circle cx="552" cy="350" r="3.2"/>
+          <circle cx="565" cy="372" r="3.4"/>
+          <circle cx="573" cy="404" r="3.4"/>
+          <circle cx="570" cy="436" r="3.2"/>
+          <circle cx="551" cy="470" r="2.9"/>
+          <circle cx="523" cy="498" r="3.3"/>
+          <circle cx="491" cy="508" r="3.0"/>
+          <circle cx="461" cy="505" r="3.2"/>
+        </g>
+      </g>
+
+      <!-- ÖN KANAT -->
+      <g clip-path="url(#cpFore)">
+        <use xlink:href="#pFore" fill="url(#gFore)"/>
+        <use xlink:href="#pFore" fill="url(#pScales)" opacity="0.45"/>
+        <use xlink:href="#pFore" fill="url(#gRoot)"/>
+        <use xlink:href="#pFore" fill="none" stroke="#2A1608" stroke-width="30" opacity="0.34" filter="url(#fSoft)"/>
+
+        <!-- uçtaki koyu bölge (yumuşak geçişli) -->
+        <path d="M 545 136 H 650 V 286 C 616 254 595 216 581 190 C 571 173 556 150 545 136 Z"
+              fill="#1A0F07" opacity="0.6" filter="url(#fSoft)"/>
+        <path d="M 545 136 H 650 V 286 C 616 254 595 216 581 190 C 571 173 556 150 545 136 Z"
+              fill="#150C06" opacity="0.97" filter="url(#fEdge)"/>
+
+        <!-- kanat üstü ışık vurgusu -->
+        <ellipse cx="478" cy="206" rx="84" ry="46" fill="#FFDCA8" opacity="0.12"
+                 transform="rotate(-24 478 206)" filter="url(#fSoft)"/>
+
+        <!-- damarlar -->
+        <g stroke="#3A1B07" fill="none" stroke-linecap="round" opacity="0.85">
+          <path d="M 420 300 Q 500 230 606 158" stroke-width="3.6"/>
+          <path d="M 420 300 Q 520 240 618 182" stroke-width="3.2"/>
+          <path d="M 420 300 Q 540 262 610 212" stroke-width="3.0"/>
+          <path d="M 420 300 Q 545 282 600 246" stroke-width="2.8"/>
+          <path d="M 420 300 Q 540 306 580 286" stroke-width="2.6"/>
+          <path d="M 420 300 Q 520 330 552 332" stroke-width="2.4"/>
+          <path d="M 420 300 Q 480 350 512 360" stroke-width="2.2"/>
+        </g>
+
+        <!-- kanat zarı parlaklığı -->
+        <use xlink:href="#pFore" fill="url(#gSheen)"/>
+
+        <!-- kenar bandı -->
+        <use xlink:href="#pFore" fill="none" stroke="#1C0E05" stroke-width="18" stroke-linejoin="round"/>
+
+        <g fill="#F7EEDC">
+          <circle cx="606" cy="162" r="3.2"/>
+          <circle cx="613" cy="184" r="3.4"/>
+          <circle cx="610" cy="210" r="3.2"/>
+          <circle cx="601" cy="238" r="3.4"/>
+          <circle cx="591" cy="262" r="2.9"/>
+          <circle cx="576" cy="286" r="3.3"/>
+          <circle cx="553" cy="310" r="3.0"/>
+          <circle cx="536" cy="332" r="3.3"/>
+          <circle cx="516" cy="348" r="2.8"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- sol kanatlar: aynalama -->
+    <use xlink:href="#half" transform="translate(800,0) scale(-1,1)"/>
+
+    <!-- ANTENLER -->
+    <g fill="none" stroke="#221208" stroke-width="3.2" stroke-linecap="round">
+      <path d="M 405 196 C 425 166 457 140 487 126"/>
+      <path d="M 395 196 C 375 166 343 140 313 126"/>
+    </g>
+    <g fill="#2A1608">
+      <ellipse cx="490" cy="124" rx="8" ry="4.6" transform="rotate(-30 490 124)"/>
+      <ellipse cx="310" cy="124" rx="8" ry="4.6" transform="rotate(30 310 124)"/>
+    </g>
+
+    <!-- GÖVDE -->
+    <g>
+      <!-- karın -->
+      <path d="M 386 282 C 380 330 388 386 396 430 C 398 440 402 440 404 430
+               C 412 386 420 330 414 282 Z" fill="url(#gBody)"/>
+      <g stroke="#7E5B3C" stroke-width="1.2" fill="none" opacity="0.5">
+        <path d="M 388 302 C 396 308 404 308 412 302"/>
+        <path d="M 387 324 C 396 330 404 330 413 324"/>
+        <path d="M 387 346 C 396 352 404 352 413 346"/>
+        <path d="M 388 368 C 396 374 404 374 412 368"/>
+        <path d="M 390 390 C 396 396 403 396 409 390"/>
+        <path d="M 392 410 C 397 415 403 415 407 410"/>
+      </g>
+
+      <!-- göğüs -->
+      <ellipse cx="400" cy="258" rx="22" ry="33" fill="url(#gBody)"/>
+      <ellipse cx="392" cy="250" rx="8" ry="16" fill="#6B4A31" opacity="0.35"/>
+
+      <!-- baş -->
+      <ellipse cx="400" cy="212" rx="17" ry="15" fill="url(#gBody)"/>
+      <ellipse cx="389" cy="210" rx="6.5" ry="7.5" fill="#120B05"/>
+      <ellipse cx="411" cy="210" rx="6.5" ry="7.5" fill="#120B05"/>
+      <circle cx="387.5" cy="207.5" r="1.8" fill="#F3E7D4" opacity="0.7"/>
+      <circle cx="409.5" cy="207.5" r="1.8" fill="#F3E7D4" opacity="0.7"/>
+    </g>
+  </g>
+</svg>

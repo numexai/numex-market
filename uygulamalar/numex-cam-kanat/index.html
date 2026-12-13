@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Cam Kanat Müzesi — kelebeğin rengi pigmente değil ışığa bağlıdır. Kanat çırpan kelebek, cam panellerde akan tür kataloğu." />
+<meta name="theme-color" content="#040405" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23040a0d'/%3E%3Cpath d='M16 9c4-5 12-4 12 2 0 5-7 9-12 11-5-2-12-6-12-11 0-6 8-7 12-2z' fill='%232fe3f0'/%3E%3C/svg%3E" />
+<title>Cam Kanat Müzesi — CKM</title>
+<link rel="stylesheet" href="stil.css" />
+</head>
+<body>
+
+<!-- Kelebek görselleri kelebek.js içindeki KATMANLAR dizisinden gelir; her görsel iki yarıya bölünüp kanat olarak çırpar. -->
+
+
+<main class="sahne" id="sahne">
+  <div class="ortam" aria-hidden="true"></div>
+
+  <!-- arka planda akan cam paneller -->
+  <div class="serit-kap" aria-hidden="true">
+    <div class="serit" id="serit"></div>
+  </div>
+
+  <!-- kelebek: her katman bir renk; katmanlar sırayla görünüp kelebeğin rengini değiştirir -->
+  <div class="kelebek-yer">
+    <div class="kelebek-isima" aria-hidden="true"></div>
+    <div class="kelebek-renk" id="kelebekRenk">
+      <div class="kelebek" id="kelebek" role="img" aria-label="Kanatlarını çırpan, rengi değişen kristal kelebek"></div>
+    </div>
+  </div>
+
+
+  <header class="ust">
+    <nav class="menu" aria-label="Ana menü">
+      <a href="#dizin" class="etkin">DİZİN</a>
+      <a href="#hakkinda">HAKKINDA</a>
+      <a href="#kelebek">KELEBEK</a>
+      <a href="#iletisim">İLETİŞİM</a>
+    </nav>
+    <div class="logo">CKM</div>
+    <a class="iletisim" href="#iletisim">İLETİŞİME GEÇ <span aria-hidden="true">→</span></a>
+  </header>
+
+  <section class="alt">
+    <h1 class="baslik">
+      <span class="maske"><span class="kelime" id="k1">CAM</span></span>
+      <span class="maske"><span class="kelime" id="k2">KANAT</span></span>
+    </h1>
+    <div class="yan">
+      <p class="tur-not" id="turNot">Camgöbeği · ışığı kıran kanat</p>
+      <p class="aciklama">Bu rengi hiçbir pigment yapmaz. Kanat binlerce minik puldan oluşur; ışığı kırar, geri gönderir ve rengi kendisi üretir.</p>
+      <p class="ipucu">AŞAĞI KAYDIR · DÖRT GÖRÜNÜM</p>
+    </div>
+  </section>
+</main>
+
+<script src="kelebek.js"></script>
+</body>
+</html>

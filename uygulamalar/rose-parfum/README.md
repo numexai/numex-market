@@ -1,8 +1,8 @@
-# rose parfum
+# Rose Essence — Parfüm Tanıtımı
 
-> **rose parfum** — Numex AI'nın otonom olarak yazıp test ettiği ücretsiz, açık kaynak bir **web uygulaması**. Kurulum yok, tarayıcıda çalışır.
+> **Rose Essence — Parfüm Tanıtımı** — Numex AI'nın otonom olarak yazıp test ettiği ücretsiz, açık kaynak bir **web uygulaması**. Kurulum yok, tarayıcıda çalışır.
 
-
+Isparta gülünden Rose Essence parfümü için animasyonlu tanıtım sitesi: üç katman, koku notaları, altın ışık ve kadife yaprak sahneleri.
 
 [![StackBlitz'te aç](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/rose-parfum) [![CodeSandbox'ta aç](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/rose-parfum)
 

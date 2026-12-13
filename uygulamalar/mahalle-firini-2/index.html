@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahalle Fırını · Sıcak Tezgâh</title>
+<meta name="description" content="Mahalle Fırını — taş fırın, odun ekmeği. Simit, pide, poğaça ve ekmek çeşitleri her gün sıcak tezgâhta. Online sipariş, teslim saati seçimi.">
+<meta name="theme-color" content="#2c1d13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23bf5a1e'/%3E%3Cpath d='M14 40c0-9 8-16 18-16s18 7 18 16' fill='none' stroke='%23fff6e8' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M22 34l2 6M32 31v9M42 34l-2 6' stroke='%23fff6e8' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="ust">
+  <a class="marka" href="#top">
+    <span class="marka-ikon" aria-hidden="true">🔥</span>
+    <span>Mahalle Fırını</span>
+  </a>
+  <div class="ust-sag">
+    <span class="durum-pill" id="ustDurum" aria-live="polite">Çalışma saati hesaplanıyor…</span>
+    <button class="sepet-dugme" id="sepetAc" type="button" aria-haspopup="dialog" aria-controls="cekmece">
+      Sepet<span class="adet" id="sepetAdet">0</span>
+      <span class="sepet-tutar" id="sepetTutar">0,00 ₺</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="vitrin" id="top" aria-label="Mahalle Fırını vitrini">
+    <img class="vitrin-foto" src="assets/firin.png" width="1280" height="960"
+         alt="Mahalle Fırını’nın ahşap tezgâhı: cam vitrinde sıcak ekmekler, arka planda taş fırın ve hamur ustası.">
+    <div class="vitrin-karartma" aria-hidden="true"></div>
+    <canvas id="buhar" aria-hidden="true"></canvas>
+
+    <div class="vitrin-icerik">
+      <p class="on-yazi">Taş Fırın · Odun Ekmeği</p>
+      <h1>Mahalle Fırını</h1>
+      <p class="vitrin-alt">Sabah erkenden yanan taş fırın; simit, pide, poğaça ve odun ekmeği gün boyu tezgâhta.</p>
+      <div class="vitrin-dugme">
+        <a class="btn btn-ates" href="#urunler">Sıcak Tezgâh</a>
+        <a class="btn btn-cizgi" href="#siparis">Sipariş Ver</a>
+      </div>
+      <p class="durum-satir">
+        <span class="nokta" aria-hidden="true"></span>
+        <span id="durumMetin">Çalışma saati hesaplanıyor…</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="bolum" id="urunler" aria-labelledby="urunlerBaslik">
+    <div class="bolum-bas">
+      <div>
+        <p class="etiket">Bugün fırından</p>
+        <h2 id="urunlerBaslik">Sıcak Tezgâh</h2>
+      </div>
+      <p class="bolum-not">Tükendi yazanlar bir sonraki pişimi bekliyor. Kategoriye göre süzebilirsin.</p>
+    </div>
+
+    <div class="suzgec" id="suzgec" role="group" aria-label="Kategoriye göre süz"></div>
+
+    <div class="izgara" id="urunlerListe"></div>
+    <p class="bos-mesaj" id="bosMesaj" hidden>Bu kategoride şu an ürün yok.</p>
+  </section>
+
+  <section class="bolum bolum-siparis" id="siparis" aria-labelledby="siparisBaslik">
+    <div class="bolum-bas">
+      <div>
+        <p class="etiket">Tezgâhtan teslim</p>
+        <h2 id="siparisBaslik">Sipariş</h2>
+      </div>
+      <p class="bolum-not">Adını, telefonunu ve teslim saatini yaz; siparişin o saatte hazır olsun.</p>
+    </div>
+
+    <div class="siparis-izgara">
+      <form class="form" id="siparisForm" novalidate>
+        <div class="alan" id="alanAd">
+          <label for="ad">Ad Soyad</label>
+          <input id="ad" name="ad" type="text" autocomplete="name" placeholder="Örn. Ayşe Yılmaz">
+          <p class="hata-metin" id="hataAd" role="alert"></p>
+        </div>
+
+        <div class="alan" id="alanTelefon">
+          <label for="telefon">Telefon</label>
+          <input id="telefon" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="0532 123 45 67">
+          <p class="ipucu">Cep telefonu: 5 ile başlayan 10 hane.</p>
+          <p class="hata-metin" id="hataTelefon" role="alert"></p>
+        </div>
+
+        <div class="alan" id="alanSaat">
+          <label for="teslim">Teslim saati</label>
+          <select id="teslim" name="teslim">
+            <option value="">Saat seçin</option>
+          </select>
+          <p class="hata-metin" id="hataSaat" role="alert"></p>
+        </div>
+
+        <p class="form-hata" id="formHata" role="alert" hidden></p>
+
+        <button class="btn btn-ates tam" type="submit">Siparişi Tamamla</button>
+        <p class="kucuk-not">Siparişin belirttiğin saatte tezgâhta hazır olur.</p>
+      </form>
+
+      <aside class="ozet" aria-label="Sepet özeti">
+        <h3>Sepetin</h3>
+        <ul class="ozet-liste" id="ozetListe"></ul>
+        <p class="ozet-bos" id="ozetBos">Sepetin boş. Yukarıdaki tezgâhtan ürün ekleyebilirsin.</p>
+        <div class="ozet-satir"><span>Toplam</span><b id="ozetToplam">0,00 ₺</b></div>
+        <button class="btn btn-cizgi tam" id="ozetCekmece" type="button">Sepeti düzenle</button>
+      </aside>
+    </div>
+
+    <div class="onay" id="onay" hidden aria-live="polite">
+      <h3>Siparişin alındı</h3>
+      <p class="onay-no" id="onayNo"></p>
+      <dl class="onay-ozet" id="onayOzet"></dl>
+      <button class="btn btn-cizgi" id="yeniSiparis" type="button">Yeni sipariş</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="alt">
+  <p><strong>Mahalle Fırını</strong> · Taş Fırın – Odun Ekmeği</p>
+  <p class="alt-saat" id="altSaat"></p>
+</footer>
+
+<div class="perde" id="perde" hidden></div>
+
+<aside class="cekmece" id="cekmece" role="dialog" aria-modal="true" aria-labelledby="cekmeceBaslik" aria-hidden="true">
+  <div class="cekmece-bas">
+    <h2 id="cekmeceBaslik">Sepetin</h2>
+    <button class="kapat" id="sepetKapat" type="button" aria-label="Sepeti kapat">×</button>
+  </div>
+  <div class="cekmece-govde">
+    <ul class="sepet-liste" id="sepetListe"></ul>
+    <p class="ozet-bos" id="sepetBos">Sepetin boş. Tezgâhtan bir şeyler ekle.</p>
+  </div>
+  <div class="cekmece-alt">
+    <div class="ozet-satir"><span>Toplam</span><b id="sepetToplam">0,00 ₺</b></div>
+    <a class="btn btn-ates tam" id="sipariseGec" href="#siparis">Siparişe geç</a>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

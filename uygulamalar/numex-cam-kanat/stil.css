@@ -1,0 +1,526 @@
+/* Cam Kanat Müzesi — sahne stilleri */
+
+:root {
+  --zemin: #040405;
+  --yazi: #eef1f3;
+  --soluk: #8d949b;
+  --vurgu: #2fe3f0;
+  --ton: 0deg;
+  --doy: 1.05;
+  --par: 1;
+  --kb-w: clamp(300px, 56vw, 830px);
+  --kenar: 34px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  /* NUMEX-DÜZELTME (2026-12-13): overflow-x:hidden gövdeyi kaydırma kabı yapıp position:sticky sahneyi bozuyordu (kaydırınca ekran siyah kalıyordu). clip kabı oluşturmaz. */
+  overflow-x: clip;
+  background: var(--zemin);
+  color: var(--yazi);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { height: 400vh; }
+
+.tanimlar { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- sahne ---------- */
+
+.sahne {
+  /* NUMEX-DÜZELTME (2026-12-13): Sabit konum, kaydırma sırasında sahnenin ekranda kalmasını garanti eder (sticky, gövde kaydırma kabı olduğunda çalışmıyordu). */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
+}
+
+.ortam {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(120% 78% at 50% 44%, rgba(22, 68, 78, .34), transparent 62%),
+    radial-gradient(90% 60% at 50% 112%, rgba(11, 46, 56, .55), transparent 62%),
+    var(--zemin);
+}
+
+.ortam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(115% 100% at 50% 46%, transparent 42%, rgba(0, 0, 0, .8) 100%);
+}
+
+/* ---------- akan cam paneller ---------- */
+
+.serit-kap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 46%;
+  height: 280px;
+  transform: translateY(-50%);
+  z-index: 1;
+  perspective: 1300px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+}
+
+.serit-kap::before {
+  content: "";
+  position: absolute;
+  inset: -18% 6%;
+  background: radial-gradient(50% 60% at 50% 50%,
+      color-mix(in srgb, var(--vurgu) 24%, transparent),
+      transparent 72%);
+  filter: blur(46px);
+  transition: background .9s ease;
+  pointer-events: none;
+}
+
+.serit {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.panel {
+  position: relative;
+  flex: 0 0 320px;
+  height: 196px;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #000;
+  will-change: transform;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, .22),
+    0 0 44px rgba(140, 245, 255, .2),
+    inset 0 0 40px rgba(255, 255, 255, .1);
+  transition: box-shadow .5s ease;
+}
+
+/* panelde kristal kelebek görüntüsü: saydam zeminli, ekranın içinde süzülür */
+.panel-kb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4% 2%;
+  display: block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: panelSuz 7.5s ease-in-out infinite;
+  filter: saturate(1.32) contrast(1.08) brightness(1.18) drop-shadow(0 0 26px rgba(150, 240, 255, .45));
+}
+
+@keyframes panelSuz {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  50%      { transform: translateY(-7%) rotate(-2.4deg) scale(1.06); }
+}
+
+/* panel zemini: her ekranın kendi rengi */
+.panel-zemin {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .9;
+}
+
+/* panel tonu: fotoğrafın üstüne renk, ekran gibi parlasın */
+.panel-renk {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  mix-blend-mode: overlay;
+  opacity: .22;
+  pointer-events: none;
+}
+
+/* ekran parlaması */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(104deg,
+      rgba(255, 255, 255, .24) 0%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, .04) 62%,
+      rgba(255, 255, 255, .2) 100%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* kenarları karart */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(125% 125% at 50% 50%, transparent 48%, rgba(0, 0, 0, .45) 100%);
+  pointer-events: none;
+}
+
+/* ---------- kelebek ---------- */
+
+.kelebek-yer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.kelebek-isima {
+  position: absolute;
+  width: calc(var(--kb-w) * 1.6);
+  height: calc(var(--kb-w) * 1.05);
+  background: radial-gradient(50% 52% at 50% 50%,
+      color-mix(in srgb, var(--vurgu) 34%, transparent),
+      transparent 70%);
+  filter: blur(56px);
+  transition: background .9s ease;
+}
+
+.kelebek-renk {
+  pointer-events: auto;
+  filter: saturate(var(--doy)) brightness(var(--par));
+  transition: filter .5s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* imleç kanada değince renk canlı biçimde kayar, çekilince yumuşakça döner */
+.kelebek-renk:hover,
+body.dokunma .kelebek-renk {
+  filter: hue-rotate(calc(var(--ton) + 155deg)) saturate(1.5) brightness(1.14);
+  transition: filter .8s cubic-bezier(.4, 0, .2, 1);
+}
+
+.kelebek {
+  position: relative;
+  width: var(--kb-w);
+  aspect-ratio: 3 / 2;
+  perspective: 1200px;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* her katman bir renk sürümü: sırayla görünür, renk böyle değişir */
+.katman {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.1s ease;
+  transform-style: preserve-3d;
+}
+
+.katman.etkin { opacity: 1; }
+
+.kanat {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* görselin iki yarısı: sol ve sağ kanat */
+.kanat img {
+  position: absolute;
+  top: 0;
+  width: 200%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  filter: drop-shadow(0 0 30px rgba(130, 235, 255, .26));
+}
+
+.kanat-sol { left: 0; transform-origin: 100% 50%; animation: cirpSol 1.7s cubic-bezier(.45, 0, .55, 1) infinite; }
+.kanat-sag { right: 0; transform-origin: 0% 50%; animation: cirpSag 1.7s cubic-bezier(.45, 0, .55, 1) infinite; }
+
+.kanat-sol img { left: 0; }
+.kanat-sag img { left: -100%; }
+
+@keyframes cirpSol {
+  0%, 100% { transform: rotateY(0deg) rotateZ(0deg); }
+  46%      { transform: rotateY(44deg) rotateZ(-2.2deg); }
+}
+
+@keyframes cirpSag {
+  0%, 100% { transform: rotateY(0deg) rotateZ(0deg); }
+  46%      { transform: rotateY(-44deg) rotateZ(2.2deg); }
+}
+
+/* ---------- üst menü ---------- */
+
+.ust {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 6;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 26px var(--kenar);
+  font-size: 11px;
+  letter-spacing: .15em;
+}
+
+.menu { display: flex; gap: 26px; }
+
+.menu a,
+.iletisim {
+  color: var(--soluk);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.menu a:hover,
+.menu a.etkin,
+.iletisim:hover { color: #fff; }
+
+.logo {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .34em;
+}
+
+.iletisim {
+  justify-self: end;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
+}
+
+/* ---------- alt yazı bloğu ---------- */
+
+.alt {
+  position: absolute;
+  left: var(--kenar);
+  right: var(--kenar);
+  bottom: 42px;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.ust-yazi {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  font-size: 11px;
+  letter-spacing: .17em;
+  color: var(--soluk);
+}
+
+.nokta {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vurgu);
+  box-shadow: 0 0 12px var(--vurgu);
+  transition: background .6s ease, box-shadow .6s ease;
+}
+
+.baslik {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2em;
+  margin: 0;
+  font-size: clamp(40px, 8.8vw, 132px);
+  font-weight: 500;
+  line-height: .9;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  transform: translate3d(0, 0, 0);
+}
+
+.maske {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: .05em;
+}
+
+.kelime { display: inline-block; will-change: transform; }
+
+.kelime.degis { animation: kelimeGir .78s cubic-bezier(.2, .85, .2, 1) both; }
+
+@keyframes kelimeGir {
+  from { transform: translateY(108%); opacity: .2; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.yan {
+  flex: 0 0 auto;
+  max-width: 336px;
+  margin-left: auto;
+  padding-right: 4px;
+  text-align: right;
+}
+
+.tur-not {
+  margin: 0 0 8px;
+  font-size: 10px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--vurgu);
+  transition: color .6s ease;
+}
+
+.aciklama {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: #a3aab1;
+  text-wrap: pretty;
+}
+
+.yan-alt {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.sayac {
+  font-size: 11px;
+  letter-spacing: .22em;
+  color: #6d747b;
+}
+
+.dugme {
+  padding: 11px 24px;
+  border-radius: 999px;
+  background: #f1f4f6;
+  color: #05070a;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-decoration: none;
+  transition: background .35s ease, transform .35s ease;
+}
+
+.dugme:hover { background: var(--vurgu); transform: translateY(-2px); }
+
+.ipucu {
+  margin: 12px 0 0;
+  font-size: 9px;
+  letter-spacing: .26em;
+  color: #5f666c;
+}
+
+/* ---------- görünüm sayfalayıcı ---------- */
+
+.sayfalayici {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.sayfalayici button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .22);
+  cursor: pointer;
+  transition: background .4s ease, transform .4s ease, box-shadow .4s ease;
+}
+
+.sayfalayici button:hover { background: rgba(255, 255, 255, .55); }
+
+.sayfalayici button.etkin {
+  background: var(--vurgu);
+  box-shadow: 0 0 12px var(--vurgu);
+  transform: scale(1.4);
+}
+
+/* ---------- uyarlamalar ---------- */
+
+@media (max-width: 1100px) {
+  :root { --kenar: 24px; }
+  .yan { max-width: 250px; }
+}
+
+@media (max-width: 860px) {
+  :root { --kb-w: min(95vw, 520px); --kenar: 18px; }
+
+  .ust {
+    grid-template-columns: 1fr auto;
+    padding: 18px var(--kenar);
+    font-size: 9.5px;
+    letter-spacing: .1em;
+  }
+
+  .logo { display: none; }
+  .menu { gap: 14px; }
+
+  .serit-kap { top: 42%; height: 190px; }
+  .panel { flex: 0 0 200px; height: 126px; border-radius: 8px; }
+
+  .alt {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    bottom: 20px;
+  }
+
+  .baslik { font-size: clamp(34px, 11vw, 66px); }
+
+  .yan {
+    max-width: none;
+    width: 100%;
+    text-align: left;
+  }
+
+  .yan-alt { justify-content: flex-start; }
+  .ipucu { display: none; }
+
+  .sayfalayici {
+    right: 10px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  .ust { grid-template-columns: 1fr; }
+  .iletisim { display: none; }
+  .menu { justify-content: space-between; gap: 8px; font-size: 9px; }
+  .serit-kap { top: 40%; height: 160px; }
+  .panel { flex: 0 0 172px; height: 108px; }
+  .baslik { font-size: clamp(32px, 10.5vw, 54px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kanat-sol, .kanat-sag { animation-duration: 9s; }
+}

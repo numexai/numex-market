@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Yayına alınca alan adını sitemap.xml ile aynı yapın.
+Sitemap: https://panoramafoto.com.tr/sitemap.xml
