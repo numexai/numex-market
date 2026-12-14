@@ -13,7 +13,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Hız Yarışı**](hiz-yarisi/) | PWA destekli tarayıcı yarış oyunu — skor tablosu ve mobil dokunmatik kontroller. |
 | [**Işın İzleyici 3D Labirent**](raycaster-3d/) | Saf JavaScript ile yazılmış DOOM-vari 3D raycasting oyun motoru — duvarlar, dokular ve akıcı hareket. |
 | [**Kayıp Eser Dosyası — Sarnıç Müzesi**](kayip-eser-dosyasi/) | Sarnıç Müzesi'nden çalınan Yıldız Küresi vakasını çözdüğün tek kişilik dedektiflik oyunu: delil masası, mantar pano, tanıklar ve zaman çizelgesi. |
-| [**Numex Candy**](numex-candy/) | Candy Crush tarzı, bölümlü şeker eşleştirme oyunu. Numex AI tarafından geliştirildi. |
+| [**Numex Candy**](numex-candy/) | Bölümlü, renkli şeker eşleştirme oyunu. Numex AI tarafından geliştirildi. |
 | [**Numex Contraption Lab — Çılgın Makineler Atölyesi**](mutluluk/) | Gerçek zamanlı fizik motoruyla zincirleme makineler kur: parçaları yerleştir, zili çaldır, bölümleri geç ya da serbest atölyede kendi makineni yap. |
 | [**Numex İpek Yolu — Ticaret İmparatorluğu**](ipek-yolu/) | İpek Yolu'nda kervan ticareti oyunu: akçe sermayesiyle şehirler arasında mal al-sat, pazarın nabzını izle, ticaret ağını büyüt. |
 | [**Numex Kozmik Çekirdek**](kozmik-cekirdek/) | Çekirdeğe tıkla, enerjisi dışa taşsın: tarayıcıda küçük, etkileşimli bir kozmik animasyon. |
@@ -106,7 +106,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Anadolu Atölyesi — Geometrik Desen Stüdyosu**](anadolu-atolyesi/) | Anadolu motifleriyle vektör tabanlı geometrik desen tasarımı: katmanlar, örnek kompozisyonlar, SVG ve PNG çıktısı. |
 | [**Markdown Not Defteri**](markdown-defter/) | Markdown ile yazıp anlık önizleme yapabildiğin modern not defteri. |
 | [**Nexus Komuta Merkezi**](nexus-command-center/) | Proje yönetim ve operasyon paneli: projeler, sürükle-bırak görev panosu, ekip iş yükü, geciken işler ve aktivite günlüğü; ilerleme görevlerden otomatik hesaplanır. Node/Express + JSON veri; canlı demoda veriler 30 dakikada bir sıfırlanır. |
-| [**NexusYazı**](nexusyazi/) | Word / Google Docs havasında modern kelime işlemci — zengin metin, otomatik kayıt, HTML/TXT dışa aktarma. |
+| [**NexusYazı**](nexusyazi/) | Tarayıcıda çalışan modern kelime işlemci — zengin metin, otomatik kayıt, HTML/TXT dışa aktarma. |
 | [**Numex Dream Studio — İnteraktif Hayal Atölyesi**](interaktif-jayal-dunyasi/) | Binlerce ışık parçacığıyla kendi görsel eserini üret: galaksi, kalp, kelebek, çiçek, yıldız ya da kendi ismin. Tamamen tarayıcıda çalışır. |
 | [**Numex Flow — Görsel Otomasyon Stüdyosu**](numex-flow/) | Düğümlerle kod yazmadan otomasyon kur: koşul dalları (IF/ELSE), hesaplama, veri filtreleme ve rapor; hazır örnekler, SVG/PNG çıktısı. |
 | [**Numex Flow Engine — Akış Editörü**](numex-flow-engine/) | Düğümleri sürükleyip bağlayarak akış kurduğun görsel editör; bağlantılara süre verilir, akış çalıştırılır, kaydedilir, dışa ve içe aktarılır. |
@@ -132,7 +132,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Demo E-Ticaret Mağazası**](eticaret-sitesi/) | Aydınlatma, seramik, tekstil ve yaşam objeleri satan, tam çalışan demo e-ticaret mağazası; sunucu ve veritabanı gerektirmez. |
 | [**Kütüphane Tanıtım Sitesi — 3D Gezintili**](kutuphane-sitesi/) | Halk kütüphanesi için tek sayfa tanıtım sitesi: gece cephe görseliyle açılış, hakkımızda, koleksiyonlar, hizmetler, çalışma saatleri ve etkinlikler. Görseller gerçek zamanlı 3D sahneden alındı; "3D Gezintiyi Başlat" düğmesi binayı tarayıcıda gezdirir. Ad, adres ve iletişim bilgileri örnektir. |
 | [**Mimarlık Ofisi Sitesi — Teknik Çizim ve 3D Villa**](mimarlik-ofisi-3d/) | Mimarlık ofisi için çok sayfalı tanıtım sitesi: projeler, AutoCAD estetiğinde teknik çizimler (plan, kesit, tesisat şemaları), hizmetler, çalışma süreci, hakkımızda ve iletişim. "3D Keşif" sayfasında modern villa tarayıcıda gezilir: çatıyı ve katları gizle/göster, gece/gündüz, malzeme değiştir. Projeler ve iletişim bilgileri temsilîdir. |
-| [**Minik Yıldızlar Anaokulu — Tanıtım Sitesi**](sdasdasdasdasdasd/) | Rengârenk, hareketli ve oynanabilir anaokulu tanıtım sitesi: hakkımızda, sınıflar, etkinlikler ve iletişim; içinde küçük bir renk oyunu. |
+| [**Minik Yıldızlar Anaokulu — Tanıtım Sitesi**](minik-yildizlar-anaokulu/) | Rengârenk, hareketli ve oynanabilir anaokulu tanıtım sitesi: hakkımızda, sınıflar, etkinlikler ve iletişim; içinde küçük bir renk oyunu. |
 | [**NovaX Akıllı Saat**](novax-saat/) | Akıllı saat konseptini tanıtan etkileşimli, animasyonlu ürün deneyimi sayfası. |
 | [**Numex Çekirdek — Tanıtım Sitesi**](numex-cekirdek/) | Numex Çekirdek'in tanıtım sitesi: katmanlar, modüller (Numex AI, CLI, Codex, SDK) ve özellikler. |
 | [**Numex Soft ID — Giriş Ekranı Tasarımı**](3d-sablon/) | Yumuşak (neumorphic) tasarımlı giriş ve kayıt ekranı şablonu; hazır demo hesabıyla denenir. |
@@ -153,12 +153,12 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 
 | Uygulama | Ne yapar |
 |---|---|
-| [**foto**](foto/) | İkinci el fotoğraf makinesi alım–satımı için tek sayfalık tanıtım/vitrin sitesi. |
-| [**kelebek svg**](kelebek-svg/) | Tek dosyalık, vektörel bir monark kelebeği illüstrasyonu ve onu sayfada ortalayan bir önizleme sayfası. Her boyutta net açılır; PNG'ye çevirmeye gerek yok. |
-| [**kor ates**](kor-ates/) | `uberdesigner.ai/t/easylog/ember` şablonunun mekaniğinden esinlenilmiş, sıfırdan yazılmış tek sayfalık bir restoran arayüzü. Şablonun görseli/kodu kullanılmadı; etkileşim fikri (piksellerden çözülen ön yükleme, imlecin boyadığı kor) yeniden kuruldu. |
-| [**kor ates mangal ekibi**](kor-ates-mangal-ekibi/) | İstek: İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web sitesi canlı olacak mouse ile ateşin üzerine geldiğimizde ateş daha çok kızacak karanlık tema yazıların böyle okunaklı olmasını istiyorum senin de böyle dolu dolu güzel görünmesini istiyorum animasyonunu site bekl |
-| [**mahalle fırını**](mahalle-firini-2/) | Tek sayfalık fırın sitesi: vitrin fotoğrafı üzerinde buhar efekti, kategoriye göre süzülen ürün tezgâhı, kalıcı sepet, Türkiye biçiminde telefon doğrulayan sipariş formu ve saate göre kendini güncelleyen açık/kapalı bilgisi. |
-| [**mamoo ped**](mamoo-ped/) | Köpek maması markası MAMOO için tek sayfalık, animasyonlu tanıtım sitesi. |
-| [**numex cam kanat**](numex-cam-kanat/) | Tek ekranlık, siyah sahnede geçen Türkçe bir kelebek girişi. Ortada kullanıcının verdiği |
-| [**Numex Widget**](numex-widget/) | Tek dosyalık, bağımlılıksız hareketli widget gridi (3 × 2). Referans: uiverse.io "six widgets" bileşeni. |
+| [**Cam Kanat — Kelebek Girişi**](numex-cam-kanat/) | Tek ekranlık, siyah sahnede geçen Türkçe bir kelebek girişi. Ortada kullanıcının verdiği |
+| [**Foto — İkinci El Fotoğraf Makinesi**](foto/) | İkinci el fotoğraf makinesi alım–satımı için tek sayfalık tanıtım/vitrin sitesi. |
+| [**Kor Ateş — Mangal Ekibi**](kor-ates-mangal-ekibi/) | İstek: İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web sitesi canlı olacak mouse ile ateşin üzerine geldiğimizde ateş daha çok kızacak karanlık tema yazıların böyle okunaklı olmasını istiyorum senin de böyle dolu dolu güzel görünmesini istiyorum animasyonunu site bekl |
+| [**Kor Ateş — Restoran Sitesi**](kor-ates/) | Sıfırdan yazılmış tek sayfalık restoran arayüzü: piksellerden çözülerek açılan giriş ekranı ve imlecin boyadığı kor efekti. |
+| [**Mahalle Fırını**](mahalle-firini-2/) | Tek sayfalık fırın sitesi: vitrin fotoğrafı üzerinde buhar efekti, kategoriye göre süzülen ürün tezgâhı, kalıcı sepet, Türkiye biçiminde telefon doğrulayan sipariş formu ve saate göre kendini güncelleyen açık/kapalı bilgisi. |
+| [**MAMOO — Köpek Maması Tanıtımı**](mamoo-ped/) | Köpek maması markası MAMOO için tek sayfalık, animasyonlu tanıtım sitesi. |
+| [**Monark Kelebek — SVG İllüstrasyon**](kelebek-svg/) | Tek dosyalık, vektörel bir monark kelebeği illüstrasyonu ve onu sayfada ortalayan bir önizleme sayfası. Her boyutta net açılır; PNG'ye çevirmeye gerek yok. |
+| [**Numex Widget**](numex-widget/) | Tek dosyalık, bağımlılıksız, hareketli 3 × 2 widget gridi. |
 | [**Rose Essence — Parfüm Tanıtımı**](rose-parfum/) | Isparta gülünden Rose Essence parfümü için animasyonlu tanıtım sitesi: üç katman, koku notaları, altın ışık ve kadife yaprak sahneleri. |

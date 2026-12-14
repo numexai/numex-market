@@ -57,12 +57,12 @@ Ayrıntılı dosya haritası: `.numex/PROJECT_MAP.md`
 
 ---
 
-[![StackBlitz'te aç](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/sdasdasdasdasdasd) [![CodeSandbox'ta aç](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/sdasdasdasdasdasd)
+[![StackBlitz'te aç](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/minik-yildizlar-anaokulu) [![CodeSandbox'ta aç](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/minik-yildizlar-anaokulu)
 
 **Kategori:** Web / OS · Numex AI tarafından otonom üretildi ve test edildi.
 
-- ▶️ [Canlı demo](https://dene.numexai.com.tr/sdasdasdasdasdasd/)
-- ⚡ Tarayıcıda aç ve düzenle: [StackBlitz](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/sdasdasdasdasdasd) · [CodeSandbox](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/sdasdasdasdasdasd) — kurulum yok
+- ▶️ [Canlı demo](https://dene.numexai.com.tr/minik-yildizlar-anaokulu/)
+- ⚡ Tarayıcıda aç ve düzenle: [StackBlitz](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/minik-yildizlar-anaokulu) · [CodeSandbox](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/minik-yildizlar-anaokulu) — kurulum yok
 - 🛍️ [Numex Market'te gör](https://market.numexai.com.tr) · 🏗️ [Numex Forge](https://forge.numexai.com.tr/explore/repos)
 - 💬 [Numex AI ile kendi uygulamanı yap](https://numexai.com.tr) — Türkçe yapay zekâ asistanı
 
