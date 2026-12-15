@@ -1,6 +1,6 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **117 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **118 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
@@ -149,12 +149,13 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Numex Devre — Akıllı Elektronik Laboratuvarı**](numex-devre/) | Gerçek elektriksel hesaplama yapan etkileşimli DC devre simülatörü: pil, direnç, LED ve anahtarlarla devre kur; seri, paralel ve kısa devre örnekleri. |
 | [**Optik Laboratuvar**](optik-laboratuvar/) | Işık kaynakları, aynalar ve merceklerle ışının yolunu canlı izlediğin etkileşimli optik deney ortamı; SVG/PNG ve rapor çıktısı. |
 
-## 📦 Diğer (9)
+## 📦 Diğer (10)
 
 | Uygulama | Ne yapar |
 |---|---|
 | [**Cam Kanat — Kelebek Girişi**](numex-cam-kanat/) | Tek ekranlık, siyah sahnede geçen Türkçe bir kelebek girişi. Ortada kullanıcının verdiği |
 | [**Foto — İkinci El Fotoğraf Makinesi**](foto/) | İkinci el fotoğraf makinesi alım–satımı için tek sayfalık tanıtım/vitrin sitesi. |
+| [**Kaya Mermer**](kaya-mermer/) | Gezilebilir 3B mermer atölyesi: çalışan vinç, ham bloklar, tezgâh, hayvan figürleri ve süit odası; hakkımızda ve galeri bölümleriyle tek sayfalık tanıtım sitesi. |
 | [**Kor Ateş — Mangal Ekibi**](kor-ates-mangal-ekibi/) | İstek: İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web sitesi canlı olacak mouse ile ateşin üzerine geldiğimizde ateş daha çok kızacak karanlık tema yazıların böyle okunaklı olmasını istiyorum senin de böyle dolu dolu güzel görünmesini istiyorum animasyonunu site bekl |
 | [**Kor Ateş — Restoran Sitesi**](kor-ates/) | Sıfırdan yazılmış tek sayfalık restoran arayüzü: piksellerden çözülerek açılan giriş ekranı ve imlecin boyadığı kor efekti. |
 | [**Mahalle Fırını**](mahalle-firini-2/) | Tek sayfalık fırın sitesi: vitrin fotoğrafı üzerinde buhar efekti, kategoriye göre süzülen ürün tezgâhı, kalıcı sepet, Türkiye biçiminde telefon doğrulayan sipariş formu ve saate göre kendini güncelleyen açık/kapalı bilgisi. |

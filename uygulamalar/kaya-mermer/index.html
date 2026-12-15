@@ -1,0 +1,2208 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Kaya Mermer — Çalışan 3B Atölye Turu</title>
+<style>
+  :root{
+    --zemin:#12100e;
+    --panel:rgba(18,15,12,.82);
+    --panel-duz:#14110d;
+    --yazi:#f4ede1;
+    --soluk:#b5aa99;
+    --vurgu:#d0a565;
+    --cizgi:rgba(244,237,225,.16);
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:'Segoe UI',system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--zemin);color:var(--yazi);font-family:var(--sans);overflow:hidden}
+  canvas#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+  canvas#c:active{cursor:grabbing}
+
+  .ust{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;
+       padding:20px 28px;pointer-events:none;z-index:35;background:linear-gradient(to bottom,rgba(10,8,6,.86),rgba(10,8,6,.25) 55%,rgba(10,8,6,0));
+       text-shadow:0 1px 4px rgba(0,0,0,.75)}
+  .marka b{display:block;font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:.22em}
+  .marka span{display:block;margin-top:5px;font-size:12px;letter-spacing:.12em;color:var(--soluk);text-transform:uppercase}
+  .ust-sag{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .ipucu{font-size:12px;color:var(--soluk);letter-spacing:.02em}
+  .tur-dugme{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px;
+       border:1px solid var(--cizgi);border-radius:999px;background:var(--panel);color:var(--yazi);
+       font:inherit;font-size:13px;letter-spacing:.03em;cursor:pointer}
+  .tur-dugme:hover{border-color:var(--vurgu)}
+  .tur-dugme .nokta{width:7px;height:7px;border-radius:50%;background:var(--vurgu)}
+  .tur-dugme[aria-pressed="false"] .nokta{background:var(--soluk)}
+
+  .kart{position:fixed;left:28px;bottom:92px;width:min(380px,calc(100vw - 56px));padding:20px 24px 18px;z-index:4;
+        background:var(--panel);border-left:2px solid var(--vurgu);backdrop-filter:blur(6px);
+        transition:opacity .35s ease,transform .35s ease}
+  .kart.gizli{opacity:0;transform:translateY(10px);pointer-events:none}
+  .kart .tur{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--vurgu)}
+  .kart h1{font-family:var(--serif);font-weight:400;font-size:25px;line-height:1.2;margin:9px 0 8px}
+  .kart p{margin:0;font-size:13.5px;line-height:1.6;color:#d6cdbf}
+  .kart .satir{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:14px;padding-top:13px;border-top:1px solid var(--cizgi)}
+  .kart .olcu{font-size:12px;color:var(--soluk);line-height:1.5}
+  .kart .olcu b{display:block;color:var(--yazi);font-weight:400;font-size:13px}
+  .kart .fiyat{font-family:var(--serif);font-size:26px;white-space:nowrap;color:var(--yazi)}
+  .kart .not{margin-top:8px;font-size:11px;color:var(--soluk)}
+
+  .serit{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:6px;z-index:5;
+         padding:6px;background:var(--panel);border:1px solid var(--cizgi);border-radius:999px;max-width:calc(100vw - 32px)}
+  .serit button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--soluk);
+         font:inherit;font-size:13px;letter-spacing:.03em;cursor:pointer;white-space:nowrap}
+  .serit button:hover{color:var(--yazi)}
+  .serit button.secili{background:var(--vurgu);color:#1a1611;font-weight:600}
+
+  .karartma{position:fixed;inset:0;z-index:15;background:#0b0907;opacity:0;pointer-events:none}
+
+  .yukleme{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+           background:var(--panel-duz);transition:opacity .7s ease}
+  .yukleme.kapandi{opacity:0;pointer-events:none}
+  .yukleme b{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.24em}
+  .yukleme span{margin-top:12px;font-size:12px;letter-spacing:.16em;color:var(--soluk);text-transform:uppercase}
+  .yukleme .cubuk{width:200px;height:2px;margin-top:22px;background:var(--cizgi);overflow:hidden}
+  .yukleme .cubuk i{display:block;height:100%;width:0;background:var(--vurgu);transition:width .3s ease}
+
+  /* ---------- Üst menü ---------- */
+  .menu{display:flex;gap:4px;pointer-events:auto;padding:5px;background:var(--panel);border:1px solid var(--cizgi);border-radius:999px}
+  .menu-btn{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--soluk);
+       font:inherit;font-size:13px;letter-spacing:.03em;cursor:pointer;white-space:nowrap}
+  .menu-btn:hover{color:var(--yazi)}
+  .menu-btn.secili{background:var(--vurgu);color:#1a1611;font-weight:600}
+  .ust-alt{display:flex;align-items:center;gap:12px}
+
+  /* ---------- Bölüm panelleri (3B sahnenin üstünde açılır) ---------- */
+  .panel{position:fixed;inset:0;z-index:30;background:var(--panel-duz);overflow-y:auto;-webkit-overflow-scrolling:touch;
+         opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+  .panel.acik{opacity:1;visibility:visible}
+  .panel-ic{max-width:1040px;margin:0 auto;padding:104px 28px 76px}
+  .panel-ust{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+  .panel-marka{font-family:var(--serif);font-size:16px;letter-spacing:.22em}
+  .geri{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:1px solid var(--cizgi);border-radius:999px;
+        background:transparent;color:var(--yazi);font:inherit;font-size:13px;cursor:pointer}
+  .geri:hover{border-color:var(--vurgu)}
+  .etiket{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--vurgu);margin:0}
+  .panel h1{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.15;margin:10px 0 14px}
+  .panel .giris{font-size:16px;line-height:1.7;color:#d6cdbf;margin:0 0 28px;max-width:64ch}
+
+  .aile{margin:0 0 38px}
+  .aile img{display:block;width:100%;height:auto;border:1px solid var(--cizgi);background:#0d0b09;
+            filter:grayscale(1) sepia(.28) contrast(1.06) brightness(.98)}
+  .aile figcaption{margin-top:10px;font-size:12.5px;color:var(--soluk)}
+  .hikaye{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+  .hikaye p{margin:0;font-size:15px;line-height:1.85;color:#d6cdbf}
+  .hikaye p.ilk::first-letter{font-family:var(--serif);font-size:48px;float:left;line-height:.86;padding:5px 10px 0 0;color:var(--vurgu)}
+  .hikaye .kapanis{grid-column:1 / -1;padding-top:22px;border-top:1px solid var(--cizgi);font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--yazi)}
+  .git-dugme{margin-top:32px;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 24px;border:0;border-radius:999px;
+        background:var(--vurgu);color:#1a1611;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+
+  .izgara{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:4px}
+  .karo{position:relative;display:block;padding:0;border:1px solid var(--cizgi);background:#0d0b09;cursor:zoom-in;overflow:hidden;aspect-ratio:4/3}
+  .karo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .karo:hover img{transform:scale(1.045)}
+  .karo .ad{position:absolute;left:0;right:0;bottom:0;padding:24px 14px 10px;text-align:left;font-size:12.5px;letter-spacing:.02em;color:var(--yazi);
+        background:linear-gradient(to top,rgba(8,7,6,.86),rgba(8,7,6,0))}
+
+  .buyut{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(8,7,6,.96);
+         opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+  .buyut.acik{opacity:1;visibility:visible}
+  .buyut figure{margin:0;max-width:min(1180px,calc(100vw - 150px));text-align:center}
+  .buyut img{display:block;max-width:100%;max-height:78vh;margin:0 auto;border:1px solid var(--cizgi);background:#0d0b09}
+  .buyut figcaption{margin-top:12px;font-size:13.5px;color:#d6cdbf}
+  .buyut .sayi{display:block;margin-top:4px;font-size:11.5px;letter-spacing:.16em;color:var(--soluk)}
+  .buyut-ok{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid var(--cizgi);
+        background:var(--panel);color:var(--yazi);font-size:30px;line-height:1;cursor:pointer}
+  .buyut-ok:hover{border-color:var(--vurgu)}
+  .buyut-ok.onceki{left:18px}
+  .buyut-ok.sonraki{right:18px}
+  .buyut-kapat{position:absolute;top:16px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--cizgi);
+        background:var(--panel);color:var(--yazi);font-size:24px;line-height:1;cursor:pointer}
+  .buyut-kapat:hover{border-color:var(--vurgu)}
+
+  @media (max-width:760px){
+    .panel-ic{padding:150px 16px 64px}
+    .panel-ust{margin-bottom:24px}
+    .panel h1{font-size:29px}
+    .panel .giris{font-size:15px}
+    .hikaye{grid-template-columns:1fr;gap:18px}
+    .izgara{grid-template-columns:repeat(2,1fr);gap:10px}
+    .buyut figure{max-width:calc(100vw - 20px)}
+    .buyut img{max-height:62vh}
+    .buyut-ok{top:auto;bottom:16px;transform:none;width:48px;height:48px;font-size:26px}
+    .buyut-ok.onceki{left:16px}
+    .buyut-ok.sonraki{right:16px}
+    .buyut-kapat{top:12px;right:12px;width:44px;height:44px}
+    .menu-btn{padding:0 13px;font-size:12.5px}
+    .ust{padding:14px;flex-direction:column;gap:8px}
+    .ust-sag{align-items:flex-start}
+    .ipucu{display:none}
+    .kart{left:12px;right:12px;width:auto;bottom:86px;padding:16px 16px 14px}
+    .kart h1{font-size:21px}
+    .kart .fiyat{font-size:22px}
+    .serit{overflow-x:auto;justify-content:flex-start;border-radius:18px}
+    .serit button{padding:0 14px}
+  }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<header class="ust">
+  <div class="marka">
+    <b>KAYA MERMER</b>
+    <span>Çalışan Atölye · Sütun Yığını · Tezgâh · Hayvan Figürleri · Süit Odası</span>
+  </div>
+  <div class="ust-sag">
+    <nav class="menu" aria-label="Bölümler">
+      <button class="menu-btn secili" id="mAtolye" type="button" aria-current="page">3B Atölye</button>
+      <button class="menu-btn" id="mHakkimizda" type="button">Hakkımızda</button>
+      <button class="menu-btn" id="mGaleri" type="button">Galeri</button>
+    </nav>
+    <div class="ust-alt">
+      <span class="ipucu">Sürükle: etrafına bak · Tekerlek: ileri / geri yürü</span>
+      <button class="tur-dugme" id="turDugme" type="button" aria-pressed="true"><span class="nokta"></span><span id="turYazi">Atölye turu açık</span></button>
+    </div>
+  </div>
+</header>
+
+<aside class="kart gizli" id="kart" aria-live="polite">
+  <div class="tur" id="kTur"></div>
+  <h1 id="kAd"></h1>
+  <p id="kAciklama"></p>
+  <div class="satir">
+    <div class="olcu"><b id="kOlcu"></b>Ölçü (en × yükseklik × derinlik)</div>
+    <div class="fiyat" id="kFiyat"></div>
+  </div>
+  <div class="not">Fiyat KDV dahildir. Nakliye ve montaj ayrıca hesaplanır.</div>
+</aside>
+
+<nav class="serit" id="serit" aria-label="Duraklar"></nav>
+
+<!-- Hakkımızda -->
+<section class="panel" id="panelHakkimizda" aria-hidden="true" aria-label="Hakkımızda">
+  <div class="panel-ic">
+    <p class="etiket">Hakkımızda</p>
+    <h1>Üç kuşak, tek tezgâh</h1>
+    <p class="giris">Dededen babaya, babadan oğula. Üç kuşaktır aynı atölyede mermeri seçiyor, kesiyor ve oyuyoruz.</p>
+    <figure class="aile">
+      <img src="assets/galeri/hakkimizda-aile.webp" alt="Dede, baba ve oğul mermer atölyesinde iş önlükleriyle, ellerinde çekiç ve keski." loading="lazy">
+      <figcaption>Dede, baba ve oğul — aynı tezgâhın başında, aynı tozun içinde.</figcaption>
+    </figure>
+    <div class="hikaye">
+      <p class="ilk">Bizim işimiz bir bloğun içindekini aramakla geçiyor. Dede bu atölyede küçük bir tezgâhla başladı; baba aynı tezgâhta öğrendi, oğul bugün aynı tozu yutuyor. Üç kuşaktır sabah kapı aynı saatte açılıyor, mermer seçmeye aynı dikkatle gidiyoruz.</p>
+      <p>Mermeri kendi elimizle seçiyoruz. Damarı iyi okumak gerekir: bir bloğun içinden sütun da çıkar, aslan da, sehpa da. Yanlış yerden kesersen taş affetmez. Keski ele alındığında makine susar, sıra sabra kalır.</p>
+      <p>Sipariş sütun olur, bahçeye kaplumbağa olur, eve bir süit takımı olur. Biz hepsinde aynı şeyi yapıyoruz: taşın fazlasını alıp içindeki şekli dışarı çıkarıyoruz. Aceleye gelmez; o yüzden her işe akşamı da hesaba katarak başlıyoruz.</p>
+      <p>Atölyeye bir gün uğrayın. Tezgâhın başı boş kalırsa siz oturun; çay bizden.</p>
+      <p class="kapanis">Kuşaklar değişti, tezgâh değişmedi. Dedenin elindeki keski, torunun elinde hâlâ aynı işe yarıyor: taşın içindeki şekli dışarı çıkarmak.</p>
+    </div>
+    <button class="git-dugme" type="button" data-kapat>Atölyeyi 3B gez →</button>
+  </div>
+</section>
+
+<!-- Galeri -->
+<section class="panel" id="panelGaleri" aria-hidden="true" aria-label="Galeri">
+  <div class="panel-ic">
+    <p class="etiket">Galeri</p>
+    <h1>Atölyeden işler</h1>
+    <p class="giris">Mermer banyodan bahçe çeşmesine, ocaktan oymaya. Bir fotoğrafa tıklayın: büyür; sağa sola geçebilirsiniz.</p>
+    <div class="izgara" id="izgara"></div>
+  </div>
+</section>
+
+<div class="buyut" id="buyut" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Fotoğraf görüntüleyici">
+  <button class="buyut-kapat" id="buyutKapat" type="button" aria-label="Kapat">×</button>
+  <button class="buyut-ok onceki" id="buyutOnceki" type="button" aria-label="Önceki fotoğraf">‹</button>
+  <figure>
+    <img id="buyutResim" alt="">
+    <figcaption><span id="buyutYazi"></span><span class="sayi" id="buyutSayi"></span></figcaption>
+  </figure>
+  <button class="buyut-ok sonraki" id="buyutSonraki" type="button" aria-label="Sonraki fotoğraf">›</button>
+</div>
+
+<div class="karartma" id="karartma"></div>
+
+<div class="yukleme" id="yukleme">
+  <b>KAYA MERMER</b>
+  <span id="yuklemeYazi">Atölye hazırlanıyor</span>
+  <div class="cubuk"><i id="cubuk"></i></div>
+</div>
+
+<script src="assets/models/playcanvas-2.23.1.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Fiyat kartları (esere yaklaşınca açılır) ---------- */
+  var DURAKLAR = [
+    { id: 'giris', kisa: 'Giriş', ad: 'Sütun Yığını', tur: 'Giriş · Ham Mermer Deposu',
+      aciklama: 'Tek bloktan çıkarılmış yivli sütunlar girişte sıra sıra dikilir; bloklar vinçle tezgâha, sütunlar sevkiyata buradan gider.',
+      olcu: '1,08 × 3,08 × 1,08 m', fiyat: '185.000 ₺ / adet', eser: [-6.3, 5.0], menzil: 6.8 },
+
+    { id: 'tezgah', kisa: 'Tezgâh', ad: 'Yarım Yontulmuş Aslan', tur: 'Tezgâh · Devam Eden İş',
+      aciklama: 'Başı, yelesi ve ön patileri işlenip bitti; gövdesi ve altındaki kaide henüz kaba yontulmuş hâlde. Kalem ve madırgayla son rötuşlar sürüyor.',
+      olcu: '1,30 × 1,25 × 1,30 m', fiyat: '210.000 ₺', eser: [0.5, -2.8], menzil: 4.3 },
+
+    { id: 'aslan', kisa: 'Aslan', ad: 'Oyma Mermer Aslan Heykeli', tur: 'Oyma Hayvan Figürü',
+      aciklama: 'Ayakta duran, yeleli ve göz oymalı aslan; dikdörtgen kaide üzerinde tek parça.',
+      olcu: '0,62 × 1,37 × 1,32 m', fiyat: '320.000 ₺', eser: [-4.4, -8.8], menzil: 4.4 },
+
+    { id: 'kaplumbaga', kisa: 'Kaplumbağa', ad: 'Oyma Mermer Kaplumbağa', tur: 'Oyma Hayvan Figürü',
+      aciklama: 'Başını öne uzatmış, yere yakın kaplumbağa; bahçe ve giriş için tek parça oyma.',
+      olcu: '0,74 × 0,50 × 1,04 m', fiyat: '145.000 ₺', eser: [-4.6, -11.6], menzil: 4.4 },
+
+    { id: 'kartal', kisa: 'Kartal', ad: 'Oyma Mermer Kartal Heykeli', tur: 'Oyma Hayvan Figürü',
+      aciklama: 'Kanatları yarı açık kartal; dikdörtgen kaide üzerinde tek bloktan oyulmuş.',
+      olcu: '0,90 × 1,05 × 0,80 m', fiyat: '260.000 ₺', eser: [-4.2, -13.8], menzil: 4.4 },
+
+    { id: 'suit', kisa: 'Süit', ad: 'Mermer Süit — Üçlü Sehpa Takımı', tur: 'Süit Odası · Mobilya',
+      aciklama: 'Büyük, orta ve küçük yuvarlak sehpa ile her birinin üstünde duran vazodan oluşan takım.',
+      olcu: '1,88 × 1,00 × 1,92 m', fiyat: '265.000 ₺', eser: [0, -22.6], menzil: 4.6 }
+  ];
+
+  /* ---------- Yürüyüş yolu (waypoint'ler) ---------- */
+  var YOL = [
+    { p: [0.6, 1.65, 10.4], bak: [-5.4, 1.45, 6.6], durak: null, bekle: 1.2 },
+    { p: [-0.2, 1.65, 9.3], bak: [-6.0, 1.55, 5.8], durak: 0, bekle: 6.5 },
+    { p: [0.6, 1.65, 5.4], bak: [5.7, 1.2, 6.4], durak: null, bekle: 1.0 },
+    { p: [1.6, 1.6, 2.6], bak: [0.5, 0.95, -2.8], durak: null, bekle: 0.5 },
+    { p: [2.4, 1.55, -0.2], bak: [0.5, 0.9, -2.8], durak: 1, bekle: 7.0 },
+    { p: [1.9, 1.65, -3.6], bak: [-3.4, 1.25, -7.8], durak: null, bekle: 0.5 },
+    { p: [-0.8, 1.62, -7.0], bak: [-4.4, 1.3, -8.8], durak: 2, bekle: 6.5 },
+    { p: [-0.8, 1.62, -9.7], bak: [-4.6, 0.95, -11.6], durak: 3, bekle: 6.0 },
+    { p: [-0.6, 1.62, -12.1], bak: [-4.2, 1.45, -13.8], durak: 4, bekle: 6.0 },
+    { p: [0.2, 1.65, -14.6], bak: [0.0, 1.4, -22.0], durak: null, bekle: 0.8 },
+    { p: [0.0, 1.65, -19.4], bak: [0.0, 1.0, -22.6], durak: 5, bekle: 7.5 },
+    { p: [2.1, 1.65, -21.4], bak: [0.0, 0.95, -22.6], durak: 5, bekle: 3.5 }
+  ];
+
+  /* ---------- PlayCanvas kurulumu ---------- */
+  var canvas = document.getElementById('c');
+  var app = new pc.Application(canvas, { mouse: new pc.Mouse(canvas), touch: new pc.TouchDevice(canvas) });
+  app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  window.addEventListener('resize', function () { app.resizeCanvas(); });
+
+  // NUMEX (2026-12-16): ortam ışığı kısıldı — gölge ve yönlü ışık gerçekçi okunsun
+  app.scene.ambientLight = new pc.Color(0.2, 0.19, 0.175);
+
+  (function () {
+    var yuz = function (r, g, b) { var a = new Uint8Array(8 * 8 * 4); for (var i = 0; i < a.length; i += 4) { a[i] = r; a[i + 1] = g; a[i + 2] = b; a[i + 3] = 255; } return a; };
+    var yan = yuz(150, 150, 150);
+    var kup = new pc.Texture(app.graphicsDevice, { cubemap: true, width: 8, height: 8, format: pc.PIXELFORMAT_RGBA8, mipmaps: false,
+      levels: [[yan, yan, yuz(240, 240, 238), yuz(52, 50, 48), yan, yan]] });
+    app.scene.envAtlas = pc.EnvLighting.generateAtlas(kup);
+    // Ortam ışığı haritasının dikişi (-z yönü) kabartma, sütun ve bloklarda beyaz kesik çizgi bırakıyordu. Işık yanlarda her yöne eşit: yatay yön sabitlenir, dikiş kalkar.
+    pc.ShaderChunks.get(app.graphicsDevice, pc.SHADERLANGUAGE_GLSL).set('sphericalPS', 'vec2 toSpherical(vec3 dir) { return vec2(0.0, asin(clamp(dir.y, -1.0, 1.0))); }\nvec2 toSphericalUv(vec3 dir) { return vec2(0.25, 0.5 - asin(clamp(dir.y, -1.0, 1.0)) / 3.141592653589793); }\n');
+    var gok = app.scene.layers.getLayerById(pc.LAYERID_SKYBOX);
+    if (gok) gok.enabled = false;
+  })();
+
+  var kamera = new pc.Entity('kamera');
+  kamera.addComponent('camera', { clearColor: new pc.Color(0.2, 0.185, 0.16), nearClip: 0.05, farClip: 150,
+    fov: 42, gammaCorrection: pc.GAMMA_SRGB, toneMapping: pc.TONEMAP_ACES });
+  app.root.addChild(kamera);
+
+  /* Pencere güneşi: sol duvardaki pencerelerden içeri vurur (sol-üst → sağ-alt, hafif arkaya) */
+  var gunes = new pc.Entity('pencere_gunesi');
+  gunes.addComponent('light', { type: 'directional', intensity: 3.0, color: new pc.Color(1.0, 0.93, 0.8),
+    castShadows: true, shadowResolution: 2048, shadowDistance: 46, numCascades: 3, shadowBias: 0.25 });
+  gunes.setEulerAngles(38, 52, 0);
+  app.root.addChild(gunes);
+  var dolgu = new pc.Entity('dolgu_isik');
+  dolgu.addComponent('light', { type: 'directional', intensity: 0.22, color: new pc.Color(0.86, 0.9, 1.0) });
+  dolgu.setEulerAngles(-24, -140, 0);
+  app.root.addChild(dolgu);
+
+  /* ---------- Malzeme yardımcıları ---------- */
+  function duzMalzeme(renk, parlaklik) {
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(renk[0], renk[1], renk[2]);
+    m.gloss = parlaklik;
+    m.metalness = 0;
+    m.useMetalness = true;
+    m.update();
+    return m;
+  }
+  function isikSizMalzeme(renk) {
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(0, 0, 0);
+    m.emissive = new pc.Color(renk[0], renk[1], renk[2]);
+    m.useLighting = false;
+    m.update();
+    return m;
+  }
+  function dokuluMalzeme(yol, tekrarX, tekrarY, parlaklik, ton) {
+    var m = duzMalzeme(ton || [1, 1, 1], parlaklik === undefined ? 0.18 : parlaklik);
+    app.assets.loadFromUrl(yol, 'texture', function (err, asset) {
+      if (err || !asset) { m.diffuse = new pc.Color(0.78, 0.74, 0.68); m.update(); return; }
+      var t = asset.resource;
+      t.addressU = pc.ADDRESS_REPEAT;
+      t.addressV = pc.ADDRESS_REPEAT;
+      m.diffuseMap = t;
+      m.diffuseMapTiling = new pc.Vec2(tekrarX || 1, tekrarY || 1);
+      m.update();
+    });
+    return m;
+  }
+  function huzmeMal(guc) {
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(0, 0, 0);
+    m.emissive = new pc.Color(1.0 * guc, 0.93 * guc, 0.78 * guc);
+    m.useLighting = false;
+    m.blendType = pc.BLEND_ADDITIVE;
+    m.depthWrite = false;
+    m.cull = pc.CULLFACE_NONE;
+    m.update();
+    return m;
+  }
+
+  /* ---------- Geometri yardımcıları ---------- */
+  function kutu(ad, konum, olcek, malzeme, aciX, aciY, aciZ) {
+    var e = new pc.Entity(ad);
+    e.addComponent('render', { type: 'box', material: malzeme });
+    e.setLocalPosition(konum[0], konum[1], konum[2]);
+    e.setLocalScale(olcek[0], olcek[1], olcek[2]);
+    if (aciX || aciY || aciZ) e.setLocalEulerAngles(aciX || 0, aciY || 0, aciZ || 0);
+    app.root.addChild(e);
+    return e;
+  }
+  function silindir(ad, konum, olcek, malzeme) {
+    var e = new pc.Entity(ad);
+    e.addComponent('render', { type: 'cylinder', material: malzeme });
+    e.setLocalPosition(konum[0], konum[1], konum[2]);
+    e.setLocalScale(olcek[0], olcek[1], olcek[2]);
+    app.root.addChild(e);
+    return e;
+  }
+  function kure(ad, konum, cap, malzeme) {
+    var e = new pc.Entity(ad);
+    e.addComponent('render', { type: 'sphere', material: malzeme });
+    e.setLocalPosition(konum[0], konum[1], konum[2]);
+    e.setLocalScale(cap, cap, cap);
+    app.root.addChild(e);
+    return e;
+  }
+  function altKutu(ebeveyn, ad, konum, olcek, malzeme) {
+    var e = new pc.Entity(ad);
+    e.addComponent('render', { type: 'box', material: malzeme });
+    e.setLocalPosition(konum[0], konum[1], konum[2]);
+    e.setLocalScale(olcek[0], olcek[1], olcek[2]);
+    ebeveyn.addChild(e);
+    return e;
+  }
+  function altSilindir(ebeveyn, ad, konum, olcek, malzeme) {
+    var e = new pc.Entity(ad);
+    e.addComponent('render', { type: 'cylinder', material: malzeme });
+    e.setLocalPosition(konum[0], konum[1], konum[2]);
+    e.setLocalScale(olcek[0], olcek[1], olcek[2]);
+    ebeveyn.addChild(e);
+    return e;
+  }
+
+  /* ---------- Dokular ---------- */
+  var yerMal = dokuluMalzeme('assets/dokular/floor_tiles_02/renk.jpg', 10, 22, 0.22, [0.62, 0.60, 0.58]);
+  /* Duvar: Roma tarzı antik taş blok örgüsü (prosedürel doku, 512 px = 3,2 m; 8 sıra, şaşırtmalı derz).
+     Her blokta ton farkı, mermer damarı, gözenek ve yıpranmış köşe var — leke değil gerçek taş örgüsü. */
+  /* NUMEX (2026-12-16): yan duvarlardaki çizgili tuğla deseni kaldırıldı; karşı duvarla aynı tonda, eskimiş, kabartılı mermer blok dokusu (sade, figürsüz) */
+  var duvarDoku = (function () {
+    var N = 512, c = document.createElement('canvas'); c.width = N; c.height = N;
+    var g = c.getContext('2d');
+    var t = 4321;
+    function r() { t = (t * 9301 + 49297) % 233280; return t / 233280; }
+    // taban: karşı duvardaki mermerle aynı sıcak gri mermer tonu
+    g.fillStyle = '#b6b0a4'; g.fillRect(0, 0, N, N);
+    // damar bulutları
+    var v;
+    for (v = 0; v < 90; v++) {
+      var bx0 = r() * N, by0 = r() * N, rr0 = 24 + r() * 70;
+      var gr0 = g.createRadialGradient(bx0, by0, 2, bx0, by0, rr0);
+      var acik = r() > 0.5;
+      gr0.addColorStop(0, acik ? 'rgba(226,220,208,0.20)' : 'rgba(122,116,104,0.16)');
+      gr0.addColorStop(1, 'rgba(180,174,162,0)');
+      g.fillStyle = gr0; g.beginPath(); g.arc(bx0, by0, rr0, 0, 6.3); g.fill();
+    }
+    for (v = 0; v < 70; v++) {
+      g.strokeStyle = 'rgba(' + (r() > 0.5 ? '236,230,216' : '118,110,98') + ',' + (0.06 + r() * 0.1) + ')';
+      g.lineWidth = 0.7 + r() * 1.8;
+      g.beginPath();
+      var vx = r() * N, vy = r() * N; g.moveTo(vx, vy);
+      for (var k = 0; k < 6; k++) { vx += (r() - 0.5) * 70; vy += (r() - 0.35) * 70; g.lineTo(vx, vy); }
+      g.stroke();
+    }
+    // büyük, düzensiz mermer blokları: yatay çizgi yok; her blokta kabartma pahı ve yıpranmış köşe
+    function pah(bx, by, bw, bh) {
+      var ton = (r() - 0.5) * 18;
+      var rr = Math.round(190 + ton), gg = Math.round(184 + ton), bb = Math.round(172 + ton);
+      var grd = g.createLinearGradient(bx, by, bx + bw * 0.6, by + bh);
+      grd.addColorStop(0, 'rgba(' + Math.min(255, rr + 16) + ',' + Math.min(255, gg + 16) + ',' + Math.min(255, bb + 14) + ',0.62)');
+      grd.addColorStop(1, 'rgba(' + Math.max(0, rr - 20) + ',' + Math.max(0, gg - 20) + ',' + Math.max(0, bb - 18) + ',0.62)');
+      g.fillStyle = grd; g.fillRect(bx + 2, by + 2, bw - 4, bh - 4);
+      // kabartılı blok pahı: üst-sol ışık, alt-sağ gölge (kalın, yumuşak)
+      g.fillStyle = 'rgba(240,234,220,0.42)'; g.fillRect(bx + 2, by + 2, bw - 4, 4); g.fillRect(bx + 2, by + 2, 4, bh - 4);
+      g.fillStyle = 'rgba(58,52,44,0.42)'; g.fillRect(bx + 2, by + bh - 6, bw - 4, 5); g.fillRect(bx + bw - 6, by + 2, 5, bh - 4);
+      // köşe kırığı
+      if (r() > 0.5) {
+        var kx = r() > 0.5 ? bx + bw : bx, ky = r() > 0.5 ? by : by + bh, kr = 8 + r() * 14;
+        g.fillStyle = 'rgba(96,90,80,0.5)';
+        g.beginPath(); g.moveTo(kx, ky); g.lineTo(kx + (kx === bx ? kr : -kr), ky); g.lineTo(kx, ky + (ky === by ? kr : -kr)); g.closePath(); g.fill();
+      }
+      // gözenek
+      for (var i = 0; i < 14; i++) {
+        g.fillStyle = 'rgba(' + (r() > 0.5 ? '248,244,236' : '112,106,96') + ',' + (0.05 + r() * 0.08) + ')';
+        g.beginPath(); g.arc(bx + 6 + r() * (bw - 12), by + 6 + r() * (bh - 12), 0.8 + r() * 2.4, 0, 6.3); g.fill();
+      }
+    }
+    // NUMEX (2026-12-16): küçük kareler ve kalın koyu derzler kaldırıldı — büyük, sade bloklar; ince, belli belirsiz derz
+    var bloklar = [[-4, -6, 262, 262], [256, -6, 262, 200], [-4, 254, 160, 262], [154, 192, 364, 224], [516, 192, 8, 320],
+      [-4, 514, 200, 8], [194, 414, 330, 110]];
+    bloklar.forEach(function (b) { pah(b[0], b[1], b[2], b[3]); });
+    // derzler: ince ve belli belirsiz (tek çizgi, düşük kontrast)
+    g.strokeStyle = 'rgba(92,86,76,0.26)'; g.lineWidth = 1.6; g.lineJoin = 'round';
+    bloklar.forEach(function (b) { g.strokeRect(b[0], b[1], b[2], b[3]); });
+    g.strokeStyle = 'rgba(240,236,226,0.12)'; g.lineWidth = 1.2;
+    bloklar.forEach(function (b) { g.strokeRect(b[0] + 2, b[1] + 2, b[2] - 4, b[3] - 4); });
+    // eski püskü leke ve toz
+    for (v = 0; v < 500; v++) {
+      g.fillStyle = 'rgba(' + (r() > 0.5 ? '250,246,238' : '92,86,76') + ',' + (0.03 + r() * 0.06) + ')';
+      g.fillRect(r() * N, r() * N, 1 + r() * 4, 1 + r() * 3);
+    }
+    var tex = new pc.Texture(app.graphicsDevice, { width: N, height: N, format: pc.PIXELFORMAT_RGBA8, mipmaps: true,
+      minFilter: pc.FILTER_LINEAR_MIPMAP_LINEAR, magFilter: pc.FILTER_LINEAR, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_REPEAT });
+    tex.setSource(c);
+    return tex;
+  })();
+  function duvarKutu(ad, konum, olcek) {
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(1, 1, 1);
+    m.diffuseMap = duvarDoku;
+    var en = Math.max(olcek[0], olcek[2]);
+    m.diffuseMapTiling = new pc.Vec2(Math.max(1, Math.round(en / 3.2)), Math.max(1, Math.round(olcek[1] / 3.2)));
+    m.gloss = 0.14; m.metalness = 0; m.useMetalness = true;
+    m.update();
+    return kutu(ad, konum, olcek, m);
+  }
+  var ahsap = dokuluMalzeme('assets/dokular/dark_wooden_planks/renk.jpg', 2, 1, 0.12);
+  var ahsapZemin = dokuluMalzeme('assets/dokular/dark_wooden_planks/renk.jpg', 6, 6, 0.08);
+  var mermer = dokuluMalzeme('assets/dokular/mermer-doku.webp', 1, 1, 0.38, [0.96, 0.94, 0.90]);
+  var mermerBuyuk = dokuluMalzeme('assets/dokular/mermer-doku.webp', 2, 2, 0.34, [0.96, 0.94, 0.90]);
+  var mermerZemin = dokuluMalzeme('assets/dokular/mermer-doku.webp', 8, 5, 0.46, [0.78, 0.76, 0.73]);
+  var kabaTas = dokuluMalzeme('assets/dokular/mermer-doku.webp', 1, 1, 0.08, [0.55, 0.52, 0.48]);
+  var blokMermer = dokuluMalzeme('assets/dokular/mermer-doku.webp', 1, 1, 0.32, [0.9, 0.88, 0.84]);
+  var demir = duzMalzeme([0.09, 0.085, 0.08], 0.55);
+  var demirParlak = duzMalzeme([0.16, 0.15, 0.14], 0.7);
+  demirParlak.metalness = 0.6;
+  var pencereMal = isikSizMalzeme([1.0, 0.97, 0.88]);
+  var pencereKoyu = duzMalzeme([0.07, 0.055, 0.045], 0.4);
+  var lambaMalzeme = duzMalzeme([0.07, 0.065, 0.06], 0.5);
+  var ampulMalzeme = isikSizMalzeme([1.0, 0.9, 0.72]);
+  var vincMal = duzMalzeme([0.72, 0.52, 0.12], 0.45);
+  vincMal.metalness = 0.25;
+
+  /* ---------- Zemin ve kabuk ---------- */
+  var zemin = new pc.Entity('zemin');
+  zemin.addComponent('render', { type: 'plane', material: yerMal });
+  zemin.setLocalPosition(0, 0, -7.5);
+  zemin.setLocalScale(18.4, 1, 39.4);
+  app.root.addChild(zemin);
+
+  var suitZeminMal = dokuluMalzeme('assets/dokular/mermer-doku.webp', 7, 4, 0.3, [0.56, 0.54, 0.5]);
+  var suitZemin = new pc.Entity('suit_zemin');
+  suitZemin.addComponent('render', { type: 'plane', material: suitZeminMal });
+  suitZemin.setLocalPosition(0, 0.02, -22);
+  suitZemin.setLocalScale(18, 1, 10);
+  app.root.addChild(suitZemin);
+
+  /* Pencere açıklı olan duvar: xDis = iç yüz; zBas > zSon; pencereler z'ye göre azalan sırada */
+  function delikliDuvar(ad, xDis, zBas, zSon, pencereler, yAlt, yUst, duvarH) {
+    var kal = 0.4, xOrta = xDis < 0 ? xDis - kal / 2 : xDis + kal / 2;
+    var uz = Math.abs(zBas - zSon), zOrta = (zBas + zSon) / 2;
+    duvarKutu(ad + '_alt', [xOrta, yAlt / 2, zOrta], [kal, yAlt, uz]);
+    duvarKutu(ad + '_ust', [xOrta, (yUst + duvarH) / 2, zOrta], [kal, duvarH - yUst, uz]);
+    var z = zBas;
+    pencereler.forEach(function (p) {
+      var bitti = p.z + p.w / 2;
+      if (z - bitti > 0.05) duvarKutu(ad + '_ayak', [xOrta, (yAlt + yUst) / 2, (z + bitti) / 2], [kal, yUst - yAlt, z - bitti]);
+      z = p.z - p.w / 2;
+    });
+    if (z - zSon > 0.05) duvarKutu(ad + '_ayak', [xOrta, (yAlt + yUst) / 2, (z + zSon) / 2], [kal, yUst - yAlt, z - zSon]);
+  }
+
+  function pencereKur(xDis, yon, p, yAlt, yUst) {
+    var kal = 0.4;
+    var camX = xDis + (yon < 0 ? -kal * 0.45 : kal * 0.45);
+    kutu('pencere_cam', [camX, (yAlt + yUst) / 2, p.z], [0.06, yUst - yAlt, p.w], pencereMal);
+    var kayitX = xDis + (yon < 0 ? -0.04 : 0.04);
+    kutu('pencere_kayit_d', [kayitX, (yAlt + yUst) / 2, p.z], [0.06, yUst - yAlt, 0.08], pencereKoyu);
+    kutu('pencere_kayit_y', [kayitX, yAlt + (yUst - yAlt) * 0.5, p.z], [0.06, 0.08, p.w], pencereKoyu);
+    kutu('pencere_kayit_y2', [kayitX, yAlt + (yUst - yAlt) * 0.22, p.z], [0.06, 0.06, p.w], pencereKoyu);
+    kutu('pencere_denizlik', [xDis + (yon < 0 ? 0.08 : -0.08), yAlt - 0.04, p.z], [0.34, 0.1, p.w + 0.3], ahsap);
+    kutu('pencere_lento', [xDis + (yon < 0 ? 0.06 : -0.06), yUst + 0.04, p.z], [0.3, 0.12, p.w + 0.3], ahsap);
+  }
+
+  /* Işık huzmesi: başlangıç noktasından bitişe uzanan ince, ışıklı yaprak */
+  function huzme(bas, son, genislik, opaklik) {
+    var b = new pc.Vec3(bas[0], bas[1], bas[2]), s = new pc.Vec3(son[0], son[1], son[2]);
+    var e = new pc.Entity('huzme');
+    e.addComponent('render', { type: 'box', material: huzmeMal(opaklik) });
+    app.root.addChild(e);
+    e.setLocalPosition((b.x + s.x) / 2, (b.y + s.y) / 2, (b.z + s.z) / 2);
+    e.lookAt(s.x, s.y, s.z);
+    var uz = b.distance(s);
+    e.setLocalScale(genislik, 0.01, uz);
+  }
+
+  var PENCERE_SOL = [{ z: 7.2, w: 2.6 }, { z: 1.2, w: 2.6 }, { z: -4.8, w: 2.6 }, { z: -10.8, w: 2.6 }];
+  var PENCERE_SAG = [{ z: 5.0, w: 2.6 }, { z: -1.4, w: 2.6 }, { z: -7.8, w: 2.6 }, { z: -13.2, w: 2.6 }];
+  var PENCERE_ALT = 3.0, PENCERE_UST = 6.2, DUvarH = 7.2;
+
+  delikliDuvar('duvar_sol', -9, 11.8, -16.8, PENCERE_SOL, PENCERE_ALT, PENCERE_UST, 7.2);
+  delikliDuvar('duvar_sag', 9, 11.8, -16.8, PENCERE_SAG, PENCERE_ALT, PENCERE_UST, 7.2);
+  PENCERE_SOL.forEach(function (p) {
+    pencereKur(-9, -1, p, PENCERE_ALT, PENCERE_UST);
+    // NUMEX (2026-12-16): çizgi çizgi ışık huzmeleri kaldırıldı — güneş artık gerçek ışık ve gölgeyle vuruyor
+  });
+  PENCERE_SAG.forEach(function (p) { pencereKur(9, 1, p, PENCERE_ALT, PENCERE_UST); });
+
+  /* Giriş duvarı (z = 12), kapı açıklığı x -2.4..2.4, y 0..4.4 */
+  duvarKutu('giris_sol', [-5.7, 3.6, 12.2], [6.6, 7.2, 0.4]);
+  duvarKutu('giris_sag', [5.7, 3.6, 12.2], [6.6, 7.2, 0.4]);
+  duvarKutu('giris_ust', [0, 5.8, 12.2], [4.8, 2.8, 0.4]);
+  kutu('kapi_sol', [-2.48, 2.2, 12.02], [0.28, 4.4, 0.5], ahsap);
+  kutu('kapi_sag', [2.48, 2.2, 12.02], [0.28, 4.4, 0.5], ahsap);
+  kutu('kapi_ust', [0, 4.48, 12.02], [5.24, 0.28, 0.5], ahsap);
+
+  /* Ara duvar (z = -17), kapı açıklığı x -1.7..1.7, y 0..3.8 */
+  duvarKutu('ara_sol', [-5.35, 3.6, -17], [7.3, 7.2, 0.4]);
+  duvarKutu('ara_sag', [5.35, 3.6, -17], [7.3, 7.2, 0.4]);
+  duvarKutu('ara_ust', [0, 5.5, -17], [3.4, 3.4, 0.4]);
+  kutu('ara_kapi_sol', [-1.84, 1.9, -17], [0.26, 3.8, 0.56], ahsap);
+  kutu('ara_kapi_sag', [1.84, 1.9, -17], [0.26, 3.8, 0.56], ahsap);
+  kutu('ara_kapi_ust', [0, 3.95, -17], [3.94, 0.28, 0.56], ahsap);
+
+  /* Hall tavanı + kirişler */
+  kutu('tavan', [0, 7.35, -2.5], [18.4, 0.3, 29.4], ahsapZemin);
+  for (var bz = 10.2; bz > -16.5; bz -= 3.4) {
+    kutu('kiris_' + Math.round(bz), [0, 7.0, bz], [18.0, 0.34, 0.28], ahsap);
+  }
+  kutu('purlin_sol', [-4.6, 7.1, -2.5], [0.28, 0.26, 29], ahsap);
+  kutu('purlin_sag', [4.6, 7.1, -2.5], [0.28, 0.26, 29], ahsap);
+
+  /* ---------- Süit odası (z -17..-27) ---------- */
+  duvarKutu('suit_duvar_sol', [-9.2, 2.8, -22], [0.4, 5.6, 10.4]);
+  duvarKutu('suit_duvar_sag', [9.2, 2.8, -22], [0.4, 5.6, 10.4]);
+  duvarKutu('suit_duvar_arka', [0, 2.8, -27.2], [18.4, 5.6, 0.4]);
+  kutu('suit_tavan', [0, 5.75, -22.2], [18.4, 0.3, 10.2], ahsap);
+  [-19.6, -22.5, -25.4].forEach(function (z, i) { kutu('suit_kiris_' + i, [0, 5.46, z], [17.6, 0.26, 0.24], ahsap); });
+  // Vazo yardımcısı (mermer vazo)
+  function vazo(ad, x, z, olcek) {
+    silindir(ad + '_govde', [x, 0.42 * olcek, z], [0.5 * olcek, 0.84 * olcek, 0.5 * olcek], mermer);
+    silindir(ad + '_boyun', [x, 0.92 * olcek, z], [0.24 * olcek, 0.24 * olcek, 0.24 * olcek], mermer);
+  }
+
+  /* ---------- Süit odası döşemesi: kabartma işlemeli mermer duvarlar, pilastar, korniş, avize ve dolu mobilya ---------- */
+  var sMermer = dokuluMalzeme('assets/dokular/mermer-doku.webp', 2, 2, 0.62, [0.9, 0.86, 0.79]);
+  var sMermerYesil = dokuluMalzeme('assets/dokular/mermer-doku.webp', 1.5, 1.5, 0.66, [0.27, 0.35, 0.33]);
+  var sDerz = duzMalzeme([0.22, 0.2, 0.17], 0.1);
+  // Zemin karo derzleri (1,5 m'lik mermer döşeme)
+  for (var dzx = -7.5; dzx <= 7.51; dzx += 1.5) kutu('s_derz_x' + Math.round(dzx * 10), [dzx, 0.028, -22], [0.025, 0.012, 9.9], sDerz);
+  for (var dzz = -17.9; dzz >= -26.8; dzz -= 1.5) kutu('s_derz_z' + Math.round(dzz * 10), [0, 0.028, dzz], [17.8, 0.012, 0.025], sDerz);
+  var sAltin = duzMalzeme([0.78, 0.6, 0.27], 0.62); sAltin.metalness = 0.62;
+  var sKumasBej = duzMalzeme([0.66, 0.57, 0.43], 0.04);
+  var sKumasBordo = duzMalzeme([0.36, 0.12, 0.1], 0.05);
+  var sKumasYesil = duzMalzeme([0.15, 0.24, 0.2], 0.05);
+  // Halı dokusu (prosedürel): yün gürültüsü, akan yaprak bordürü, merkez madalyonu — düz renk dikdörtgen değil
+  var haliDoku = (function () {
+    var c = document.createElement('canvas'); c.width = 512; c.height = 512;
+    var g = c.getContext('2d'), i;
+    g.fillStyle = '#4a382a'; g.fillRect(0, 0, 512, 512);
+    for (i = 0; i < 9000; i++) {   // yün atkısı
+      g.fillStyle = 'rgba(' + (58 + Math.random() * 44 | 0) + ',' + (42 + Math.random() * 34 | 0) + ',' + (30 + Math.random() * 26 | 0) + ',0.45)';
+      g.fillRect(Math.random() * 512, Math.random() * 512, 2 + Math.random() * 4, 2 + Math.random() * 4);
+    }
+    // bordür: altın zemin + koyu şeritler
+    g.strokeStyle = '#b08a48'; g.lineWidth = 30; g.strokeRect(16, 16, 480, 480);
+    g.strokeStyle = '#5c2a20'; g.lineWidth = 6; g.strokeRect(33, 33, 446, 446);
+    g.strokeStyle = '#5c2a20'; g.lineWidth = 6; g.strokeRect(49, 49, 414, 414);
+    // bordürde sarmaşık yaprakları
+    for (i = 0; i < 28; i++) {
+      var t = 44 + i * (424 / 27);
+      [[t, 31, 0], [t, 481, 0], [31, t, 90], [481, t, 90]].forEach(function (q) {
+        g.save(); g.translate(q[0], q[1]); g.rotate(q[2] * Math.PI / 180 + 0.5);
+        g.fillStyle = '#5c2a20'; g.beginPath(); g.ellipse(0, 0, 8, 3.2, 0, 0, 6.3); g.fill();
+        g.restore();
+      });
+    }
+    // iç alan: ikinci ince çerçeve
+    g.strokeStyle = 'rgba(176,138,72,0.55)'; g.lineWidth = 3; g.strokeRect(72, 72, 368, 368);
+    // merkez madalyonu: eş merkezli elipsler + yonca yaprakları
+    g.save(); g.translate(256, 256);
+    g.fillStyle = '#5c2a20'; g.beginPath(); g.ellipse(0, 0, 128, 156, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#b08a48'; g.beginPath(); g.ellipse(0, 0, 112, 138, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#4a382a'; g.beginPath(); g.ellipse(0, 0, 92, 116, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#8c3b2c'; g.beginPath(); g.ellipse(0, 0, 62, 82, 0, 0, 6.3); g.fill();
+    g.fillStyle = '#b08a48'; g.beginPath(); g.ellipse(0, 0, 34, 48, 0, 0, 6.3); g.fill();
+    for (i = 0; i < 12; i++) {
+      var a = i / 12 * Math.PI * 2;
+      g.fillStyle = '#5c2a20';
+      g.beginPath(); g.ellipse(Math.cos(a) * 150, Math.sin(a) * 178, 16, 8, a + Math.PI / 2, 0, 6.3); g.fill();
+    }
+    g.restore();
+    // köşe motifleri
+    [[96, 96], [416, 96], [96, 416], [416, 416]].forEach(function (k) {
+      g.fillStyle = '#5c2a20'; g.beginPath(); g.arc(k[0], k[1], 22, 0, 6.3); g.fill();
+      g.fillStyle = '#b08a48'; g.beginPath(); g.arc(k[0], k[1], 13, 0, 6.3); g.fill();
+      g.fillStyle = '#8c3b2c'; g.beginPath(); g.arc(k[0], k[1], 6, 0, 6.3); g.fill();
+    });
+    var t2 = new pc.Texture(app.graphicsDevice, { width: 512, height: 512, format: pc.PIXELFORMAT_RGBA8, mipmaps: true,
+      minFilter: pc.FILTER_LINEAR_MIPMAP_LINEAR, magFilter: pc.FILTER_LINEAR, addressU: pc.ADDRESS_CLAMP_TO_EDGE, addressV: pc.ADDRESS_CLAMP_TO_EDGE });
+    t2.setSource(c);
+    return t2;
+  })();
+  function haliMalzeme(renk, tiling) {
+    var m = duzMalzeme(renk, 0.02);
+    m.diffuseMap = haliDoku;
+    m.diffuseMapTiling = new pc.Vec2(tiling, tiling);
+    m.update();
+    return m;
+  }
+  var sHali = haliMalzeme([1, 1, 1], 1);
+  var sHaliDesen = haliMalzeme([0.62, 0.55, 0.46], 1);
+  var sHaliKenar = haliMalzeme([0.4, 0.34, 0.3], 1);
+  var sYaprak1 = duzMalzeme([0.14, 0.27, 0.13], 0.15);
+  var sYaprak2 = duzMalzeme([0.22, 0.37, 0.17], 0.15);
+  var sPorselen = duzMalzeme([0.93, 0.91, 0.87], 0.7);
+  var sAbajur = duzMalzeme([0.88, 0.8, 0.64], 0.05);
+  var sParlak = new pc.StandardMaterial();
+  sParlak.diffuse = new pc.Color(1, 0.92, 0.75); sParlak.emissive = new pc.Color(1.0, 0.82, 0.52);
+  sParlak.emissiveIntensity = 2.4; sParlak.useLighting = false; sParlak.update();
+
+  // Duvar düzlemi yardımcıları: yon 'sol' | 'sag' | 'arka', u = duvar boyunca konum, v = yükseklik, d = duvardan içeri çıkıntı
+  function sPozC(yon, u, v, d) {
+    if (yon === 'sol') return [-9.0 + d, v, u];
+    if (yon === 'sag') return [9.0 - d, v, u];
+    return [u, v, -27.0 + d];
+  }
+  function sBlok(ad, yon, u, v, disYuz, w, h, kal, mal) {
+    var ol = yon === 'arka' ? [w, h, kal] : [kal, h, w];
+    return kutu(ad, sPozC(yon, u, v, disYuz - kal / 2), ol, mal);
+  }
+  function sKure(ad, yon, u, v, d, su, sv, sd, mal) {
+    var e = kure(ad, sPozC(yon, u, v, d), 1, mal);
+    e.setLocalScale(yon === 'arka' ? su : sd, sv, yon === 'arka' ? sd : su);
+    return e;
+  }
+  function sSil(ad, yon, u, v, d, cap, boy, mal) {
+    return silindir(ad, sPozC(yon, u, v, d), [cap, boy, cap], mal);
+  }
+  function sCerceve(ad, yon, u, v, w, h, d, kal, t, mal) {
+    sBlok(ad + '_ust', yon, u, v + h / 2 - t / 2, d, w, t, kal, mal);
+    sBlok(ad + '_alt', yon, u, v - h / 2 + t / 2, d, w, t, kal, mal);
+    sBlok(ad + '_sol', yon, u - w / 2 + t / 2, v, d, t, h - 2 * t, kal, mal);
+    sBlok(ad + '_sag', yon, u + w / 2 - t / 2, v, d, t, h - 2 * t, kal, mal);
+  }
+  function sRozet(ad, yon, u, v, d, r, mal, icMal) {
+    // düz yassı madalyon: iç içe yuvarlak kabartmalar, altın göbek (boncuk halkası yok)
+    sKure(ad + '_disk', yon, u, v, d, r * 2.0, r * 2.0, r * 0.22, icMal || mal);
+    sKure(ad + '_ic', yon, u, v, d + r * 0.12, r * 1.42, r * 1.42, r * 0.16, mal);
+    sKure(ad + '_ic2', yon, u, v, d + r * 0.18, r * 0.86, r * 0.86, r * 0.14, icMal || mal);
+    sKure(ad + '_gobek', yon, u, v, d + r * 0.24, r * 0.3, r * 0.3, r * 0.13, sAltin);
+  }
+  function sPanel(ad, yon, u, v, w, h, mal, icMal) {
+    sBlok(ad + '_ic', yon, u, v, 0.17, w, h, 0.07, icMal || mal);
+    sCerceve(ad + '_cer', yon, u, v, w, h, 0.26, 0.09, 0.11, mal);
+    sCerceve(ad + '_cer2', yon, u, v, w - 0.38, h - 0.38, 0.21, 0.06, 0.05, mal);
+    // köşe gülleri
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (k, i) {
+      sKure(ad + '_kose' + i, yon, u + k[0] * (w / 2 - 0.1), v + k[1] * (h / 2 - 0.1), 0.25, 0.07, 0.07, 0.09, sAltin);
+    });
+  }
+  function sPilaster(ad, yon, u) {
+    var taban = 0.62, basY = 4.12, govH = basY - taban;
+    sBlok(ad + '_govde', yon, u, taban + govH / 2, 0.32, 0.62, govH, 0.26, sMermer);
+    for (var i = 0; i < 5; i++) sSil(ad + '_yiv' + i, yon, u - 0.24 + i * 0.12, taban + govH / 2, 0.353, 0.1, govH, sMermer);
+    // taban: plinth + torus + bilezik
+    sBlok(ad + '_taban_alt', yon, u, 0.16, 0.5, 0.9, 0.32, 0.46, sMermer);
+    sSil(ad + '_taban_bogum', yon, u, 0.4, 0.44, 0.86, 0.12, sMermer);
+    sBlok(ad + '_taban_ust', yon, u, 0.52, 0.42, 0.76, 0.1, 0.36, sMermer);
+    // başlık: astragal + ekhinüs + abaküs + altın volütler + yaprak dizisi
+    sSil(ad + '_bogum', yon, u, basY + 0.04, 0.4, 0.72, 0.1, sAltin);
+    sBlok(ad + '_ekhinus', yon, u, basY + 0.16, 0.48, 0.8, 0.16, 0.42, sMermer);
+    sBlok(ad + '_abakus', yon, u, basY + 0.3, 0.58, 0.96, 0.12, 0.54, sMermer);
+    sKure(ad + '_volut_sol', yon, u - 0.36, basY + 0.2, 0.5, 0.19, 0.19, 0.2, sAltin);
+    sKure(ad + '_volut_sag', yon, u + 0.36, basY + 0.2, 0.5, 0.19, 0.19, 0.2, sAltin);
+    // başlık altında ince altın bilezik (sarkan yaprak sırası yapay duruyordu, kaldırıldı)
+    sSil(ad + '_bilezik', yon, u, basY - 0.06, 0.33, 0.66, 0.035, sAltin);
+  }
+  function sKornis(ad, yon, u0, u1, y) {
+    var uz = u1 - u0, uc = (u0 + u1) / 2;
+    sBlok(ad + '_a', yon, uc, y + 0.1, 0.22, uz, 0.2, 0.22, sMermer);
+    sBlok(ad + '_b', yon, uc, y + 0.26, 0.32, uz, 0.12, 0.32, sMermer);
+    sBlok(ad + '_c', yon, uc, y + 0.4, 0.46, uz, 0.16, 0.46, sMermer);
+    sBlok(ad + '_altin', yon, uc, y + 0.33, 0.34, uz, 0.03, 0.05, sAltin);
+    for (var u = u0 + 0.24; u < u1 - 0.1; u += 0.46) sBlok(ad + '_dis' + Math.round(u * 10), yon, u, y + 0.2, 0.36, 0.2, 0.14, 0.12, sMermer);
+  }
+  function sDuvar(yon, u0, u1) {
+    var uc = (u0 + u1) / 2, uz = u1 - u0;
+    // zemin kaplama + kaideli duvar gövdesi
+    sBlok('s_kaplama_' + yon, yon, uc, 2.35, 0.1, uz, 4.5, 0.1, sMermer);
+    // süpürgelik + kaide bandı + bel kemeri
+    sBlok('s_supurgelik_' + yon, yon, uc, 0.1, 0.2, uz, 0.2, 0.2, sMermerYesil);
+    sBlok('s_kaide_' + yon, yon, uc, 1.46, 0.24, uz, 0.12, 0.24, sMermer);
+    sBlok('s_kaide_altin_' + yon, yon, uc, 1.38, 0.2, uz, 0.03, 0.04, sAltin);
+    sKornis('s_kornis_' + yon, yon, u0, u1, 4.56);
+  }
+  function sKartus(yon, u, v, w, h, d, mal) {   // çelenkli kartuş kabartması
+    sBlok('s_kartus_' + yon + Math.round(u * 10), yon, u, v, d + 0.08, w, h, 0.08, mal);
+    sCerceve('s_kartus_cer_' + yon + Math.round(u * 10), yon, u, v, w + 0.16, h + 0.16, d + 0.16, 0.08, 0.08, mal);
+    sBlok('s_kartus_ic_' + yon + Math.round(u * 10), yon, u, v, d + 0.14, w - 0.36, h - 0.1, 0.04, sAltin);
+  }
+
+  // Sol ve sağ duvarlar: kaplama + 4 kabartma panel + 2 pilastar + korniş
+  ['sol', 'sag'].forEach(function (yon) {
+    sDuvar(yon, -17.4, -26.8);
+    [-18.75, -21.1, -23.1, -25.45].forEach(function (u, i) {
+      sPanel('s_alt_' + yon + i, yon, u, 0.8, 1.7, 0.9, sMermer, i % 2 ? sMermerYesil : sMermer);
+      sPanel('s_ust_' + yon + i, yon, u, 3.05, 1.7, 2.5, sMermer, i % 2 ? sMermer : sMermerYesil);
+      if (i % 2 === 0) sRozet('s_rozet_' + yon + i, yon, u, 3.05, 0.22, 0.42, sMermer, sMermerYesil);
+      else sKartus(yon, u, 3.05, 1.1, 0.36, 0.2, sMermer);
+    });
+    sPilaster('s_pil_a_' + yon, yon, -19.85);
+    sPilaster('s_pil_b_' + yon, yon, -24.35);
+    sBlok('s_kose_on_' + yon, yon, -17.45, 2.35, 0.26, 0.42, 4.5, 0.24, sMermer);
+    sBlok('s_kose_arka_' + yon, yon, -26.8, 2.35, 0.26, 0.42, 4.5, 0.24, sMermer);
+  });
+
+  // Arka duvar: ortada iş fotoğrafının asılacağı çerçeveli niş, iki yanda madalyonlu paneller ve pilastarlar
+  sDuvar('arka', -8.9, 8.9);
+  sBlok('s_arka_nis', 'arka', 0, 3.0, 0.22, 3.2, 2.9, 0.12, sMermerYesil);
+  sCerceve('s_arka_nis_cer', 'arka', 0, 3.0, 3.4, 3.1, 0.34, 0.12, 0.16, sMermer);
+  sCerceve('s_arka_nis_cer2', 'arka', 0, 3.0, 2.9, 2.6, 0.27, 0.06, 0.07, sAltin);
+  sBlok('s_arka_alt_panel', 'arka', 0, 0.8, 0.26, 2.9, 0.9, 0.09, sMermer);
+  sKartus('arka', 0, 4.25, 2.2, 0.3, 0.2, sMermer);
+  [-5.9, -7.55, 5.9, 7.55].forEach(function (u, i) {
+    sPanel('s_arka_alt_' + i, 'arka', u, 0.8, 1.5, 0.9, sMermer, i % 2 ? sMermerYesil : sMermer);
+    sPanel('s_arka_ust_' + i, 'arka', u, 3.0, 1.5, 2.6, sMermer, i % 2 ? sMermer : sMermerYesil);
+  });
+  [-4.2, -2.35, 2.35, 4.2].forEach(function (u, i) {
+    sRozet('s_arka_rozet_' + i, 'arka', u, 3.15, 0.22, 0.46, sMermer, sMermerYesil);
+  });
+  sPilaster('s_arka_pil_sol', 'arka', -3.3);
+  sPilaster('s_arka_pil_sag', 'arka', 3.3);
+  sPilaster('s_arka_pil_kose_sol', 'arka', -8.45);
+  sPilaster('s_arka_pil_kose_sag', 'arka', 8.45);
+
+  // Tavan: kirişlerin arasına kaset (coffer) çerçeveleri + avize gülü
+  [-19.05, -21.05, -23.95, -25.95].forEach(function (z, i) {
+    kutu('s_tavan_kaset_a' + i, [0, 5.58, z], [17.6, 0.06, 0.1], sMermer);
+  });
+  [-8.4, -4.3, 4.3, 8.4].forEach(function (x, i) {
+    kutu('s_tavan_kaset_b' + i, [x, 5.58, -22.5], [0.1, 0.06, 8.6], sMermer);
+  });
+  silindir('s_avize_gulu', [0, 5.56, -22.6], [1.9, 0.08, 1.9], sMermer);
+  silindir('s_avize_gulu_altin', [0, 5.54, -22.6], [2.1, 0.03, 2.1], sAltin);
+
+  // Avize: altın gövdeli, 8 kollu, sıcak ışıklı
+  (function () {
+    var cx = 0, cz = -22.6;
+    silindir('avize_zincir', [cx, 5.24, cz], [0.04, 0.6, 0.04], sAltin);
+    silindir('avize_govde', [cx, 4.86, cz], [0.2, 0.34, 0.2], sAltin);
+    silindir('avize_halka', [cx, 4.66, cz], [1.45, 0.06, 1.45], sAltin);
+    for (var i = 0; i < 8; i++) {
+      var a = i / 8 * Math.PI * 2;
+      var px = cx + Math.cos(a) * 0.66, pz = cz + Math.sin(a) * 0.66;
+      kutu('avize_kol' + i, [(cx + px) / 2, 4.72, (cz + pz) / 2], [0.66, 0.035, 0.035], sAltin, 0, -a * 180 / Math.PI, 0);
+      silindir('avize_mum' + i, [px, 4.8, pz], [0.06, 0.24, 0.06], sPorselen);
+      kure('avize_isik' + i, [px, 4.98, pz], 0.11, sParlak);
+      kure('avize_damla' + i, [px, 4.7, pz], 0.05, sAltin);
+    }
+    var al = new pc.Entity('avize_isigi');
+    al.addComponent('light', { type: 'omni', intensity: 0.85, range: 14, color: new pc.Color(1.0, 0.84, 0.64), castShadows: false });
+    al.setLocalPosition(cx, 4.35, cz);
+    app.root.addChild(al);
+  })();
+
+  // Duvara aplikler (arka duvar, nişin iki yanı)
+  [-2.62, 2.62].forEach(function (u, i) {
+    sBlok('aplik_taban' + i, 'arka', u, 2.35, 0.3, 0.2, 0.36, 0.05, sAltin);
+    sKure('aplik_kol' + i, 'arka', u, 2.3, 0.4, 0.16, 0.08, 0.24, sAltin);
+    sKure('aplik_cam' + i, 'arka', u, 2.52, 0.44, 0.26, 0.26, 0.26, sParlak);
+    var ap = new pc.Entity('aplik_isik' + i);
+    ap.addComponent('light', { type: 'omni', intensity: 0.65, range: 6.5, color: new pc.Color(1.0, 0.8, 0.58), castShadows: false });
+    ap.setLocalPosition(u, 2.55, -26.4);
+    app.root.addChild(ap);
+  });
+
+  // Halılar: sehpa takımı altına yuvarlak, oturma grubu altına dikdörtgen
+  silindir('s_hali_dis', [0, 0.035, -22.6], [4.6, 0.03, 4.6], sHaliKenar);
+  silindir('s_hali_1', [0, 0.04, -22.6], [4.34, 0.03, 4.34], sHaliDesen);
+  silindir('s_hali_2', [0, 0.045, -22.6], [4.06, 0.03, 4.06], sHali);
+  kutu('s_hali_oturma_dis', [-6.2, 0.036, -21.9], [4.9, 0.025, 5.6], sHaliKenar);
+  kutu('s_hali_oturma_1', [-6.2, 0.042, -21.9], [4.6, 0.025, 5.3], sHaliDesen);
+  kutu('s_hali_oturma_2', [-6.2, 0.048, -21.9], [4.3, 0.025, 5.0], sHali);
+
+  // Süit platformu (ince mermer podyum, sehpa takımının altında)
+  kutu('suit_platform', [0, 0.07, -22.6], [3.0, 0.1, 3.0], mermer);
+
+  // Mermer divan (sol duvar dibi) + yastıklar + atılmış örtü
+  (function () {
+    var x = -8.25, z = -21.9, len = 3.6;
+    kutu('divan_alt', [x, 0.12, z], [0.9, 0.14, len], sMermer);
+    kutu('divan_govde', [x, 0.42, z], [0.92, 0.34, len], sMermer);
+    kutu('divan_oturak', [x + 0.05, 0.66, z], [0.84, 0.15, len - 0.3], sKumasBej);
+    kutu('divan_sirt_govde', [x - 0.39, 0.98, z], [0.16, 0.86, len], sMermer);
+    kutu('divan_sirt_altin', [x - 0.47, 1.4, z], [0.02, 0.04, len - 0.2], sAltin);
+    for (var i = 0; i < 3; i++) {
+      kutu('divan_sirt_yastik' + i, [x - 0.28, 0.98, z - 1.12 + i * 1.12], [0.16, 0.6, 1.0], sKumasBej, 0, 0, -5);
+      kure('divan_dugme' + i, [x - 0.19, 1.02, z - 1.12 + i * 1.12], 0.07, sAltin);
+    }
+    [-1, 1].forEach(function (yz, i) {
+      kutu('divan_kol' + i, [x - 0.02, 0.72, z + yz * (len / 2 - 0.09)], [0.98, 0.56, 0.18], sMermer);
+      kutu('divan_kol_altin' + i, [x + 0.48, 0.66, z + yz * (len / 2 - 0.09)], [0.025, 0.05, 0.14], sAltin);
+      silindir('divan_ayak' + i, [x, 0.04, z + yz * (len / 2 - 0.3)], [0.2, 0.08, 0.2], sAltin);
+    });
+    kutu('divan_yastik_1', [x + 0.12, 0.9, z - 1.22], [0.3, 0.34, 0.36], sKumasBordo, 10, 16, 8);
+    kutu('divan_yastik_2', [x + 0.1, 0.88, z + 1.2], [0.3, 0.32, 0.36], sKumasYesil, -8, -12, 6);
+    kutu('divan_ortu', [x + 0.49, 0.44, z + 0.55], [0.05, 0.66, 0.8], sKumasBordo, 0, 0, 4);
+  })();
+
+  // Mermer koltuklar (divanın karşısında, hafif dönük) — atölyede görselden üretilen gerçek 3B koltuk modelleri (modelKoy, aşağıda)
+
+  // Sehpa (oturma grubunun ortası) üstünde tepsi, çaydanlık, fincanlar, kitap
+  (function () {
+    var x = -6.15, z = -22.0;
+    silindir('kahve_ayak', [x, 0.27, z], [0.44, 0.42, 0.44], sMermer);
+    silindir('kahve_tabla', [x, 0.52, z], [1.16, 0.06, 1.16], sMermerYesil);
+    kutu('kahve_tepsi', [x - 0.06, 0.57, z + 0.04], [0.5, 0.03, 0.4], sAltin);
+    var cay = kure('kahve_caydanlik', [x - 0.16, 0.7, z + 0.04], 1, sAltin); cay.setLocalScale(0.2, 0.19, 0.2);
+    silindir('kahve_caydanlik_kulpu', [x - 0.07, 0.72, z + 0.04], [0.05, 0.14, 0.05], sAltin);
+    silindir('kahve_caydanlik_kapak', [x - 0.16, 0.8, z + 0.04], [0.1, 0.03, 0.1], sAltin);
+    kure('kahve_caydanlik_tut', [x - 0.16, 0.85, z + 0.04], 0.045, sAltin);
+    [[0.08, 0.12], [0.1, -0.08]].forEach(function (c, i) {
+      silindir('kahve_fincan_sehpasi' + i, [x + c[0], 0.56, z + c[1]], [0.15, 0.02, 0.15], sPorselen);
+      silindir('kahve_fincan' + i, [x + c[0], 0.62, z + c[1]], [0.09, 0.1, 0.09], sPorselen);
+    });
+    kutu('kahve_kitap_1', [x + 0.28, 0.57, z - 0.28], [0.28, 0.035, 0.2], sKumasBordo, 0, 22, 0);
+    kutu('kahve_kitap_2', [x + 0.28, 0.6, z - 0.28], [0.26, 0.03, 0.19], sKumasYesil, 0, 12, 0);
+  })();
+
+  // Konsol (sağ duvar): ceviz gövde, mermer tabla, altın kulplar; üstünde lamba, vazo, kitap, tepsi
+  (function () {
+    var x = 8.25, z = -21.8, len = 3.4;
+    kutu('konsol_govde', [x, 0.48, z], [0.5, 0.8, len], ahsap);
+    kutu('konsol_ust', [x - 0.03, 0.92, z], [0.62, 0.06, len + 0.14], sMermer);
+    kutu('konsol_taban', [x, 0.05, z], [0.54, 0.1, len], ahsap);
+    for (var i = 0; i < 3; i++) {
+      kutu('konsol_kapak' + i, [x - 0.26, 0.5, z - 1.1 + i * 1.1], [0.03, 0.62, 1.0], ahsap);
+      kutu('konsol_kulp' + i, [x - 0.285, 0.5, z - 1.1 + i * 1.1], [0.03, 0.04, 0.26], sAltin);
+    }
+    // masa lambası
+    var lx = x - 0.02, lz = z + 1.15;
+    silindir('konsol_lamba_taban', [lx, 0.99, lz], [0.2, 0.08, 0.2], sAltin);
+    silindir('konsol_lamba_govde', [lx, 1.2, lz], [0.07, 0.34, 0.07], sAltin);
+    silindir('konsol_lamba_abajur', [lx, 1.5, lz], [0.42, 0.34, 0.42], sAbajur);
+    var kl = new pc.Entity('konsol_lamba_isik');
+    kl.addComponent('light', { type: 'omni', intensity: 0.7, range: 7.5, color: new pc.Color(1.0, 0.82, 0.6), castShadows: false });
+    kl.setLocalPosition(lx, 1.5, lz);
+    app.root.addChild(kl);
+    // vazolar
+    silindir('konsol_vazo_1_govde', [x - 0.04, 1.2, z - 0.1], [0.34, 0.5, 0.34], sMermer);
+    silindir('konsol_vazo_1_boyun', [x - 0.04, 1.5, z - 0.1], [0.16, 0.14, 0.16], sMermer);
+    silindir('konsol_vazo_2_govde', [x - 0.02, 1.12, z - 1.3], [0.26, 0.36, 0.26], sMermerYesil);
+    silindir('konsol_vazo_2_boyun', [x - 0.02, 1.33, z - 1.3], [0.13, 0.1, 0.13], sMermerYesil);
+    // kitap yığını + tepsi
+    kutu('konsol_kitap_1', [x - 0.05, 0.97, z + 0.35], [0.3, 0.04, 0.22], sKumasBordo, 0, -8, 0);
+    kutu('konsol_kitap_2', [x - 0.05, 1.0, z + 0.35], [0.28, 0.035, 0.2], sKumasYesil, 0, 4, 0);
+    kutu('konsol_kitap_3', [x - 0.05, 1.03, z + 0.35], [0.26, 0.03, 0.19], sPorselen, 0, -3, 0);
+    kutu('konsol_tepsi', [x - 0.06, 0.965, z - 0.72], [0.36, 0.025, 0.5], sAltin);
+    silindir('konsol_tepsi_bardak', [x - 0.06, 1.02, z - 0.8], [0.08, 0.12, 0.08], sPorselen);
+    silindir('konsol_tepsi_bardak2', [x - 0.06, 1.02, z - 0.64], [0.08, 0.12, 0.08], sPorselen);
+  })();
+
+  // Saksıda zeytin ağacı (sağ ön köşe) — atölyede görselden üretilen gerçek 3B model (küre yığını değil)
+  // modelKoy çağrısı aşağıda (GLB dosyaları yüklendikten sonra) yapılır.
+
+  // Ayaklı lamba (divanın başucunda) — sıcak ışık
+  (function () {
+    var x = -8.1, z = -25.3;
+    silindir('ayakli_lamba_taban', [x, 0.04, z], [0.44, 0.08, 0.44], sAltin);
+    silindir('ayakli_lamba_govde', [x, 0.85, z], [0.07, 1.6, 0.07], sAltin);
+    silindir('ayakli_lamba_abajur', [x, 1.82, z], [0.56, 0.44, 0.56], sAbajur);
+    kure('ayakli_lamba_ampul', [x, 1.72, z], 0.13, sParlak);
+    var al = new pc.Entity('ayakli_lamba_isik');
+    al.addComponent('light', { type: 'omni', intensity: 0.7, range: 7, color: new pc.Color(1.0, 0.82, 0.6), castShadows: false });
+    al.setLocalPosition(x + 0.1, 1.8, z);
+    app.root.addChild(al);
+  })();
+
+  // Arka nişin iki yanında mermer sehpa üstünde büyük vazo
+  [-2.62, 2.62].forEach(function (x, i) {
+    kutu('s_sehpa_' + i, [x, 0.5, -26.3], [0.62, 1.0, 0.62], sMermer);
+    kutu('s_sehpa_altin_' + i, [x, 1.02, -26.3], [0.66, 0.03, 0.66], sAltin);
+    silindir('s_sehpa_vazo_' + i, [x, 1.32, -26.3], [0.4, 0.58, 0.4], sMermerYesil);
+    silindir('s_sehpa_vazo_boyun_' + i, [x, 1.66, -26.3], [0.18, 0.16, 0.18], sMermerYesil);
+  });
+
+  // Sandalyeler (konsolun önünde) — atölyede görselden üretilen gerçek 3B sandalye modeli (modelKoy, aşağıda)
+
+  /* ---------- Yardımcı prop'lar ---------- */
+  function palet(ad, x, z, wx, wz) {
+    for (var i = 0; i < 5; i++) kutu(ad + '_tahta' + i, [x, 0.1, z - wz / 2 + 0.09 + i * (wz - 0.18) / 4], [wx, 0.045, 0.15], ahsap);
+    for (var j = 0; j < 3; j++) kutu(ad + '_takoz' + j, [x - wx / 2 + 0.09 + j * (wx - 0.18) / 2, 0.04, z], [0.13, 0.08, wz], ahsap);
+  }
+  function kasa(ad, x, z, w, h, d, aci) {
+    var g = kutu(ad, [x, h / 2, z], [w, h, d], ahsap, 0, aci || 0, 0);
+    kutu(ad + '_kapak', [x, h + 0.025, z], [w + 0.05, 0.05, d + 0.05], ahsapAcik, 0, aci || 0, 0);
+    return g;
+  }
+  var tozGri = duzMalzeme([0.74, 0.72, 0.68], 0.03);
+  function tozYigini(ad, x, z, sx, sy, sz) {
+    kure(ad + '_a', [x, 0.01, z], 1, tozGri).setLocalScale(sx * 0.62, sy, sz * 0.62);
+    kure(ad + '_b', [x + sx * 0.32, 0.01, z + sz * 0.16], 1, tozGri).setLocalScale(sx * 0.4, sy * 0.7, sz * 0.4);
+  }
+
+  // NUMEX (2026-12-16): kutu paletler ve kasalar kaldırıldı — yerine atölyede üretilen ahşap palet modeli (aşağıda)
+  // NUMEX (2026-12-16): kutu mermer plakaları kaldırıldı — yerine atölyede üretilen plaka modeli (aşağıda)
+  // NUMEX (2026-12-16): yerdeki beyaz yumrular (küre toz yığınları) kaldırıldı — yerine zemine ince, dağınık toz izi (düz leke)
+  // NUMEX (2026-12-16): silindir bidonlar kaldırıldı — yerine atölyede üretilen paslı metal kova modeli (aşağıda)
+  // NUMEX-DÜZELTME (2026-12-16): blokYerleri dizisi bu satırdan sonra (1523'te) tanımlanıyor; burada blokYerleri[5] atamak 'Cannot set properties of undefined' hatası verip sahne kurulumunu yarıda kesiyordu, yükleme ekranı kapanmıyordu. Taşıma, dizinin tanımlandığı yerdeki blok_6 satırına uygulandı.
+    /* ---------- Dolu ortam: alet panosu, raflar, önlük, baret, hortum, kesme makinesi, kırıklar ---------- */
+  var bezMal = duzMalzeme([0.42, 0.33, 0.22], 0.05);
+  var halatMal = duzMalzeme([0.78, 0.3, 0.1], 0.25);
+  var sacMal = duzMalzeme([0.32, 0.34, 0.36], 0.55); sacMal.metalness = 0.6;
+  var suMal = duzMalzeme([0.13, 0.17, 0.19], 0.35);
+  var ahsapAcik = duzMalzeme([0.62, 0.48, 0.3], 0.12);
+  var kagitMal = duzMalzeme([0.86, 0.82, 0.72], 0.05);
+  var tohum = 11;
+  function rnd() { tohum = (tohum * 9301 + 49297) % 233280; return tohum / 233280; }
+
+  // NUMEX (2026-12-16): kutu alet panosu kaldırıldı — yerine atölyede üretilen dolu alet rafı / alet modeli (aşağıda)
+
+  // NUMEX (2026-12-16): kutu raflar kaldırıldı — yerine atölyede üretilen dolu alet rafı modeli (aşağıda)
+
+  // Duvara asılı iş önlüğü
+  function onluk(ad, yon, w, z, y) {
+    var g = new pc.Entity(ad);
+    g.setLocalPosition(w, y, z);
+    g.setLocalEulerAngles(0, yon === 'sol' ? 90 : -90, 0);
+    app.root.addChild(g);
+    altKutu(g, ad + '_govde', [0, -0.05, 0.06], [0.56, 0.92, 0.05], bezMal);
+    altKutu(g, ad + '_cikar', [0, 0.3, 0.06], [0.3, 0.16, 0.055], duzMalzeme([0.33, 0.26, 0.17], 0.05));
+    altKutu(g, ad + '_ask1', [-0.13, 0.52, 0.055], [0.05, 0.26, 0.04], bezMal);
+    altKutu(g, ad + '_ask2', [0.13, 0.52, 0.055], [0.05, 0.26, 0.04], bezMal);
+    altSilindir(g, ad + '_kanca', [0, 0.68, 0.07], [0.05, 0.14, 0.05], demirParlak);
+  }
+  onluk('onluk_1', 'sag', 8.93, -10.2, 1.55);
+  onluk('onluk_2', 'sag', 8.93, -11.3, 1.5);
+  onluk('onluk_3', 'sol', -8.93, 10.9, 1.55);
+  // NUMEX (2026-12-16): sarı baretler siperleriyle birlikte kaldırıldı
+
+  // Duvara sarılı bahçe hortumu
+  function hortum(ad, yon, w, z, y, r) {
+    var g = new pc.Entity(ad);
+    g.setLocalPosition(w, y, z);
+    g.setLocalEulerAngles(0, yon === 'sol' ? 90 : -90, 0);
+    app.root.addChild(g);
+    for (var i = 0; i < 12; i++) {
+      var a = i / 12 * Math.PI * 2;
+      var b = altKutu(g, ad + '_parca_' + i, [Math.cos(a) * r, Math.sin(a) * r, 0.07], [0.07, 0.2, 0.07], halatMal);
+      b.setLocalEulerAngles(0, 0, a * 180 / Math.PI);
+    }
+    altSilindir(g, ad + '_kanca', [0, r + 0.14, 0.07], [0.05, 0.14, 0.05], demirParlak);
+  }
+  // (Duvardaki hortum halkaları yapay durduğu için kaldırıldı — yerine alet panosu ve raflar var.)
+
+  // Kesme makinesi (sulu taş testeresi) — sağ ön tarafta
+  var km = new pc.Entity('kesme_makinesi');
+  km.setLocalPosition(6.7, 0, -6.4);
+  km.setLocalEulerAngles(0, -18, 0);
+  app.root.addChild(km);
+  altKutu(km, 'km_tezgah', [0, 0.5, 0], [1.0, 0.08, 0.66], demir);
+  [[-0.42, -0.26], [0.42, -0.26], [-0.42, 0.26], [0.42, 0.26]].forEach(function (a, i) { altKutu(km, 'km_ayak_' + i, [a[0], 0.24, a[1]], [0.06, 0.46, 0.06], demir); });
+  altKutu(km, 'km_su_havuzu', [0, 0.57, 0], [0.9, 0.08, 0.56], sacMal);
+  var kmBicak = altSilindir(km, 'km_bicak', [0.12, 0.74, 0], [0.52, 0.03, 0.52], vinCelik); kmBicak.setLocalEulerAngles(90, 0, 0);
+  altKutu(km, 'km_muhafaza', [0.12, 0.92, 0], [0.58, 0.3, 0.1], sacMal);
+  altKutu(km, 'km_motor', [-0.28, 0.78, 0], [0.3, 0.24, 0.22], demirParlak);
+  altKutu(km, 'km_mermer', [-0.05, 0.68, 0], [0.9, 0.12, 0.3], mermer);
+  altKutu(km, 'km_kol', [-0.1, 1.0, 0.05], [0.08, 0.08, 0.42], demirParlak);
+
+  // NUMEX (2026-12-16): yerdeki kutu kırık mermer parçaları kaldırıldı — yerine atölyede üretilen kırık mermer modeli (aşağıda)
+  // NUMEX (2026-12-16): kutu/silindir palet, bidon ve tezgâh aletleri kaldırıldı — yerlerine atölyede üretilen gerçek 3B modeller (aşağıda modelKoy ile)
+
+  /* ---------- Duvarda çerçeveli fotoğraflar (gerçek çerçeve, paspartu, duvara gölge) ---------- */
+  var cerceveMal = duzMalzeme([0.14, 0.1, 0.07], 0.35);
+  var cerceveIc = duzMalzeme([0.9, 0.86, 0.78], 0.08);
+  var fotoGolgeMal = new pc.StandardMaterial();
+  fotoGolgeMal.diffuse = new pc.Color(0.02, 0.018, 0.015); fotoGolgeMal.useLighting = false; fotoGolgeMal.opacity = 0.42;
+  fotoGolgeMal.blendType = pc.BLEND_NORMAL; fotoGolgeMal.depthWrite = false; fotoGolgeMal.update();
+  var fotoSayi = 0;
+  function cerceveliFoto(ad, url, yon, wx, wz, wy, gen, boy) {
+    var grup = new pc.Entity(ad);
+    grup.setLocalPosition(wx, wy, wz);
+    grup.setLocalEulerAngles(0, yon === 'sol' ? 90 : yon === 'sag' ? -90 : yon === 'on' ? 180 : 0, 0);
+    app.root.addChild(grup);
+    var ck = 0.06;
+    altKutu(grup, ad + '_golge', [0.035, -0.035, 0.005], [gen + 0.2, boy + 0.2, 0.006], fotoGolgeMal);
+    altKutu(grup, ad + '_cer_ust', [0, boy / 2 + ck / 2, 0.04], [gen + ck * 2, ck, 0.08], cerceveMal);
+    altKutu(grup, ad + '_cer_alt', [0, -boy / 2 - ck / 2, 0.04], [gen + ck * 2, ck, 0.08], cerceveMal);
+    altKutu(grup, ad + '_cer_sol', [-gen / 2 - ck / 2, 0, 0.04], [ck, boy, 0.08], cerceveMal);
+    altKutu(grup, ad + '_cer_sag', [gen / 2 + ck / 2, 0, 0.04], [ck, boy, 0.08], cerceveMal);
+    altKutu(grup, ad + '_paspartu', [0, 0, 0.022], [gen, boy, 0.022], cerceveIc);
+    var pm = new pc.StandardMaterial();
+    pm.diffuse = new pc.Color(1, 1, 1); pm.useLighting = false; pm.gloss = 0.1;
+    pm.update();
+    altKutu(grup, ad + '_foto', [0, 0, 0.038], [gen - 0.13, boy - 0.13, 0.012], pm);
+    app.assets.loadFromUrl(url, 'texture', function (err, a) {
+      if (err || !a) return;
+      var t = a.resource; t.addressU = pc.ADDRESS_CLAMP; t.addressV = pc.ADDRESS_CLAMP;
+      pm.diffuseMap = t; pm.update();
+    });
+    fotoSayi++;
+  }
+  // Girişte: üç kuşak aile fotoğrafı (sağ duvar, blokların karşısında — kameranın döndüğü yerde)
+  cerceveliFoto('foto_aile', 'assets/galeri/hakkimizda-aile.webp', 'sag', 8.95, 7.3, 1.8, 1.6, 1.12);
+  // Tezgâhın yanında: ustanın çalışırken çekilmiş siyah beyaz fotoğrafları
+  cerceveliFoto('foto_usta_1', 'assets/foto/usta-bw-1.webp', 'sol', -8.95, -4.1, 1.75, 0.9, 1.15);
+  cerceveliFoto('foto_usta_2', 'assets/foto/usta-bw-2.webp', 'sol', -8.95, -5.4, 1.75, 0.9, 1.15);
+  // Figürlerin yanında: bitmiş iş fotoğrafları
+  cerceveliFoto('foto_aslan', 'assets/foto/aslan-gercek.webp', 'sol', -8.95, -13.2, 1.75, 0.95, 0.95);
+  cerceveliFoto('foto_kaplumbaga', 'assets/foto/kaplumbaga-gercek.webp', 'sol', -8.95, -14.45, 1.75, 0.95, 0.95);
+  cerceveliFoto('foto_sutun', 'assets/foto/sutun-gercek.webp', 'sol', -8.95, -15.7, 1.75, 0.95, 0.95);
+  // Sol duvarda, girişte (tur başlarında görünür): atölyenin içinden bir kare; sağ duvarda tezgâh yanında çalışma anı
+  cerceveliFoto('foto_atolye', 'assets/foto/atolye-ic.webp', 'sol', -8.95, 8.9, 1.85, 1.5, 0.78);
+  cerceveliFoto('foto_calisma', 'assets/galeri/09-atolye-calisma.webp', 'sag', 8.95, 2.75, 1.6, 1.15, 0.86);
+  // Süit odası arka duvarında
+  cerceveliFoto('foto_suit', 'assets/foto/suit-gercek.webp', 'arka', 0, -26.72, 3.0, 1.5, 1.5);
+
+  /* --- NUMEX-DÜZELTME (2026-12-15): sapanı bloğu alttan sıkıca tut --- */
+  /* sapan_alt (genişlik 1.06) → bloğun genişliği (1.02) ile aynı; sapan uçları bloğun dışına çıkmıyor, altından sıkı tutar */
+  /* ---------- Vinç: hareketli portal — I profil çelik kiriş, cıvatalı birleşim, tekerlek + ray, dökülmüş boyalı sarı ---------- */
+  // Boyalı yüzey dokusu (prosedürel): sarı boya, ton lekesi, çizik, dökülmüş yerlerde pas
+  var vincDoku = (function () {
+    var c = document.createElement('canvas'); c.width = 256; c.height = 256;
+    var g = c.getContext('2d'), i;
+    g.fillStyle = '#6d7276'; g.fillRect(0, 0, 256, 256);
+    // gri çelik boyası, ton dalgalanması
+    for (i = 0; i < 900; i++) {
+      g.fillStyle = 'rgba(' + (86 + Math.floor(Math.random() * 44)) + ',' + (90 + Math.floor(Math.random() * 44)) + ',' + (94 + Math.floor(Math.random() * 44)) + ',' + (0.05 + Math.random() * 0.08) + ')';
+      g.fillRect(Math.random() * 256, Math.random() * 256, 6 + Math.random() * 30, 4 + Math.random() * 16);
+    }
+    // dökülmüş boya: altından çıplak çelik + kenarında pas halkası
+    for (i = 0; i < 46; i++) {
+      var cx0 = Math.random() * 256, cy0 = Math.random() * 256, rr = 4 + Math.random() * 15, nok = 9;
+      function leke(olcek, renk) {
+        g.beginPath();
+        for (var q = 0; q < nok; q++) {
+          var a = q / nok * 6.283, r2 = rr * olcek * (0.55 + Math.random() * 0.65);
+          if (q === 0) g.moveTo(cx0 + Math.cos(a) * r2, cy0 + Math.sin(a) * r2);
+          else g.lineTo(cx0 + Math.cos(a) * r2, cy0 + Math.sin(a) * r2);
+        }
+        g.closePath(); g.fillStyle = renk; g.fill();
+      }
+      leke(1.25, 'rgba(122,68,32,0.75)');
+      leke(1.0, 'rgba(58,62,66,0.95)');
+      leke(0.62, 'rgba(92,97,102,0.9)');
+    }
+    // boya dökülen yerlerden aşağı akan pas izleri
+    for (i = 0; i < 24; i++) {
+      var sxr = Math.random() * 256, syr = Math.random() * 256;
+      var lg = g.createLinearGradient(sxr, syr, sxr, syr + 26 + Math.random() * 34);
+      lg.addColorStop(0, 'rgba(124,66,28,0.55)'); lg.addColorStop(1, 'rgba(124,66,28,0)');
+      g.fillStyle = lg; g.fillRect(sxr, syr, 1 + Math.random() * 2.5, 26 + Math.random() * 34);
+    }
+    // az sayıda pas lekesi (boya dökülen yerler) — iri iri değil, küçük ve doğal
+    for (i = 0; i < 10; i++) {
+      var x = Math.random() * 256, y = Math.random() * 256, r = 3 + Math.random() * 8;
+      var gr = g.createRadialGradient(x, y, 1, x, y, r);
+      gr.addColorStop(0, 'rgba(88,46,20,0.85)'); gr.addColorStop(0.55, 'rgba(104,58,26,0.55)'); gr.addColorStop(1, 'rgba(120,70,30,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
+    }
+    // ince çizikler
+    for (i = 0; i < 40; i++) {
+      g.strokeStyle = 'rgba(110,74,30,' + (0.1 + Math.random() * 0.16) + ')'; g.lineWidth = 1;
+      var sx = Math.random() * 256, sy = Math.random() * 256;
+      g.beginPath(); g.moveTo(sx, sy); g.lineTo(sx + (Math.random() - 0.5) * 30, sy + (Math.random() - 0.5) * 30); g.stroke();
+    }
+    var t = new pc.Texture(app.graphicsDevice, { width: 256, height: 256, format: pc.PIXELFORMAT_RGBA8, mipmaps: true,
+      minFilter: pc.FILTER_LINEAR_MIPMAP_LINEAR, magFilter: pc.FILTER_LINEAR, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_REPEAT });
+    t.setSource(c);
+    return t;
+  })();
+  var vincBoya = new pc.StandardMaterial();
+  vincBoya.diffuse = new pc.Color(1, 1, 1);
+  vincBoya.diffuseMap = vincDoku; vincBoya.diffuseMapTiling = new pc.Vec2(2.2, 2.2);
+  vincBoya.gloss = 0.42; vincBoya.metalness = 0.4; vincBoya.useMetalness = true;
+  vincBoya.update();
+  var vinPas = duzMalzeme([0.33, 0.16, 0.07], 0.12);
+  var vinCelik = duzMalzeme([0.42, 0.43, 0.45], 0.5); vinCelik.metalness = 0.55;
+  var vinKoyu = duzMalzeme([0.1, 0.1, 0.11], 0.45); vinKoyu.metalness = 0.4;
+  var rayMal = duzMalzeme([0.3, 0.3, 0.32], 0.5); rayMal.metalness = 0.6;
+  var sapanMal = duzMalzeme([0.72, 0.46, 0.14], 0.15);
+
+  var vinc = new pc.Entity('vinc');
+  app.root.addChild(vinc);
+  var tekerler = [];
+  var salX = 0, salZ = 0, sonVincZ = -2.5, tekerDonus = 0, vincUz = 1.85;
+  var qTilt = new pc.Quat().setFromAxisAngle(pc.Vec3.BACK, 90), qR = new pc.Quat(), qTmp = new pc.Quat();
+  var TAMBUR_X = -0.25, TAMBUR_Y = 6.48;
+
+  // Raylar: taban plakası, ray gövdesi, ray başı
+  [-7.7, 7.7].forEach(function (x, i) {
+    kutu('ray_taban_' + i, [x, 0.02, -2.5], [0.46, 0.04, 27.6], vinKoyu);
+    kutu('ray_govde_' + i, [x, 0.065, -2.5], [0.1, 0.05, 27.6], rayMal);
+    kutu('ray_bas_' + i, [x, 0.105, -2.5], [0.24, 0.035, 27.6], rayMal);
+  });
+  [-7.7, 7.7].forEach(function (x, i) {
+    // yürütme kamyonu + tekerlekler
+    altKutu(vinc, 'vinc_kamyon_' + i, [x, 0.52, 0], [0.36, 0.26, 2.0], vincBoya);
+    altKutu(vinc, 'vinc_kamyon_alt_' + i, [x, 0.4, 0], [0.38, 0.05, 1.9], vinCelik);
+    [-0.62, 0.62].forEach(function (wz, j) {
+      var t = altSilindir(vinc, 'vinc_teker_' + i + '_' + j, [x, 0.3, wz], [0.36, 0.18, 0.36], vinKoyu);
+      t.setLocalEulerAngles(0, 0, 90);
+      tekerler.push(t);
+    });
+    // kolon: I profil — gövde + iki başlık (flank)
+    altKutu(vinc, 'kolon_govde_' + i, [x, 3.05, 0], [0.09, 5.3, 0.36], vincBoya);
+    altKutu(vinc, 'kolon_on_' + i, [x, 3.05, 0.2], [0.32, 5.3, 0.06], vincBoya);
+    altKutu(vinc, 'kolon_arka_' + i, [x, 3.05, -0.2], [0.32, 5.3, 0.06], vincBoya);
+    // taban plakası + cıvatalar
+    altKutu(vinc, 'kolon_taban_' + i, [x, 0.68, 0], [0.38, 0.05, 0.86], vinCelik);
+    [-0.14, 0.14].forEach(function (bx, k) {
+      [-0.3, 0.3].forEach(function (bz, q) {
+        altSilindir(vinc, 'kolon_civata_' + i + '_' + k + q, [x + bx, 0.73, bz], [0.07, 0.07, 0.07], vinKoyu);
+      });
+    });
+    // çapraz destek (kamyondan kolona)
+    [-1, 1].forEach(function (yz) {
+      var destek = altKutu(vinc, 'kolon_destek_' + i + yz, [x, 1.2, yz * 0.48], [0.07, 1.3, 0.07], vincBoya);
+      destek.setLocalEulerAngles(yz * 36, 0, 0);
+    });
+    // tepe bağlantı levhası + yandan cıvatalar (köprü flanşına)
+    altKutu(vinc, 'kolon_tepe_' + i, [x, 5.74, 0], [0.46, 0.72, 0.64], vinCelik);
+    [-0.22, 0.22].forEach(function (bz, q) {
+      [-0.2, 0.2].forEach(function (by, k) {
+        var c = altSilindir(vinc, 'tepe_civata_' + i + q + k, [x + (x < 0 ? 0.26 : -0.26), 5.74 + by, bz], [0.07, 0.06, 0.07], vinKoyu);
+        c.setLocalEulerAngles(0, 0, 90);
+      });
+    });
+  });
+  // Köprü kirişi: I profil (üst başlık, gövde, alt başlık) + dikmeler
+  altKutu(vinc, 'kopru_ust', [0, 6.0, 0], [15.4, 0.05, 0.52], vincBoya);
+  altKutu(vinc, 'kopru_govde', [0, 5.73, 0], [15.4, 0.5, 0.08], vincBoya);
+  altKutu(vinc, 'kopru_alt', [0, 5.47, 0], [15.4, 0.05, 0.52], vincBoya);
+  for (var kx = -6.3; kx <= 6.31; kx += 1.8) {
+    altKutu(vinc, 'kopru_dikme_a_' + Math.round(kx * 10), [kx, 5.73, 0.055], [0.05, 0.5, 0.42], vincBoya);
+    altKutu(vinc, 'kopru_dikme_b_' + Math.round(kx * 10), [kx, 5.73, -0.055], [0.05, 0.5, 0.42], vincBoya);
+  }
+  // pas lekeleri (boyanın döküldüğü yerler)
+  [[-5.1, 5.73, 0.066, 0.5, 0.28], [2.3, 5.73, -0.066, 0.7, 0.24], [6.1, 5.73, 0.066, 0.35, 0.36],
+   [-7.7, 3.9, 0.233, 0.16, 0.5], [7.7, 2.2, -0.233, 0.16, 0.6], [7.7, 4.4, 0.233, 0.14, 0.35]].forEach(function (p, i) {
+    altKutu(vinc, 'pas_leke_' + i, [p[0], p[1], p[2]], [p[3], p[4], 0.012], vinPas);
+  });
+
+  // Araba (trolley): köprünün ALTINDA asılı koşar — tambur ve halatlar kirişin içinden değil, alt başlığın altından aşağı iner
+  var TROLLEY_Y = -0.92;
+  var trolley = new pc.Entity('vinc_araba');
+  vinc.addChild(trolley);
+  trolley.setLocalPosition(0, TROLLEY_Y, 0);
+  altKutu(trolley, 'araba_plaka', [0, 6.3, 0], [1.25, 0.1, 0.66], vinKoyu);
+  // alt başlığın iki yanında koşan tekerlekler (kirişin dış kenarından)
+  [[-0.42, 0.4], [0.42, 0.4], [-0.42, -0.4], [0.42, -0.4]].forEach(function (w, i) {
+    var tw = altSilindir(trolley, 'araba_teker_' + i, [w[0], 6.37, w[1]], [0.27, 0.1, 0.27], vinKoyu);
+    tw.setLocalEulerAngles(90, 0, 0);
+  });
+  // arabanın kirişe bağlanma kulakları (plakadan yukarı, alt başlığın yanına)
+  [-0.42, 0.42].forEach(function (lx, i) {
+    [-0.3, 0.3].forEach(function (lz, j) {
+      altKutu(trolley, 'araba_kulak_' + i + j, [lx, 6.5, lz], [0.1, 0.3, 0.06], vinCelik);
+    });
+  });
+  // tambur (halat sarar) + kalkanlar
+  var tambur = altSilindir(trolley, 'tambur', [TAMBUR_X, TAMBUR_Y, 0], [0.36, 0.62, 0.36], vinKoyu);
+  tambur.setLocalEulerAngles(0, 0, 90);
+  altKutu(trolley, 'tambur_kalkan_a', [TAMBUR_X - 0.34, TAMBUR_Y, 0], [0.06, 0.44, 0.44], vinCelik);
+  altKutu(trolley, 'tambur_kalkan_b', [TAMBUR_X + 0.34, TAMBUR_Y, 0], [0.06, 0.44, 0.44], vinCelik);
+  var motorYedek = altKutu(trolley, 'vinc_motor_yedek', [0.32, 6.52, 0], [0.42, 0.36, 0.42], vincBoya);
+  var halatSol = altSilindir(trolley, 'halat_sol', [TAMBUR_X, 5.5, 0.07], [0.036, 1.85, 0.036], vinKoyu);
+  var halatSag = altSilindir(trolley, 'halat_sag', [TAMBUR_X, 5.5, -0.07], [0.036, 1.85, 0.036], vinKoyu);
+
+  // Kanca + salıncak: kanca takımı ve yük bu pivotun altında asılı durur
+  var salincak = new pc.Entity('vinc_salincak');
+  trolley.addChild(salincak);
+  var kancaYedek = [];
+  kancaYedek.push(altKutu(salincak, 'kanca_blok', [0, -0.18, 0], [0.34, 0.3, 0.16], vincBoya));
+  kancaYedek.push(altSilindir(salincak, 'kanca_boyun', [0, -0.38, 0], [0.08, 0.14, 0.08], vinCelik));
+  var kj1 = altKutu(salincak, 'kanca_govde', [0.03, -0.5, 0], [0.07, 0.2, 0.07], vinCelik); kj1.setLocalEulerAngles(0, 0, -14); kancaYedek.push(kj1);
+  var kj2 = altKutu(salincak, 'kanca_karin', [0.09, -0.62, 0], [0.16, 0.07, 0.07], vinCelik); kancaYedek.push(kj2);
+  var kj3 = altKutu(salincak, 'kanca_uc', [0.16, -0.55, 0], [0.06, 0.16, 0.06], vinCelik); kj3.setLocalEulerAngles(0, 0, 24); kancaYedek.push(kj3);
+  var kancaModel = null;
+
+  // Yük: iki sapanla kancaya asılı gerçek mermer blok (atolyenin blok modeli sonradan eklenir)
+  var yukEntity = new pc.Entity('vinc_yuk');
+  salincak.addChild(yukEntity);
+  yukEntity.setLocalPosition(0, -0.66, 0);
+  // NUMEX (2026-12-16): sapan baştan yapıldı — kalas gibi çubuklar kaldırıldı; kancadan çıkan ince, esnek dokuma kayış iki yan kol halinde bloğun iki yanından inip ALTINDAN geçiyor ve bloğa değiyor
+  var kayisDoku = (function () {
+    var c = document.createElement('canvas'); c.width = 64; c.height = 64;
+    var g = c.getContext('2d'), i;
+    g.fillStyle = '#c25b16'; g.fillRect(0, 0, 64, 64);
+    // dokuma: çapraz örgü lifleri
+    for (i = -64; i < 128; i += 5) {
+      g.strokeStyle = 'rgba(232,140,54,0.55)'; g.lineWidth = 2.2;
+      g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 64, 64); g.stroke();
+      g.strokeStyle = 'rgba(120,48,10,0.4)'; g.lineWidth = 1.4;
+      g.beginPath(); g.moveTo(i + 64, 0); g.lineTo(i, 64); g.stroke();
+    }
+    // kenar dikişleri
+    g.fillStyle = 'rgba(238,190,120,0.8)'; g.fillRect(0, 2, 64, 2); g.fillRect(0, 60, 64, 2);
+    for (i = 0; i < 64; i += 6) { g.fillRect(i, 6, 3, 2); g.fillRect(i, 56, 3, 2); }
+    var t = new pc.Texture(app.graphicsDevice, { width: 64, height: 64, format: pc.PIXELFORMAT_RGBA8, mipmaps: true,
+      minFilter: pc.FILTER_LINEAR_MIPMAP_LINEAR, magFilter: pc.FILTER_LINEAR, addressU: pc.ADDRESS_REPEAT, addressV: pc.ADDRESS_REPEAT });
+    t.setSource(c);
+    var m = new pc.StandardMaterial();
+    m.diffuse = new pc.Color(1, 1, 1); m.diffuseMap = t; m.diffuseMapTiling = new pc.Vec2(1, 2.2);
+    m.gloss = 0.08; m.metalness = 0; m.cull = pc.CULLFACE_NONE;
+    m.update();
+    return m;
+  })();
+  function kayisSeridi(kok, ad, noktalar, en, mal) {
+    var pos = [], uv = [], nor = [], idx = [], n = noktalar.length, uz = 0, i;
+    for (i = 0; i < n; i++) {
+      var a = noktalar[Math.max(0, i - 1)], b = noktalar[Math.min(n - 1, i + 1)];
+      var tx = b[0] - a[0], ty = b[1] - a[1], l = Math.sqrt(tx * tx + ty * ty) || 1;
+      var nx = -ty / l, ny = tx / l;
+      var eni = noktalar[i][2] || en;
+      if (i > 0) uz += Math.sqrt((noktalar[i][0] - noktalar[i - 1][0]) * (noktalar[i][0] - noktalar[i - 1][0]) + (noktalar[i][1] - noktalar[i - 1][1]) * (noktalar[i][1] - noktalar[i - 1][1]));
+      var zm = noktalar[i][3] || 0; // şeridin o noktadaki yan konumu (kancada toplanır, blokta açılır)
+      pos.push(noktalar[i][0], noktalar[i][1], zm - eni / 2, noktalar[i][0], noktalar[i][1], zm + eni / 2);
+      nor.push(nx, ny, 0, nx, ny, 0);
+      uv.push(0, uz, 1, uz);
+    }
+    for (i = 0; i < n - 1; i++) { var q = i * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); }
+    var mesh = new pc.Mesh(app.graphicsDevice);
+    mesh.setPositions(pos); mesh.setNormals(nor); mesh.setUvs(0, uv); mesh.setIndices(idx); mesh.update();
+    var e = new pc.Entity(ad);
+    e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, mal)] });
+    e.render.castShadows = true; e.render.receiveShadows = true;
+    kok.addChild(e);
+    return e;
+  }
+  // Blok: boy 1.02, yukBlok local y -1.5 → üstü -0.99, tabanı -2.01, yanları ±0.51. Kayış iki şerit (ön/arka) aynı yolu izler.
+  // NUMEX (2026-12-16): sapan adamakıllı yapıldı — kayış bloğun yüzeyini izler (1 cm pay), köşeleri yuvarlatır ve altına geniş bir kuşak olarak uzanır (gerçek dokuma sapan gibi)
+  [-0.24, 0.24].forEach(function (sz, i) {
+    // NUMEX-DÜZELTME (2026-12-16): kayış bloğun yanında ve altında 9-12 cm boşta duruyordu; blok gövdesi büyütüldü ve kayış yolu blok yüzeyine oturtuldu — sıkı, gergin taşır
+    // NUMEX-DÜZELTME (2026-12-16): kayış yolu yukEntity'de 0..-2.03 arasında, blok ise -0.48..-1.50 arasındaydı — kayış halkası bloğun 0.5 m altında boşta sallanıyordu; yol bloğa göre yeniden yazıldı (üst -0.48, taban -1.516)
+    // Yük altında gergin sapan: kanca çukurundan (y 0.11) bloğun üst köşelerine düz iner, iki yandan ve alttan bloğa yapışık sarar.
+    // Ölçü (yukEntity ekseni): blok x ±0.51, y -1.50 … -0.48; kanca çukuru x 0, z 0, y ~0.10.
+    var en = 0.12, kz = sz > 0 ? 0.022 : -0.022;
+    var yarim = [
+      [0.0, 0.112, 0.05, kz], [0.03, 0.098, 0.055, kz], [0.06, 0.062, 0.06, kz * 1.6], [0.17, -0.07, 0.085, sz * 0.36], [0.28, -0.202, 0.105, sz * 0.6], [0.39, -0.334, en, sz * 0.82],
+      [0.478, -0.44, en, sz], [0.502, -0.468, en, sz], [0.516, -0.492, en, sz], [0.518, -0.53, en, sz], [0.518, -0.75, en, sz], [0.518, -1.0, en, sz], [0.518, -1.25, en, sz],
+      [0.518, -1.455, en, sz], [0.514, -1.488, en, sz], [0.498, -1.506, en, sz], [0.46, -1.511, en, sz], [0.25, -1.511, en, sz], [0.0, -1.511, en, sz]
+    ];
+    var yol = yarim.concat(yarim.slice(0, -1).reverse().map(function (n) { return [-n[0], n[1], n[2], n[3]]; }));
+    var kayis = kayisSeridi(yukEntity, 'sapan_kayis_' + i, yol, 0.11, kayisDoku);
+  });
+  // kancadaki halka: iki şeridin üstte birleştiği yer
+  // kayışlar doğrudan kancaya oturur; ayrı halka yok
+  var yukBlok = new pc.Entity('vinc_blok');
+  yukEntity.addChild(yukBlok);
+  yukBlok.setLocalPosition(0, -1.5, 0);
+  var yukYedek = altKutu(yukEntity, 'yuk_yedek', [0, -1.52, 0], [0.85, 1.0, 0.85], mermerBuyuk);
+
+  /* ---------- Lambalar ---------- */
+  var lambalar = [];
+  var lambaYerleri = [
+    // NUMEX-DÜZELTME (2026-12-16): 3. lamba (-1.6, -2.4) vinç arabasının yolundaydı; z -2.4 → -15.2 (bölme duvarı z -17'den önce)
+    [-2.6, 8.6, 7.35, 2.2, 0.5], [2.8, 4.0, 7.35, 2.2, 0.42], [-1.6, -15.2, 7.35, 2.0, 0.5],
+    [0.8, -8.2, 7.35, 2.2, 0.46], [-1.2, -13.0, 7.35, 2.1, 0.46],
+    [0, -20.0, 5.75, 1.7, 0.62], [0, -24.9, 5.75, 1.7, 0.55]
+  ];
+  lambaYerleri.forEach(function (ly, i) {
+    var doner = new pc.Entity('lamba_don_' + i);
+    doner.setLocalPosition(ly[0], ly[2], ly[1]);
+    app.root.addChild(doner);
+    var tel = altSilindir(doner, 'lamba_tel_' + i, [0, -ly[3] / 2, 0], [0.03, ly[3], 0.03], demir);
+    var baslik = altSilindir(doner, 'lamba_baslik_' + i, [0, -ly[3] - 0.08, 0], [0.62, 0.3, 0.62], lambaMalzeme);
+    var ampul = new pc.Entity('lamba_ampul_' + i);
+    ampul.addComponent('render', { type: 'sphere', material: ampulMalzeme });
+    ampul.setLocalPosition(0, -ly[3] - 0.26, 0);
+    ampul.setLocalScale(0.2, 0.2, 0.2);
+    doner.addChild(ampul);
+    var isik = new pc.Entity('lamba_isik_' + i);
+    isik.addComponent('light', { type: 'omni', intensity: ly[4] * (i >= 5 ? 0.55 : 1.15), range: 14, color: new pc.Color(1.0, 0.9, 0.76), castShadows: false });
+    isik.setLocalPosition(0, -ly[3] - 0.5, 0);
+    doner.addChild(isik);
+    lambalar.push({ doner: doner, faz: i * 1.7, tel: tel });
+  });
+  /* ---------- Uçuşan toz ---------- */
+  var tozlar = [];
+  var tozMalzeme = new pc.StandardMaterial();
+  tozMalzeme.diffuse = new pc.Color(0, 0, 0);
+  tozMalzeme.emissive = new pc.Color(1.0, 0.94, 0.82);
+  tozMalzeme.useLighting = false;
+  tozMalzeme.opacity = 0.42;
+  tozMalzeme.blendType = pc.BLEND_NORMAL;
+  tozMalzeme.depthWrite = false;
+  tozMalzeme.update();
+  for (var ti = 0; ti < 150; ti++) {
+    var tz2 = kure('toz_' + ti, [0, 0, 0], 0.012 + Math.random() * 0.014, tozMalzeme);
+    tozlar.push({
+      e: tz2,
+      x: -8.4 + Math.random() * 16.8,
+      y: 0.3 + Math.random() * 6.2,
+      z: -26.5 + Math.random() * 38,
+      faz: Math.random() * 6.28,
+      hiz: 0.05 + Math.random() * 0.1
+    });
+  }
+
+  /* ---------- Model yükleme (atölyede görselden üretilmiş GLB'ler) ---------- */
+  var kutuphane = {};
+  var yuklenen = 0, biten = 0, toplamYukleme = 0, hatalar = [], kaynaklar = [];
+  var hazirMi = false;
+  var yuklemeEl = document.getElementById('yukleme'), cubuk = document.getElementById('cubuk'), yuklemeYazi = document.getElementById('yuklemeYazi');
+
+  // Modeller gzip ile sıkıştırılmış gelir (indirme kısalır), tarayıcıda açılıp yüklenir. Sunucu kendisi açıp verdiyse olduğu gibi kullanılır.
+  function glbYukle(url, sikisik, bitti) {
+    if (!sikisik) { app.assets.loadFromUrl(url, 'container', bitti); return; }
+    fetch(url).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + url); return r.arrayBuffer(); }).then(function (b) {
+      var ilk = new Uint8Array(b, 0, 2);
+      if (ilk[0] !== 0x1f || ilk[1] !== 0x8b) return b;
+      return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    }).then(function (b) {
+      var adres = URL.createObjectURL(new Blob([b], { type: 'model/gltf-binary' }));
+      app.assets.loadFromUrlAndFilename(adres, 'web.glb', 'container', function (err, asset) { URL.revokeObjectURL(adres); bitti(err, asset); });
+    }).catch(function (e) { bitti(e, null); });
+  }
+  function kapsayiciAl(url, cb) {
+    // NUMEX (2026-12-16): sayfa ağır — her modelin hafif web.glb sürümü kullanılır
+    var sikisik = /\/model\.glb$/.test(url);
+    if (sikisik) url = url.replace(/\/model\.glb$/, '/web.glb.bin');
+    var k = kutuphane[url];
+    if (!k) {
+      k = kutuphane[url] = { asset: null, durum: 'yukleniyor', kuyruk: [] };
+      glbYukle(url, sikisik, function (err, asset) {
+        if (err || !asset) { k.durum = 'hata'; hatalar.push(url); }
+        else { k.asset = asset; k.durum = 'hazir'; yuklenen++; kaynaklar.push(url); }
+        var kuyruk = k.kuyruk; k.kuyruk = [];
+        kuyruk.forEach(function (f) { f(k); });
+        biten++;
+        hazirKontrol();
+      });
+    }
+    if (k.durum === 'yukleniyor') k.kuyruk.push(cb); else cb(k);
+  }
+
+  function normalOlcu(kok) {
+    var min = new pc.Vec3(1e9, 1e9, 1e9), max = new pc.Vec3(-1e9, -1e9, -1e9);
+    kok.findComponents('render').forEach(function (r) {
+      r.meshInstances.forEach(function (mi) {
+        // NUMEX-DÜZELTME (2026-12-16): normalOlcu mi.aabb'yi kullanıyordu; bu değer modelin ölçeklenmiş kopyasından yarı yükseklik veriyor, sh = boy/b.h iki kat büyük uygulanıyor ve tüm GLB eşyalar istenen boyun 2 katı oluyordu. Ölçü mesh.aabb'dan (mesh uzayı, node ölçeği 1) alınıyor.
+        // NUMEX-DÜZELTME (2026-12-16): mi.aabb (meshInstance ölçeklenmiş kopyası) model yüksekliğinin yarısını veriyordu; modeller 2 kat büyük ölçekleniyordu (aslan 2,73 m, dolap 4,2 m). Ölçü mesh uzayındaki mesh.aabb'dan alınır.
+        var a = mi.mesh && mi.mesh.aabb; if (!a) return;
+        var c = a.center, h = a.halfExtents;
+        min.x = Math.min(min.x, c.x - h.x); min.y = Math.min(min.y, c.y - h.y); min.z = Math.min(min.z, c.z - h.z);
+        max.x = Math.max(max.x, c.x + h.x); max.y = Math.max(max.y, c.y + h.y); max.z = Math.max(max.z, c.z + h.z);
+      });
+    });
+    if (min.x > max.x) return { h: 1, w: 1, d: 1, minY: 0, maxY: 1, cx: 0, cz: 0 };
+    return { h: max.y - min.y, w: max.x - min.x, d: max.z - min.z, minY: min.y, maxY: max.y, cx: (min.x + max.x) / 2, cz: (min.z + max.z) / 2 };
+  }
+
+  /* NUMEX-DÜZELTME (2026-12-16): atölye GLB'lerinde gövdeyle aynı yerde duran ikinci bir 'on_yuz' kabuğu (önden projeksiyon kopyası) var; iki kabuk üst üste çizilince z-fighting'tan beyaz kesik çizgiler ve arkada hayalet çıkıyordu (aslan, mermer bloklar). Kopya kabuk gizlenir. */
+  function glbKopyaKabukGizle(kol, malVerildi) {
+    kol.forEach(function (e) {
+      if (e.render && e.render.meshInstances) e.render.meshInstances.forEach(function (mi) {
+        if (!mi.material || mi.material.name !== 'on_yuz') return;
+        if (malVerildi) return; // 'on_yuz' kopya değil, modelin eksik ön yüzüdür: gizlenirse blok yarım kalır
+        else { mi.material.slopeDepthBias = -1; mi.material.depthBias = -2; mi.material.update(); } // ince kabuk her zaman önde çizilir; gövde boşlukları doldurur
+      });
+    });
+  }
+
+  /* Modeli sahneye koy: o = { ad, x, y, z, boy (hedef yükseklik), aci (Y), rz, merkezle } */
+  function modelKoy(url, o) {
+    kapsayiciAl(url, function (k) {
+      if (k.durum !== 'hazir') return null;
+      var kol = k.asset.resource.instantiateRenderEntity();
+      glbKopyaKabukGizle(kol, !!o.mal);
+      var b = normalOlcu(kol);
+      // o.en verilirse yatayda genişliğe göre ölçekle; o.en + o.boy birlikte verilirse yükseklik ayrıca o.boy'a oturur (palet gibi yassı nesneler)
+      var sh = o.en ? o.en / Math.max(0.0001, Math.max(b.w, b.d)) : o.boy / Math.max(0.0001, b.h);
+      var sv = (o.en && o.boy) ? o.boy / Math.max(0.0001, b.h) : sh;
+      var sar = new pc.Entity(o.ad || 'model');
+      sar.setLocalPosition(o.x, o.y || 0, o.z);
+      sar.setLocalEulerAngles(0, o.aci || 0, o.rz || 0);
+      app.root.addChild(sar);
+      sar.addChild(kol);
+      kol.setLocalScale(sh, sv, sh);
+      if (o.mal) glbMalzemeDegistir(kol, o.mal);
+      if (o.merkezle) kol.setLocalPosition(-b.cx * sh, -(b.minY + b.maxY) / 2 * sv, -b.cz * sh);
+      else kol.setLocalPosition(-b.cx * sh, -b.minY * sv, -b.cz * sh);
+      // NUMEX-DÜZELTME (2026-12-16): atolye-mermer-blok modeli altı ve yanları açık yarım bir kabuktu (içi görünüp "yarım / havada" duruyordu). Kabuğun içine, tabandan zemine basan dolu mermer gövde koyulur.
+      if (o.tabanKapat) {
+        var kap = new pc.Entity((o.ad || 'model') + '_govde');
+        kap.addComponent('render', { type: 'box', material: o.mal || blokMermer, castShadows: true, receiveShadows: true });
+        kap.setLocalPosition(0, b.h * sv * 0.465, 0);
+        kap.setLocalScale(b.w * sh * 0.8, b.h * sv * 0.88, b.d * sh * 0.8); // yalnız iç dolgu: yüzeydeki ince aralıklardan arkası görünmesin
+        sar.addChild(kap);
+      }
+      return sar;
+    });
+  }
+
+  /* GLB modelinin bütün yüzeylerine verilen malzemeyi uygula (ör. düz beyaz blok → mermer dokusu) */
+  function glbMalzemeDegistir(kol, mal) {
+    kol.forEach(function (e) {
+      if (e.render && e.render.meshInstances) e.render.meshInstances.forEach(function (mi) { mi.material = mal; });
+    });
+  }
+
+  /* Bir GLB'yi verilen ebeveynin altına koy (vinç parçaları gibi) */
+  function glbEkle(ebeveyn, url, o, bitince) {
+    kapsayiciAl(url, function (k) {
+      if (k.durum !== 'hazir') return null;
+      var kol = k.asset.resource.instantiateRenderEntity();
+      glbKopyaKabukGizle(kol, !!o.mal);
+      var b = normalOlcu(kol);
+      var s = o.boy / Math.max(0.0001, b.h);
+      var sar = new pc.Entity(o.ad || 'model');
+      sar.setLocalPosition(o.x || 0, o.y || 0, o.z || 0);
+      sar.setLocalEulerAngles(0, o.aci || 0, o.rz || 0);
+      ebeveyn.addChild(sar);
+      sar.addChild(kol);
+      kol.setLocalScale(s, s, s);
+      if (o.mal) glbMalzemeDegistir(kol, o.mal);
+      kol.setLocalPosition(-b.cx * s, -b.minY * s, -b.cz * s);
+      // NUMEX-DÜZELTME (2026-12-16): vinçte asılı blok da altı açık yarım kabuktu (içi görünüyordu); kabuğun içine dolu mermer gövde koyulur
+      if (o.tabanKapat) {
+        var kap = new pc.Entity((o.ad || 'model') + '_govde');
+        kap.addComponent('render', { type: 'box', material: o.mal || blokMermer, castShadows: true, receiveShadows: true });
+        kap.setLocalPosition(0, b.h * s * 0.49, 0);
+        kap.setLocalScale(b.w * s * 0.98, b.h * s * 0.98, b.d * s * 0.98);
+        sar.addChild(kap);
+      }
+      if (bitince) bitince(sar);
+      return sar;
+    });
+  }
+
+  var yiginSutunAdet = 0;
+  function sutunYigini(x, z, yaw) {
+    var kok = new pc.Entity('sutun_yigini');
+    kok.setLocalPosition(x, 0, z);
+    kok.setLocalEulerAngles(0, yaw, 0);
+    app.root.addChild(kok);
+    kapsayiciAl('assets/models/sutun.glb', function (k) {
+      if (k.durum !== 'hazir') return;
+      // Sütunlar DİK durur: palet üstünde ön sırada 3, arka sırada 2 — [x, z, yaw]
+      var yer = [
+        [-0.95, 0, 4], [0, 0.05, -6], [0.95, -0.05, 8],
+        [-0.5, 0.85, -3], [0.5, 0.85, 5]
+      ];
+      yer.forEach(function (y, i) {
+        var kol = k.asset.resource.instantiateRenderEntity();
+        var b = normalOlcu(kol);
+        var s = 3.08 / Math.max(0.001, b.h);
+        kol.setLocalScale(s, s, s);
+        kol.setLocalPosition(-b.cx * s, -b.minY * s, -b.cz * s);
+        var sar = new pc.Entity('dik_sutun_' + i);
+        sar.setLocalPosition(y[0], 0.12, y[1]);
+        sar.setLocalEulerAngles(0, y[2], 0);
+        kok.addChild(sar);
+        sar.addChild(kol);
+        yiginSutunAdet++;
+      });
+    });
+  }
+
+  /* Giriş: sütun yığınları, dik sütunlar, mermer bloklar */
+  sutunYigini(-6.2, 6.5, 0);
+  sutunYigini(-6.3, 3.2, 90);
+  // NUMEX (2026-12-16): iki sütun sol duvardaki foto_atolye'nin (z 8.15..9.65) önünde duruyordu; fotoğrafın hizasından çıkarıldı
+  modelKoy('assets/models/sutun.glb', { ad: 'dik_sutun_1', x: -8.3, y: 0, z: 10.35, boy: 3.08, aci: 12 });
+  modelKoy('assets/models/sutun.glb', { ad: 'dik_sutun_2', x: -6.4, y: 0, z: 10.7, boy: 3.08, aci: -18 });
+  // NUMEX (2026-12-16): bu sütun sağ kabartma panelinin önünü kapatıyordu; yana alındı (x 6.0 → 2.1, z -14.2 → -14.6)
+  // NUMEX (2026-12-16): sütun kabartmanın önünden tamamen çekildi, yan duvarın dibine kondu (x 8.3)
+  modelKoy('assets/models/sutun.glb', { ad: 'dik_sutun_3', x: 8.3, y: 0, z: -14.6, boy: 3.08, aci: 75 });
+  var blokYerleri = [
+    // NUMEX (2026-12-16): blok_0 ve blok_1 havada duruyordu (y 0.12, altlarında palet yok) → y 0; üstlerindeki blok_2 → y 1.15
+    [4.9, 0, 6.4, 12], [6.3, 0, 6.6, -25], [5.6, 1.15, 6.5, 30],
+    [7.0, 0, 8.9, 40], [5.3, 0, 2.4, -12], [7.4, 0, 4.4, 70],
+    // NUMEX-DÜZELTME (2026-12-16): blok_6 vinç ray yolundaydı (x -7.8, ray x -7.7 boyunca); raydan içeri x -7.8 → -6.4
+    [-6.4, 0, -10.2, 15], [2.9, 0, 9.4, -30], [7.0, 0, -15.4, 20]
+  ];
+  blokYerleri.forEach(function (b, i) {
+    modelKoy('assets/models/atolye-mermer-blok/model.glb', { ad: 'blok_' + i, x: b[0], y: b[1], z: b[2], boy: i === 4 ? 0.95 : 1.15, aci: b[3], mal: blokMermer, tabanKapat: true });
+  });
+
+  /* Orta: tezgâhlar ve yarım yontulmuş aslan */
+  palet('palet_yarim_aslan', 0.5, -2.8, 1.9, 1.9);
+  // NUMEX (2026-12-16): model tabanı y'nin kendisidir; palet tahta üstü 0.1225 → y 0.12
+  modelKoy('assets/models/atolye-yontu-aslan/model.glb', { ad: 'yarim_aslan', x: 0.5, y: 0.12, z: -2.8, boy: 1.3, aci: -18 });
+  modelKoy('assets/models/atolye-tezgah/model.glb', { ad: 'tezgah_1', x: -3.6, y: 0, z: -1.5, boy: 1.0, aci: 18 });
+  modelKoy('assets/models/atolye-tezgah/model.glb', { ad: 'tezgah_2', x: 4.9, y: 0, z: -1.1, boy: 1.0, aci: -22 });
+
+  /* İleride: bitmiş hayvan figürleri — ahşap palet üstünde kaba taş kaide (beyaz kutu değil), her eser bir kez */
+  palet('palet_aslan', -4.4, -8.8, 1.9, 1.9);
+  kutu('kayit_aslan', [-4.4, 0.27, -8.8], [1.5, 0.3, 1.5], kabaTas);
+  palet('palet_kaplumbaga', -4.6, -11.6, 2.0, 2.1);
+  kutu('kayit_kaplumbaga', [-4.6, 0.23, -11.6], [1.6, 0.22, 1.7], kabaTas);
+  palet('palet_kartal', -4.2, -13.8, 1.8, 1.8);
+  kutu('kayit_kartal', [-4.2, 0.29, -13.8], [1.4, 0.34, 1.4], kabaTas);
+  // NUMEX (2026-12-16): model tabanı y'nin kendisidir; kaide üstü 0.42 → y 0.42
+  modelKoy('assets/models/atolye-aslan/model.glb', { ad: 'eser_aslan', x: -4.4, y: 0.42, z: -8.8, boy: 1.37, aci: 20 });
+  modelKoy('assets/models/atolye-kaplumbaga/model.glb', { ad: 'eser_kaplumbaga', x: -4.6, y: 0.34, z: -11.6, boy: 0.5, aci: 12 });
+  modelKoy('assets/models/atolye-kartal/model.glb', { ad: 'eser_kartal', x: -4.2, y: 0.46, z: -13.8, boy: 1.05, aci: -15 });
+
+  /* NUMEX (2026-12-16): kutu/silindir eşyaların yerine atölyede üretilen gerçek modeller — yan duvar diplerinde, orta boş kalır */
+  // NUMEX (2026-12-16): dolap ve alet rafı vinç rayının (x ±7.7, kolon dış kenarı ±7.86) üstündeydi; duvara yaslanarak ray hattının dışına çıkarıldı (dolap x -8.42, raf x 8.45), tabanları zemine (y 0) oturtuldu
+  modelKoy('assets/models/atolye-alet-rafi/model.glb', { ad: 'alet_rafi', x: 8.45, y: 0, z: -2.2, boy: 1.9, aci: -90 });
+  // NUMEX (2026-12-16): kova 60 cm yüksek, 35 cm en; tezgâhtan ayrıldı (x -4.95 z -2.35 → x -6.3 z -2.6)
+  modelKoy('assets/models/atolye-kova/model.glb', { ad: 'pasli_kova', x: -6.3, y: 0, z: -2.6, boy: 0.6, en: 0.35, aci: 25 });
+  // NUMEX (2026-12-16): eski_dolap ikinci usta fotoğrafının (z -5.4) önünü kapatıyordu; aynı duvarda z -7.8'e alındı
+  modelKoy('assets/models/atolye-dolap/model.glb', { ad: 'eski_dolap', x: -8.45, y: 0, z: -7.8, boy: 2.1, aci: 90 });
+
+  /* Sonda: süit odası */
+  modelKoy('assets/models/atolye-suit/model.glb', { ad: 'eser_suit', x: 0, y: 0.14, z: -22.6, boy: 1.0, aci: 20 });
+  modelKoy('assets/models/atolye-agac/model.glb', { ad: 'zeytin_agaci', x: 6.9, y: 0, z: -19.0, boy: 2.5, aci: -25 });
+  /* Süit mobilyası: atölyede görselden üretilen gerçek 3B koltuk ve sandalye modelleri */
+  modelKoy('assets/models/atolye-koltuk/model.glb', { ad: 'koltuk_1', x: -4.5, y: 0, z: -24.3, boy: 1.05, aci: -56 });
+  modelKoy('assets/models/atolye-koltuk/model.glb', { ad: 'koltuk_2', x: -4.5, y: 0, z: -19.8, boy: 1.05, aci: -124 });
+  modelKoy('assets/models/atolye-sandalye/model.glb', { ad: 'sandalye_1', x: 6.9, y: 0, z: -21.8, boy: 1.0, aci: 90 });
+  modelKoy('assets/models/atolye-sandalye/model.glb', { ad: 'sandalye_2', x: 6.9, y: 0, z: -19.9, boy: 1.0, aci: 90 });
+  modelKoy('assets/models/atolye-sandalye/model.glb', { ad: 'sandalye_3', x: 6.9, y: 0, z: -23.6, boy: 1.0, aci: 90 });
+
+  /* Vinç: atölyede görselden üretilen motor gövdesi, kanca takımı ve gerçek mermer blok */
+  glbEkle(trolley, 'assets/models/vinc-motor/model.glb', { ad: 'vinc_motor', boy: 0.5, x: 0.32, y: 6.35, z: 0, aci: 0 }, function () { motorYedek.enabled = false; });
+  glbEkle(salincak, 'assets/models/vinc-kanca/model.glb', { ad: 'vinc_kanca_model', boy: 0.62, x: 0, y: -0.64, z: 0, aci: 0 }, function (e) {
+    kancaModel = e;
+    kancaYedek.forEach(function (y) { y.enabled = false; });
+  });
+      glbEkle(yukBlok, 'assets/models/atolye-mermer-blok/model.glb', { ad: 'vinc_yuk_blok', boy: 1.02, x: 0, y: 0, z: 0, aci: 0, mal: blokMermer, tabanKapat: true }, function () { yukYedek.enabled = false; });
+
+  /* ---------- Karşı duvar (z = -17): elle oyulmuş mermer kabartma panelleri ---------- */
+  var KABARTMA_Z = -16.8;
+  var kabartmaOlcum = [];
+  function kabartmaPaneli(tan) {
+    var renkImg = new Image(), derImg = new Image(), bekleyen = 2, hata = false;
+    function gel() {
+      if (hata || --bekleyen > 0) return;
+      try { kur(); } catch (err) { console.error('kabartma:', err); biten++; hazirKontrol(); }
+    }
+    function kusur() { hata = true; biten++; hazirKontrol(); }
+    renkImg.onload = gel; derImg.onload = gel; renkImg.onerror = kusur; derImg.onerror = kusur;
+    renkImg.src = tan.renk; derImg.src = tan.derYolu;
+
+    function kur() {
+      var nx = tan.nx, ny = tan.ny, c = tan.crop, i, j;
+      // giriş duvarı gibi ters yöne bakan paneller için: zBase + yon (-1 = -z'ye doğru kabarır)
+      var zTaban = tan.zBase !== undefined ? tan.zBase : KABARTMA_Z, yon = tan.yon || 1;
+      var dc = document.createElement('canvas'); dc.width = derImg.naturalWidth; dc.height = derImg.naturalHeight;
+      var dg = dc.getContext('2d'); dg.drawImage(derImg, 0, 0);
+      var DD = dg.getImageData(0, 0, dc.width, dc.height).data;
+      var H = new Float32Array(nx * ny), mn = 9, mx = -9;
+      for (j = 0; j < ny; j++) {
+        var ty = c[2] + (j / (ny - 1)) * (c[3] - c[2]);
+        var py = Math.min(dc.height - 1, Math.max(0, Math.round((1 - ty) * (dc.height - 1))));
+        for (i = 0; i < nx; i++) {
+          var tx = c[0] + (i / (nx - 1)) * (c[1] - c[0]);
+          var px = Math.min(dc.width - 1, Math.max(0, Math.round(tx * (dc.width - 1))));
+          var v = DD[(py * dc.width + px) * 4] / 255;
+          H[j * nx + i] = v;
+          if (v < mn) mn = v;
+          if (v > mx) mx = v;
+        }
+      }
+      var sirali = Array.prototype.slice.call(H).sort(function (a, b) { return a - b; });
+      var p05 = sirali[Math.floor(sirali.length * 0.03)], p95 = sirali[Math.floor(sirali.length * 0.97)];
+      if (p95 - p05 < 0.02) { p05 = mn; p95 = Math.max(mx, mn + 0.02); }
+      function hNorm(vv) { var h = (vv - p05) / (p95 - p05); h = h < 0 ? 0 : h > 1 ? 1 : h; return h * h * (3 - 2 * h); }
+      for (i = 0; i < H.length; i++) H[i] = hNorm(H[i]);
+      // NUMEX (2026-12-16): giriş panellerinde derinlik haritasındaki sert sıçramalar şerit artefaktı yapıyordu; 3x3 yumuşatma
+      if (tan.yumusat) {
+        for (var pass = 0; pass < 14; pass++) {
+          var H2 = new Float32Array(H.length);
+          for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) {
+            var tp = 0, ct = 0;
+            for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) {
+              var jj = Math.min(ny - 1, Math.max(0, j + dj)), ii = Math.min(nx - 1, Math.max(0, i + di));
+              tp += H[jj * nx + ii]; ct++;
+            }
+            H2[j * nx + i] = tp / ct;
+          }
+          H = H2;
+        }
+      }
+
+      /* Renk dokusu + oyuklarda koyulaşma (oyuk içleri gölgede kalsın) */
+      var rw = tan.dokuEn || 1024, rh = Math.round(rw * renkImg.naturalHeight / renkImg.naturalWidth);
+      var rc = document.createElement('canvas'); rc.width = rw; rc.height = rh;
+      var rg = rc.getContext('2d'); rg.drawImage(renkImg, 0, 0, rw, rh);
+      var RI = rg.getImageData(0, 0, rw, rh);
+      for (j = 0; j < rh; j++) {
+        var dt = (j / (rh - 1)) * (dc.height - 1);
+        for (i = 0; i < rw; i++) {
+          var du = (i / (rw - 1)) * (dc.width - 1);
+          var dv = DD[(Math.round(dt) * dc.width + Math.round(du)) * 4] / 255;
+          var hh = hNorm(dv);
+          var ff = 0.38 + 0.62 * hh;
+          var q = (j * rw + i) * 4;
+          RI.data[q] = Math.min(255, RI.data[q] * ff);
+          RI.data[q + 1] = Math.min(255, RI.data[q + 1] * ff);
+          RI.data[q + 2] = Math.min(255, RI.data[q + 2] * ff * 0.985);
+        }
+      }
+      rg.putImageData(RI, 0, 0);
+      var doku = new pc.Texture(app.graphicsDevice, { width: rw, height: rh, format: pc.PIXELFORMAT_RGBA8, mipmaps: true,
+        minFilter: pc.FILTER_LINEAR_MIPMAP_LINEAR, magFilter: pc.FILTER_LINEAR, addressU: pc.ADDRESS_CLAMP_TO_EDGE, addressV: pc.ADDRESS_CLAMP_TO_EDGE });
+      doku.setSource(rc);
+
+      /* Sık örgülü ağ: her düğüm noktası derinlik haritasına göre öne/arkaya oyulur */
+      var W = tan.x1 - tan.x0, Hg = tan.y1 - tan.y0;
+      var dx = W / (nx - 1), dy = Hg / (ny - 1);
+      var pos = new Float32Array(nx * ny * 3), nor = new Float32Array(nx * ny * 3), uv = new Float32Array(nx * ny * 2);
+      for (j = 0; j < ny; j++) {
+        for (i = 0; i < nx; i++) {
+          var k = j * nx + i, h = H[k];
+          pos[k * 3] = tan.x0 + i * dx;
+          pos[k * 3 + 1] = tan.y0 + j * dy;
+          pos[k * 3 + 2] = zTaban + 0.004 + h * tan.derinlik * yon;
+          var hl = H[j * nx + Math.max(0, i - 1)], hr = H[j * nx + Math.min(nx - 1, i + 1)];
+          var hd = H[Math.max(0, j - 1) * nx + i], hu = H[Math.min(ny - 1, j + 1) * nx + i];
+          var gx = (hr - hl) * tan.derinlik / (2 * dx), gy = (hu - hd) * tan.derinlik / (2 * dy);
+          var nl = Math.sqrt(gx * gx + gy * gy + 1);
+          nor[k * 3] = -gx / nl; nor[k * 3 + 1] = -gy / nl; nor[k * 3 + 2] = yon / nl;
+          uv[k * 2] = c[0] + (i / (nx - 1)) * (c[1] - c[0]);
+          uv[k * 2 + 1] = 1 - (c[2] + (j / (ny - 1)) * (c[3] - c[2]));
+        }
+      }
+      var idx = new Uint16Array((nx - 1) * (ny - 1) * 6), q2 = 0;
+      for (j = 0; j < ny - 1; j++) for (i = 0; i < nx - 1; i++) {
+        var a = j * nx + i;
+        idx[q2++] = a; idx[q2++] = a + 1; idx[q2++] = a + nx;
+        idx[q2++] = a + 1; idx[q2++] = a + nx + 1; idx[q2++] = a + nx;
+      }
+      var mesh = new pc.Mesh(app.graphicsDevice);
+      mesh.setPositions(pos); mesh.setNormals(nor); mesh.setUvs(0, uv); mesh.setIndices(idx); mesh.update();
+      var mal = new pc.StandardMaterial();
+      mal.diffuse = new pc.Color(1, 1, 1); mal.diffuseMap = doku;
+      mal.gloss = 0.1; mal.metalness = 0; mal.useMetalness = true;
+      mal.cull = pc.CULLFACE_NONE;
+      // NUMEX-DÜZELTME (2026-12-16): giriş panellerinde derinlik sıçraması sırtlarında parlama çizgileri (beyaz kesik çizgiler) oluşuyordu; parlaklık kapatıldı
+      if (tan.yumusat) { mal.gloss = 0; mal.useMetalness = false; mal.specular = new pc.Color(0, 0, 0); }
+      mal.update();
+      var e = new pc.Entity(tan.ad);
+      e.addComponent('render', { meshInstances: [new pc.MeshInstance(mesh, mal)] });
+      e.render.castShadows = true; e.render.receiveShadows = true;
+      app.root.addChild(e);
+      var zmin = 99, zmax = -99;
+      for (i = 0; i < pos.length; i += 3) { if (pos[i + 2] < zmin) zmin = pos[i + 2]; if (pos[i + 2] > zmax) zmax = pos[i + 2]; }
+      kabartmaOlcum.push({ ad: tan.ad, dugum: nx * ny, derinlik_cm: Math.round((zmax - zmin) * 1000) / 10 });
+      biten++; hazirKontrol();
+    }
+  }
+  toplamYukleme = Object.keys(kutuphane).length + 6;
+  kabartmaPaneli({ ad: 'kabartma_karsi_sol', renk: 'assets/kabartma/karsi-sol.webp', derYolu: 'assets/kabartma/karsi-sol-derinlik.png/derinlik.png',
+    crop: [0.086, 0.910, 0.070, 0.945], x0: -8.98, x1: -1.70, y0: 0.02, y1: 7.18, nx: 232, ny: 230, derinlik: 0.15 });
+  kabartmaPaneli({ ad: 'kabartma_karsi_sag', renk: 'assets/kabartma/karsi-sag.webp', derYolu: 'assets/kabartma/karsi-sag-derinlik.png/derinlik.png',
+    crop: [0.062, 0.935, 0.058, 0.945], x0: 1.70, x1: 8.98, y0: 0.02, y1: 7.18, nx: 232, ny: 230, derinlik: 0.15 });
+  kabartmaPaneli({ ad: 'kabartma_karsi_ust', renk: 'assets/kabartma/karsi-ust.webp', derYolu: 'assets/kabartma/karsi-ust-derinlik.png/derinlik.png',
+    crop: [0.040, 0.957, 0.026, 0.960], x0: -1.70, x1: 1.70, y0: 4.12, y1: 7.18, nx: 180, ny: 160, derinlik: 0.15 });
+
+  /* NUMEX (2026-12-16): giriş duvarı (z = 12) — ocakta taş kesen / sütun taşıyan / heykel yontan ustalar;
+     karşı duvarla aynı yöntem: önden görsel + derinlik haritası → 15 cm kabaran sık örgülü oyma ağ, -z yönüne bakar */
+  kabartmaPaneli({ ad: 'kabartma_giris_sol', renk: 'assets/kabartma/giris-sol.webp', derYolu: 'assets/kabartma/giris-sol-derinlik/derinlik.png',
+    crop: [0.03, 0.97, 0.08, 0.93], x0: -8.98, x1: -2.42, y0: 0.02, y1: 7.18, nx: 200, ny: 230, derinlik: 0.15, zBase: 11.98, yon: -1, yumusat: true });
+  kabartmaPaneli({ ad: 'kabartma_giris_sag', renk: 'assets/kabartma/giris-sag.webp', derYolu: 'assets/kabartma/giris-sag-derinlik/derinlik.png',
+    crop: [0.03, 0.97, 0.08, 0.93], x0: 2.42, x1: 8.98, y0: 0.02, y1: 7.18, nx: 200, ny: 230, derinlik: 0.15, zBase: 11.98, yon: -1, yumusat: true });
+  kabartmaPaneli({ ad: 'kabartma_giris_ust', renk: 'assets/kabartma/giris-ust.webp', derYolu: 'assets/kabartma/giris-ust-derinlik/derinlik.png',
+    crop: [0.03, 0.97, 0.10, 0.92], x0: -2.42, x1: 2.42, y0: 4.46, y1: 7.18, nx: 220, ny: 120, derinlik: 0.15, zBase: 11.98, yon: -1, yumusat: true });
+
+  /* NUMEX (2026-12-16): panel kenarlarındaki koyu boşluklar aynı mermerden pervazla kapatıldı */
+  (function () {
+    var pMal = dokuluMalzeme('assets/dokular/mermer-doku.webp', 1, 1, 0.26, [0.9, 0.88, 0.84]);
+    var pz = KABARTMA_Z + 0.075, pd = 0.17;
+    // süit kapısının çevresi: iki yan ve lento üstü (koyu boşluklar buradaydı)
+    kutu('pervaz_kapi_sol', [-1.70, 2.06, pz], [0.62, 4.12, pd], pMal);
+    kutu('pervaz_kapi_sag', [1.70, 2.06, pz], [0.62, 4.12, pd], pMal);
+    kutu('pervaz_kapi_ust', [0, 3.94, pz], [4.04, 0.64, pd], pMal);
+    // panellerin dış çerçevesi: sol/sağ kenar ve üst
+    kutu('pervaz_dis_sol', [-8.98, 3.6, pz], [0.24, 7.2, pd], pMal);
+    kutu('pervaz_dis_sag', [8.98, 3.6, pz], [0.24, 7.2, pd], pMal);
+    kutu('pervaz_dis_ust', [0, 7.18, pz], [18.2, 0.26, pd], pMal);
+    kutu('pervaz_dis_alt', [0, 0.03, pz], [18.2, 0.1, pd], pMal);
+  })();
+
+  /* ---------- Temas gölgeleri: eşyaların yere değdiği yer koyulaşır ---------- */
+  var golgeDoku = (function () {
+    var c = document.createElement('canvas'); c.width = 128; c.height = 128;
+    var g = c.getContext('2d');
+    var gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+    gr.addColorStop(0, 'rgba(255,255,255,1)');
+    gr.addColorStop(0.45, 'rgba(255,255,255,0.72)');
+    gr.addColorStop(0.8, 'rgba(255,255,255,0.18)');
+    gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    var t = new pc.Texture(app.graphicsDevice, { width: 128, height: 128, format: pc.PIXELFORMAT_RGBA8, mipmaps: false, addressU: pc.ADDRESS_CLAMP_TO_EDGE, addressV: pc.ADDRESS_CLAMP_TO_EDGE });
+    t.setSource(c); return t;
+  })();
+  var golgeMalzeme = new pc.StandardMaterial();
+  golgeMalzeme.diffuse = new pc.Color(0, 0, 0);
+  golgeMalzeme.opacityMap = golgeDoku;
+  golgeMalzeme.opacityMapChannel = 'a';
+  golgeMalzeme.opacity = 0.55;
+  golgeMalzeme.useLighting = false;
+  golgeMalzeme.blendType = pc.BLEND_NORMAL;
+  golgeMalzeme.depthWrite = false;
+  golgeMalzeme.update();
+  // NUMEX (2026-12-16): yumruların yerine zemine ince, dağınık toz izi — düz, yarı saydam leke
+  var tozIziMal = new pc.StandardMaterial();
+  tozIziMal.diffuse = new pc.Color(0.86, 0.84, 0.8);
+  tozIziMal.opacityMap = golgeDoku;
+  tozIziMal.opacityMapChannel = 'a';
+  tozIziMal.opacity = 0.26;
+  tozIziMal.useLighting = false;
+  tozIziMal.blendType = pc.BLEND_NORMAL;
+  tozIziMal.depthWrite = false;
+  tozIziMal.update();
+  function tozIzi(x, z, rx, rz, aci) {
+    var e = new pc.Entity('toz_izi');
+    e.addComponent('render', { type: 'plane', material: tozIziMal, castShadows: false, receiveShadows: false });
+    e.setLocalPosition(x, 0.011, z);
+    e.setLocalScale(rx * 2, 1, rz * 2);
+    e.setLocalEulerAngles(0, aci || 0, 0);
+    app.root.addChild(e);
+  }
+  tozIzi(2.45, -1.35, 1.5, 0.75, 20); tozIzi(3.3, -0.7, 1.0, 0.5, -15); tozIzi(1.6, -0.5, 0.8, 0.4, 8);
+  tozIzi(-4.15, -3.6, 1.6, 0.8, -12); tozIzi(-5.2, -2.9, 0.9, 0.45, 14);
+  tozIzi(3.9, 1.15, 1.1, 0.55, 5); tozIzi(3.1, 1.6, 0.7, 0.35, -22);
+
+  function temasGolgesi(x, z, rx, rz, guc) {
+    var e = new pc.Entity('temas_golgesi');
+    e.addComponent('render', { type: 'plane', material: golgeMalzeme, castShadows: false, receiveShadows: false });
+    e.setLocalPosition(x, 0.012, z);
+    e.setLocalScale(rx * 2, 1, rz * 2);
+    e.render.castShadows = false;
+    e.render.receiveShadows = false;
+    app.root.addChild(e);
+  }
+  // NUMEX (2026-12-16): eşyası kalkan sahipsiz gölge lekeleri silindi — gölge yalnız duran eşyanın tam altında
+  [
+    [-6.2, 6.5, 2.5, 2.5], [-6.3, 3.2, 2.2, 2.2], [-8.1, 9.4, 0.7, 0.7], [-6.9, 9.6, 0.7, 0.7], [8.3, -14.6, 0.7, 0.7],
+    [-3.6, -1.5, 1.35, 1.1], [4.9, -1.1, 1.35, 1.1], [0.5, -2.8, 1.5, 1.5],
+    [-4.4, -8.8, 1.45, 1.45], [-4.6, -11.6, 1.45, 1.45], [-4.2, -13.8, 1.35, 1.35],
+    [0, -22.6, 2.5, 1.8], [6.9, -19.0, 1.5, 1.5], [-4.5, -24.3, 1.05, 1.05], [-4.5, -19.8, 1.05, 1.05],
+    [6.9, -21.8, 0.7, 0.7], [6.9, -19.9, 0.7, 0.7], [6.9, -23.6, 0.7, 0.7],
+    // NUMEX (2026-12-16): yeni eşyaların kendi temas gölgesi (dolap, alet rafı, kova) — tabanları zeminde
+    [-8.45, -7.8, 0.75, 0.95], [8.45, -2.2, 0.55, 0.95], [-6.3, -2.6, 0.34, 0.34]
+  ].forEach(function (t) { temasGolgesi(t[0], t[1], t[2], t[3]); });
+  // NUMEX-DÜZELTME (2026-12-16): blok altındaki koyu gölge düzlemi, içi boş kabuk olan bloğun içinden görünüp "içi delik / havada" gibi duruyordu; kaldırıldı, yerine bloğun tabanı kapatıldı (modelKoy tabanKapat).
+
+  /* ---------- Arayüz: kart + durak düğmeleri ---------- */
+  var kart = document.getElementById('kart');
+  var elTur = document.getElementById('kTur'), elAd = document.getElementById('kAd'), elAciklama = document.getElementById('kAciklama'),
+      elOlcu = document.getElementById('kOlcu'), elFiyat = document.getElementById('kFiyat');
+  var serit = document.getElementById('serit');
+  var dugmeler = [];
+  DURAKLAR.forEach(function (e, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = e.kisa;
+    b.addEventListener('click', function () { esereGit(i); });
+    serit.appendChild(b);
+    dugmeler.push(b);
+  });
+
+  var gosterilenDurak = -2;
+  function kartAyarla(idx) {
+    if (gosterilenDurak === idx) return;
+    gosterilenDurak = idx;
+    if (idx === null || idx === undefined || idx < 0) {
+      kart.classList.add('gizli');
+      dugmeler.forEach(function (b) { b.classList.remove('secili'); });
+      return;
+    }
+    var e = DURAKLAR[idx];
+    elTur.textContent = e.tur;
+    elAd.textContent = e.ad;
+    elAciklama.textContent = e.aciklama;
+    elOlcu.textContent = e.olcu || '';
+    elFiyat.textContent = e.fiyat || '';
+    kart.classList.remove('gizli');
+    dugmeler.forEach(function (b, j) { b.classList.toggle('secili', j === idx); });
+  }
+
+  /* ---------- Yürüyüş turu ---------- */
+  var karartmaEl = document.getElementById('karartma');
+  var simdi = { mod: 'dur', sira: 0, hedefSira: 0, t: 0, sure: 0, oynuyor: false, karartti: false };
+  var zaman = 0;
+  var basP = new pc.Vec3(), basBak = new pc.Vec3(), bitP = new pc.Vec3(), bitBak = new pc.Vec3();
+  var sonPoz = new pc.Vec3(), sonBak = new pc.Vec3();
+
+  function yumusak(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function karistir(a, b, t) { return a + (b - a) * t; }
+
+  function kamerayiKoy(poz, nokta) {
+    kamera.setPosition(poz.x, poz.y, poz.z);
+    kamera.lookAt(nokta.x, nokta.y, nokta.z);
+  }
+  function waypointKoy(i) {
+    var w = YOL[i];
+    sonPoz.set(w.p[0], w.p[1], w.p[2]);
+    sonBak.set(w.bak[0], w.bak[1], w.bak[2]);
+    kamerayiKoy(sonPoz, sonBak);
+  }
+
+  function yakinDurak() {
+    var p = kamera.getPosition(), en = null, enD = 1e9;
+    DURAKLAR.forEach(function (e, i) {
+      if (!e.eser) return;
+      var dx = p.x - e.eser[0], dz = p.z - e.eser[1];
+      var d = Math.sqrt(dx * dx + dz * dz);
+      if (d < (e.menzil || 4.3) && d < enD) { enD = d; en = i; }
+    });
+    return en;
+  }
+
+  function varisa(idx) {
+    var w = YOL[idx];
+    simdi.sira = idx;
+    simdi.mod = 'dur';
+    simdi.t = 0;
+    simdi.sure = w.bekle != null ? w.bekle : 3;
+    kartAyarla(w.durak != null ? w.durak : yakinDurak());
+  }
+
+  function yurumeyeBasla(hedefIdx) {
+    simdi.hedefSira = hedefIdx;
+    var p = kamera.getPosition();
+    basP.set(p.x, p.y, p.z);
+    basBak.set(sonBak.x, sonBak.y, sonBak.z);
+    var w = YOL[hedefIdx];
+    bitP.set(w.p[0], w.p[1], w.p[2]);
+    bitBak.set(w.bak[0], w.bak[1], w.bak[2]);
+    var dx = bitP.x - basP.x, dy = bitP.y - basP.y, dz = bitP.z - basP.z;
+    var mes = Math.sqrt(dx * dx + dy * dy + dz * dz);
+    simdi.sure = Math.max(1.0, mes / 1.25);
+    simdi.mod = 'yuru';
+    simdi.t = 0;
+    kartAyarla(null);
+  }
+
+  function ilerle() {
+    var hedef = (simdi.sira + 1) % YOL.length;
+    if (hedef === 0) { simdi.mod = 'karartma'; simdi.t = 0; simdi.karartti = false; return; }
+    yurumeyeBasla(hedef);
+  }
+
+  function esereGit(i) {
+    var j;
+    for (j = 0; j < YOL.length; j++) if (YOL[j].durak === i) break;
+    if (j >= YOL.length) return;
+    waypointKoy(j);
+    varisa(j);
+    simdi.oynuyor = true;
+    durumYaz();
+  }
+
+  /* ---------- Elle bakış / yürüme ---------- */
+  var elle = { bas: false, x: 0, y: 0, yaw: 0, pitch: 0 };
+  function elleAciAl() {
+    var f = kamera.forward;
+    elle.pitch = Math.asin(Math.max(-1, Math.min(1, f.y)));
+    elle.yaw = Math.atan2(f.x, f.z);
+  }
+  function elleUygula() {
+    var p = kamera.getPosition();
+    var cp = Math.cos(elle.pitch);
+    sonBak.set(p.x + Math.sin(elle.yaw) * cp * 5, p.y + Math.sin(elle.pitch) * 5, p.z + Math.cos(elle.yaw) * cp * 5);
+    kamerayiKoy(p, sonBak);
+  }
+  function elleDurdur() {
+    if (simdi.oynuyor) { simdi.oynuyor = false; elleAciAl(); durumYaz(); }
+  }
+  canvas.addEventListener('pointerdown', function (ev) {
+    elle.bas = true; elle.x = ev.clientX; elle.y = ev.clientY;
+    canvas.setPointerCapture(ev.pointerId);
+  });
+  canvas.addEventListener('pointermove', function (ev) {
+    if (!elle.bas) return;
+    var dx = ev.clientX - elle.x, dy = ev.clientY - elle.y;
+    if (simdi.oynuyor) elleDurdur();
+    elle.x = ev.clientX; elle.y = ev.clientY;
+    elle.yaw -= dx * 0.0045;
+    elle.pitch = Math.max(-1.05, Math.min(1.05, elle.pitch - dy * 0.0035));
+    elleUygula();
+  });
+  function birak() { elle.bas = false; }
+  canvas.addEventListener('pointerup', birak);
+  canvas.addEventListener('pointercancel', birak);
+  canvas.addEventListener('wheel', function (ev) {
+    ev.preventDefault();
+    if (simdi.oynuyor) elleDurdur();
+    var p = kamera.getPosition();
+    var adim = ev.deltaY > 0 ? -0.45 : 0.45;
+    var nx = Math.max(-8.0, Math.min(8.0, p.x + Math.sin(elle.yaw) * adim));
+    var nz = Math.max(-26.2, Math.min(11.2, p.z + Math.cos(elle.yaw) * adim));
+    kamera.setPosition(nx, p.y, nz);
+    elleUygula();
+  }, { passive: false });
+
+  /* ---------- Tur düğmesi ---------- */
+  var turDugme = document.getElementById('turDugme'), turYazi = document.getElementById('turYazi');
+  function durumYaz() {
+    turDugme.setAttribute('aria-pressed', simdi.oynuyor ? 'true' : 'false');
+    turYazi.textContent = simdi.oynuyor ? 'Atölye turu açık' : 'Tur kapalı — başlat';
+  }
+  turDugme.addEventListener('click', function () {
+    if (simdi.oynuyor) { simdi.oynuyor = false; elleAciAl(); durumYaz(); return; }
+    var p = kamera.getPosition();
+    basP.set(p.x, p.y, p.z);
+    basBak.set(sonBak.x, sonBak.y, sonBak.z);
+    var w = YOL[simdi.sira];
+    bitP.set(w.p[0], w.p[1], w.p[2]);
+    bitBak.set(w.bak[0], w.bak[1], w.bak[2]);
+    simdi.hedefSira = simdi.sira;
+    simdi.sure = 1.5;
+    simdi.mod = 'yuru';
+    simdi.t = 0;
+    simdi.oynuyor = true;
+    durumYaz();
+  });
+
+  /* ---------- Hazır olunca başlat ---------- */
+  function hazirKontrol() {
+    if (toplamYukleme > 0) cubuk.style.width = Math.round(biten / toplamYukleme * 100) + '%';
+    if (hazirMi || !toplamYukleme || biten < toplamYukleme) return;
+    hazirMi = true;
+    yuklemeYazi.textContent = hatalar.length ? 'Bazı modeller eksik — atölye açılıyor' : 'Atölye hazır';
+    setTimeout(function () {
+      yuklemeEl.classList.add('kapandi');
+      waypointKoy(0);
+      simdi.oynuyor = true;
+      varisa(0);
+      durumYaz();
+      window.__numex.hazir = true;
+    }, 420);
+  }
+
+  /* ---------- Canlı sahne döngüsü ---------- */
+  app.on('update', function (dt) {
+    if (dt > 0.1) dt = 0.1;
+    zaman += dt;
+
+    // lambalar hafifçe sallanır
+    for (var li = 0; li < lambalar.length; li++) {
+      var L = lambalar[li];
+      L.doner.setLocalEulerAngles(0, 0, Math.sin(zaman * 0.7 + L.faz) * 2.4);
+    }
+    // vinç: ağır ağır yürür, tekerler döner; durup kalkarken yük sönümlü sallanır
+    var vyZ = -3.6 + Math.sin(zaman * 0.075) * 5.8;
+    var hizZ = Math.cos(zaman * 0.075) * 5.8 * 0.075;
+    tekerDonus += (vyZ - sonVincZ) / 0.18;
+    sonVincZ = vyZ;
+    vinc.setPosition(0, 0, vyZ);
+    qR.setFromAxisAngle(pc.Vec3.UP, tekerDonus);
+    qTmp.mul2(qTilt, qR);
+    for (var tk = 0; tk < tekerler.length; tk++) tekerler[tk].setLocalRotation(qTmp);
+    var tx = Math.sin(zaman * 0.17) * 3.1;
+    var hizX = Math.cos(zaman * 0.17) * 3.1 * 0.17;
+    trolley.setLocalPosition(tx, TROLLEY_Y, 0);
+    // Yük havada asılı taşınır: sapan ucu tezgâhın (1.0 m) ve heykellerin (1.5 m) üstünde kalır — hiçbir nesnenin içinden geçmez
+    vincUz = 0.55 + Math.sin(zaman * 0.23) * 0.15;
+    halatSol.setLocalPosition(TAMBUR_X, TAMBUR_Y - vincUz / 2, 0.07);
+    halatSol.setLocalScale(0.036, vincUz, 0.036);
+    halatSag.setLocalPosition(TAMBUR_X, TAMBUR_Y - vincUz / 2, -0.07);
+    halatSag.setLocalScale(0.036, vincUz, 0.036);
+    salincak.setLocalPosition(TAMBUR_X, TAMBUR_Y - vincUz, 0);
+    var hedefSalX = -hizZ * 10.5, hedefSalZ = -hizX * 10.5;
+    salX += (hedefSalX - salX) * Math.min(1, dt * 1.5);
+    salZ += (hedefSalZ - salZ) * Math.min(1, dt * 1.5);
+    salincak.setLocalEulerAngles(salX + Math.sin(zaman * 0.9) * 0.7, 0, salZ + Math.sin(zaman * 1.25) * 0.9);
+    // toz
+    for (var zi = 0; zi < tozlar.length; zi++) {
+      var T = tozlar[zi];
+      var y = 0.3 + ((T.y + zaman * T.hiz) % 6.2);
+      T.e.setLocalPosition(T.x + Math.sin(zaman * 0.45 + T.faz) * 0.35, y, T.z + Math.cos(zaman * 0.32 + T.faz) * 0.35);
+    }
+
+    if (!simdi.oynuyor) return;
+
+    if (simdi.mod === 'dur') {
+      simdi.t += dt;
+      var w = YOL[simdi.sira];
+      sonBak.set(w.bak[0] + Math.sin(zaman * 0.45) * 0.06, w.bak[1] + Math.sin(zaman * 0.33) * 0.03, w.bak[2]);
+      sonPoz.set(w.p[0], w.p[1] + Math.sin(zaman * 0.8) * 0.012, w.p[2]);
+      kamerayiKoy(sonPoz, sonBak);
+      if (w.durak == null) kartAyarla(yakinDurak());
+      if (simdi.t >= simdi.sure) ilerle();
+    } else if (simdi.mod === 'yuru') {
+      simdi.t += dt;
+      var u = yumusak(simdi.t / simdi.sure);
+      var x = karistir(basP.x, bitP.x, u), yy = karistir(basP.y, bitP.y, u), z = karistir(basP.z, bitP.z, u);
+      yy += Math.sin(simdi.t * 2 * Math.PI * 1.85) * 0.018; // adım salınımı
+      sonPoz.set(x, yy, z);
+      sonBak.set(karistir(basBak.x, bitBak.x, u), karistir(basBak.y, bitBak.y, u), karistir(basBak.z, bitBak.z, u));
+      kamerayiKoy(sonPoz, sonBak);
+      kartAyarla(yakinDurak()); // esere yaklaşınca fiyat kartı
+      if (simdi.t >= simdi.sure) varisa(simdi.hedefSira);
+    } else if (simdi.mod === 'karartma') {
+      simdi.t += dt;
+      var TT = 1.5, o = simdi.t < 0.75 ? simdi.t / 0.75 : (TT - simdi.t) / 0.75;
+      karartmaEl.style.opacity = Math.max(0, Math.min(1, o));
+      if (!simdi.karartti && simdi.t >= 0.75) { simdi.karartti = true; waypointKoy(0); simdi.sira = 0; }
+      if (simdi.t >= TT) { karartmaEl.style.opacity = 0; varisa(0); }
+    }
+  });
+
+  app.start();
+  waypointKoy(0);
+  durumYaz();
+
+  /* ---------- Ölçüm köprüsü ---------- */
+  function yuv(x) { return Math.round(x * 100) / 100; }
+  window.__numex = {
+    hazir: false,
+    durum: function () {
+      var p = kamera.getPosition(), w = YOL[simdi.sira] || {};
+      var aktif = (simdi.mod === 'dur' && w.durak != null) ? w.durak : gosterilenDurak;
+      return {
+        durak: (aktif != null && aktif >= 0 && DURAKLAR[aktif]) ? DURAKLAR[aktif].id : null,
+        sira: simdi.sira, mod: simdi.mod, oynuyor: simdi.oynuyor,
+        zaman: Math.round(zaman * 10) / 10,
+        kamera: [yuv(p.x), yuv(p.y), yuv(p.z)],
+        kart: { ad: elAd.textContent, olcu: elOlcu.textContent, fiyat: elFiyat.textContent, gorunur: !kart.classList.contains('gizli') },
+        yuklenen: yuklenen, toplamYukleme: toplamYukleme, hatalar: hatalar.slice(),
+        kaynaklar: kaynaklar.slice(), yiginSutun: yiginSutunAdet, toz: tozlar.length,
+        vinc: { z: yuv(vinc.getPosition().z), yukY: yuv(salincak.getLocalPosition().y), salX: yuv(salX), salZ: yuv(salZ) },
+        foto: fotoSayi,
+        dugmeler: dugmeler.map(function (b) { return b.textContent; })
+      };
+    },
+    kabartma: function () { return kabartmaOlcum.slice(); },
+    esereGit: function (i) { esereGit(i); },
+    duraklat: function () { simdi.oynuyor = false; durumYaz(); },
+    oynat: function () { simdi.oynuyor = true; durumYaz(); },
+    waypoint: function (i) { waypointKoy(i); varisa(i); },
+    koy: function (p, b) {
+      simdi.oynuyor = false; durumYaz();
+      sonPoz.set(p[0], p[1], p[2]); sonBak.set(b[0], b[1], b[2]);
+      kamerayiKoy(sonPoz, sonBak);
+    }
+  };
+
+  /* ---------- Bölümler: Hakkımızda + Galeri (3B sahnenin üstünde açılır) ---------- */
+  var GALERI = [
+    { src: 'assets/galeri/01-sutun.webp', ad: 'Yivli mermer sütun', alt: 'Yivli mermer sütun, atölyede ayakta.' },
+    { src: 'assets/galeri/02-aslan.webp', ad: 'Oyma mermer aslan', alt: 'Kaide üzerinde oyma mermer aslan heykeli.' },
+    { src: 'assets/galeri/03-kaplumbaga.webp', ad: 'Oyma mermer kaplumbağa', alt: 'Yere yakın oyma mermer kaplumbağa.' },
+    { src: 'assets/galeri/04-mermer-banyo.webp', ad: 'Mermer banyo', alt: 'Mermer kaplamalı banyo; oval küvet ve oyma lavabo.' },
+    { src: 'assets/galeri/05-mutfak-tezgahi.webp', ad: 'Mutfak tezgâhı', alt: 'Kalın damarlı mermer mutfak tezgâhı ve ada.' },
+    { src: 'assets/galeri/06-merdiven.webp', ad: 'Mermer merdiven', alt: 'Damarlı mermer basamaklı ve korkuluklu merdiven.' },
+    { src: 'assets/galeri/07-somine.webp', ad: 'Mermer şömine', alt: 'Yivli pilastrlı oyma mermer şömine.' },
+    { src: 'assets/galeri/08-cesme.webp', ad: 'Bahçe çeşmesi', alt: 'Sütunlu ve yuvarlak hazneli mermer bahçe çeşmesi.' },
+    { src: 'assets/galeri/09-atolye-calisma.webp', ad: 'Atölyeden — çalışma anı', alt: 'Keski ve tokmakla yarım aslanı yontan eller.' }
+  ];
+
+  var paneller = { hakkimizda: document.getElementById('panelHakkimizda'), galeri: document.getElementById('panelGaleri') };
+  var menuDugmeleri = { atolye: document.getElementById('mAtolye'), hakkimizda: document.getElementById('mHakkimizda'), galeri: document.getElementById('mGaleri') };
+  var acikPanel = null;
+
+  function menuSec(anahtar) {
+    Object.keys(menuDugmeleri).forEach(function (k) {
+      var aktif = k === anahtar;
+      menuDugmeleri[k].classList.toggle('secili', aktif);
+      if (aktif) menuDugmeleri[k].setAttribute('aria-current', 'page'); else menuDugmeleri[k].removeAttribute('aria-current');
+    });
+  }
+  function panelKapat() {
+    if (!acikPanel) return;
+    paneller[acikPanel].classList.remove('acik');
+    paneller[acikPanel].setAttribute('aria-hidden', 'true');
+    acikPanel = null;
+    menuSec('atolye');
+  }
+  function panelAc(anahtar) {
+    if (acikPanel === anahtar) { panelKapat(); return; }
+    if (acikPanel) { paneller[acikPanel].classList.remove('acik'); paneller[acikPanel].setAttribute('aria-hidden', 'true'); }
+    acikPanel = anahtar;
+    paneller[anahtar].classList.add('acik');
+    paneller[anahtar].setAttribute('aria-hidden', 'false');
+    paneller[anahtar].scrollTop = 0;
+    menuSec(anahtar);
+  }
+  menuDugmeleri.atolye.addEventListener('click', panelKapat);
+  menuDugmeleri.hakkimizda.addEventListener('click', function () { panelAc('hakkimizda'); });
+  menuDugmeleri.galeri.addEventListener('click', function () { panelAc('galeri'); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-kapat]'), function (b) { b.addEventListener('click', panelKapat); });
+
+  var izgara = document.getElementById('izgara');
+  GALERI.forEach(function (g, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'karo';
+    b.setAttribute('aria-label', g.ad + ' — büyüt');
+    b.innerHTML = '<img src="' + g.src + '" alt="' + g.alt + '" loading="lazy"><span class="ad">' + g.ad + '</span>';
+    b.addEventListener('click', function () { buyutAc(i); });
+    izgara.appendChild(b);
+  });
+
+  var buyut = document.getElementById('buyut'), buyutResim = document.getElementById('buyutResim'),
+      buyutYazi = document.getElementById('buyutYazi'), buyutSayi = document.getElementById('buyutSayi');
+  var buyutIdx = 0;
+  function buyutGoster(i) {
+    buyutIdx = (i + GALERI.length) % GALERI.length;
+    var g = GALERI[buyutIdx];
+    buyutResim.src = g.src; buyutResim.alt = g.alt;
+    buyutYazi.textContent = g.ad;
+    buyutSayi.textContent = (buyutIdx + 1) + ' / ' + GALERI.length;
+  }
+  function buyutAc(i) { buyutGoster(i); buyut.classList.add('acik'); buyut.setAttribute('aria-hidden', 'false'); }
+  function buyutKapat() { buyut.classList.remove('acik'); buyut.setAttribute('aria-hidden', 'true'); }
+  document.getElementById('buyutKapat').addEventListener('click', buyutKapat);
+  document.getElementById('buyutOnceki').addEventListener('click', function (e) { e.stopPropagation(); buyutGoster(buyutIdx - 1); });
+  document.getElementById('buyutSonraki').addEventListener('click', function (e) { e.stopPropagation(); buyutGoster(buyutIdx + 1); });
+  buyut.addEventListener('click', function (e) { if (e.target === buyut) buyutKapat(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (buyut.classList.contains('acik')) {
+      if (e.key === 'Escape') buyutKapat();
+      else if (e.key === 'ArrowLeft') buyutGoster(buyutIdx - 1);
+      else if (e.key === 'ArrowRight') buyutGoster(buyutIdx + 1);
+    } else if (e.key === 'Escape') panelKapat();
+  });
+
+  var dokunusX = null;
+  buyut.addEventListener('touchstart', function (e) { if (e.touches.length === 1) dokunusX = e.touches[0].clientX; }, { passive: true });
+  buyut.addEventListener('touchend', function (e) {
+    if (dokunusX === null) return;
+    var dx = e.changedTouches[0].clientX - dokunusX; dokunusX = null;
+    if (Math.abs(dx) > 45) buyutGoster(buyutIdx + (dx < 0 ? 1 : -1));
+  });
+
+  window.__numex.panelAc = panelAc;
+  window.__numex.panelKapat = panelKapat;
+  window.__numex.buyutAc = buyutAc;
+  window.__numex.buyutKapat = buyutKapat;
+  window.__numex.bolumDurum = function () {
+    return {
+      acikPanel: acikPanel,
+      buyutAcik: buyut.classList.contains('acik'),
+      buyutIndex: buyutIdx,
+      buyutSayi: buyutSayi.textContent,
+      galeriAdet: izgara.children.length,
+      galeriResimler: Array.prototype.map.call(izgara.querySelectorAll('img'), function (im) {
+        return { src: im.getAttribute('src'), yuklendi: im.complete && im.naturalWidth > 0, w: im.naturalWidth, h: im.naturalHeight };
+      }),
+      aileResim: (function () { var im = document.querySelector('.aile img'); return { yuklendi: im.complete && im.naturalWidth > 0, w: im.naturalWidth, h: im.naturalHeight }; })()
+    };
+  };
+
+  hazirKontrol();
+})();
+</script>
+</body>
+</html>
