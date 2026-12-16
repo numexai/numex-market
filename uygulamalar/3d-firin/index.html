@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Köşe Fırın — Mahalle Fırını</title>
+  <meta name="description" content="Köşe Fırın: odun ateşinde taş fırın. Sabahın ilk ekmeği, simit, poğaça — sıcak sıcak gelip alın.">
+  <meta name="theme-color" content="#150e08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%232a1a0e'/%3E%3Cpath d='M8 44V26c0-9 7-16 16-16s16 7 16 16v18h-6V26c0-5.5-4.5-10-10-10S14 20.5 14 26v18z' fill='%23f6ead8'/%3E%3Cpath d='M24 40c-3 0-5.4-2.2-5.4-5 0-3.2 2.7-4.7 4-8.4 1.3 1.8 4.1 3.2 4.1 6.3 0 .7-.2 1.4-.5 2 1-.4 1.8-1.3 2.1-2.5.9 1.1 2 2.6 2 4.1 0 2.1-2.3 3.5-6.3 3.5z' fill='%23ee8a3c'/%3E%3C/svg%3E">
+  <link href="vendor/css2.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.js",
+      "three/addons/": "./vendor/addons/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Köşe Fırın taş fırınının içi — 3B sahne"></canvas>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <header id="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="bm-arch" d="M6 45V25C6 15 14 7 24 7s18 8 18 18v20h-7V25c0-6.1-4.9-11-11-11S13 18.9 13 25v20z"/>
+        <path class="bm-flame" d="M24 39.5c-3.4 0-6-2.5-6-5.6 0-3.5 3-5.2 4.4-9.4 1.5 2 4.6 3.6 4.6 7.1 0 .8-.2 1.5-.6 2.2 1.2-.5 2-1.5 2.4-2.8 1 1.2 2.2 2.9 2.2 4.6 0 2.4-2.6 3.9-7 3.9z"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Köşe Fırın</h1>
+        <p>Mahalle fırını · odun ateşi</p>
+      </div>
+    </div>
+    <button id="cart-btn" class="cart-btn" type="button" aria-label="Sepeti aç">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 10.9a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8L5.2 8z"/><path d="M9 8V6.6a3 3 0 0 1 6 0V8"/></svg>
+      <span class="cart-btn-label">Sepet</span>
+      <span id="cart-count" class="cart-count" hidden>0</span>
+    </button>
+  </header>
+
+  <div id="hint" role="status">
+    <span class="hint-dot" aria-hidden="true"></span>
+    <span id="hint-text">Fırına tıkla — ustanın ekmeği nasıl çıkardığını gör · Raflardaki ürünlere tıkla</span>
+  </div>
+
+  <!-- Ürün kartı -->
+  <aside id="product-card" class="product-card" hidden aria-live="polite">
+    <button class="icon-btn close-btn" id="product-close" type="button" aria-label="Kapat">×</button>
+    <p class="eyebrow" id="product-badge">Taş fırından</p>
+    <h2 id="product-name">Köy Ekmeği</h2>
+    <p class="product-desc" id="product-desc"></p>
+    <div class="product-foot">
+      <div class="price-wrap"><span class="price" id="product-price">50 ₺</span><span class="unit">/ adet</span></div>
+      <button id="product-add" class="btn btn-primary" type="button">Sepete ekle</button>
+    </div>
+  </aside>
+
+  <!-- Sepet -->
+  <div id="scrim" hidden></div>
+  <section id="cart-drawer" class="cart-drawer" aria-label="Sepet" aria-hidden="true">
+    <header class="drawer-head">
+      <div>
+        <p class="eyebrow">Köşe Fırın</p>
+        <h2>Sepetim</h2>
+      </div>
+      <button class="icon-btn" id="cart-close" type="button" aria-label="Sepeti kapat">×</button>
+    </header>
+    <div id="cart-body" class="drawer-body"></div>
+    <div id="cart-foot" class="drawer-foot"></div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <svg class="brand-mark loader-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path class="bm-arch" d="M6 45V25C6 15 14 7 24 7s18 8 18 18v20h-7V25c0-6.1-4.9-11-11-11S13 18.9 13 25v20z"/>
+        <path class="bm-flame" d="M24 39.5c-3.4 0-6-2.5-6-5.6 0-3.5 3-5.2 4.4-9.4 1.5 2 4.6 3.6 4.6 7.1 0 .8-.2 1.5-.6 2.2 1.2-.5 2-1.5 2.4-2.8 1 1.2 2.2 2.9 2.2 4.6 0 2.4-2.6 3.9-7 3.9z"/>
+      </svg>
+      <p class="loader-title">Köşe Fırın</p>
+      <p class="loader-sub" id="loader-sub">Fırın ısınıyor…</p>
+      <div class="loader-bar"><i id="loader-fill"></i></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

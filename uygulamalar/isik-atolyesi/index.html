@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Işık Atölyesi — Numex Market</title>
+<meta name="description" content="Aynayı döndür, ışığı vitrayla buluştur. Loş bir vitray atölyesinde geçen tek ekranlık Türkçe bulmaca.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div class="atolye">
+  <header class="ust">
+    <div class="baslik-grup">
+      <h1>Işık Atölyesi</h1>
+      <p class="tek-cumle">Aynayı döndür, ışığı vitrayla buluştur.</p>
+    </div>
+    <div class="kontroller" role="group" aria-label="Oyun kontrolleri">
+      <div class="sayac"><span id="bolum-ad">Bölüm 1</span> · Hamle: <b id="hamle">0</b></div>
+      <button id="geri-al" type="button" title="Son hamleyi geri al (U)">Geri al</button>
+      <button id="yeniden" type="button" title="Bölümü baştan başlat (R)">Yeniden başlat</button>
+      <button id="bolum-sec-btn" type="button" title="Bölüm seçimi">Bölümler</button>
+    </div>
+  </header>
+  <main class="sahne-kap">
+    <svg id="sahne" viewBox="-30 -96 960 830" role="group" aria-label="Vitray atölyesi oyun alanı"></svg>
+    <div class="durum-satiri" id="durum" aria-live="polite" hidden></div>
+  </main>
+</div>
+
+<div id="bolum-panel" class="panel-katman" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panel-baslik">
+    <div class="panel-ust">
+      <h2 id="panel-baslik">Bölümler</h2>
+      <button id="panel-kapat" type="button">Kapat</button>
+    </div>
+    <div id="bolum-liste" class="bolum-liste"></div>
+  </div>
+</div>
+
+<script src="motor.js"></script>
+<script src="oyun.js"></script>
+</body>
+</html>

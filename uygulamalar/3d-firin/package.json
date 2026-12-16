@@ -1,0 +1,11 @@
+{
+  "name": "kose-firin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Köşe Fırın — taş fırının içinden mahalle fırını sitesi (three.js)",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/cart.test.mjs"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "isik-atolyesi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Işık Atölyesi — aynaları döndürüp ışığı vitrayla buluşturan tek ekranlık Türkçe bulmaca",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  }
+}
