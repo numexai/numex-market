@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" preserveAspectRatio="xMidYMid slice">
+  
+  
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3eadc"/><stop offset="1" stop-color="#dfccb1"/>
+    </linearGradient>
+    <linearGradient id="zeminKoyu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3527"/><stop offset="1" stop-color="#2a1b13"/>
+    </linearGradient>
+    <radialGradient id="isik" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffd9a0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kure" cx="0.36" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#d8c6a7"/>
+      <stop offset="0.85" stop-color="#b1a289"/>
+      <stop offset="1" stop-color="#8f836e"/>
+    </radialGradient>
+    <linearGradient id="pirinc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6cfa2"/><stop offset="0.45" stop-color="#c2a36b"/><stop offset="1" stop-color="#8d6f3f"/>
+    </linearGradient>
+    <linearGradient id="tas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1ebe0"/><stop offset="0.5" stop-color="#ddd2c0"/><stop offset="1" stop-color="#b9ab95"/>
+    </linearGradient>
+    <linearGradient id="ayna" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f1e8"/><stop offset="0.35" stop-color="#cfc5b4"/><stop offset="0.55" stop-color="#f2ece1"/><stop offset="1" stop-color="#9d9384"/>
+    </linearGradient>
+    <radialGradient id="vinyet" cx="0.5" cy="0.46" r="0.72">
+      <stop offset="0.55" stop-color="#1e1611" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1e1611" stop-opacity="0.42"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="yumusak" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="yumusakAz" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs><rect width="800" height="1000" fill="url(#zemin)"/>
+      <rect y="760" width="800" height="240" fill="#c4b49c"/>
+      <path d="M140 760 L140 420 A260 260 0 0 1 660 420 L660 760 Z" fill="#fffaf2" opacity="0.6"/>
+      <line x1="0" y1="760" x2="800" y2="760" stroke="#3F2A1E" stroke-opacity="0.12" stroke-width="2"/><g transform="translate(0,0)">
+    <ellipse cx="400" cy="768" rx="190" ry="16" fill="#3f2a1e" opacity="0.26"/>
+    <ellipse cx="330" cy="758" rx="74" ry="14" fill="#a28f6e"/>
+    <rect x="322" y="560" width="16" height="196" fill="#cbb389"/>
+    <ellipse cx="330" cy="560" rx="40" ry="10" fill="#d3be9b"/>
+    <rect x="316" y="474" width="28" height="86" fill="#FBF7F0"/>
+    <ellipse cx="330" cy="470" rx="22" ry="8" fill="#cbb389"/>
+    <path d="M330 424 C346 446 342 462 330 466 C318 462 314 446 330 424 Z" fill="#ffd18a"/>
+    <circle cx="330" cy="448" r="44" fill="url(#isik)" opacity="0.8"/>
+    <ellipse cx="476" cy="758" rx="74" ry="14" fill="#a28f6e"/>
+    <rect x="468" y="470" width="16" height="286" fill="#cbb389"/>
+    <ellipse cx="476" cy="470" rx="40" ry="10" fill="#d3be9b"/>
+    <rect x="462" y="384" width="28" height="86" fill="#FBF7F0"/>
+    <ellipse cx="476" cy="380" rx="22" ry="8" fill="#cbb389"/>
+    <path d="M476 334 C492 356 488 372 476 376 C464 372 460 356 476 334 Z" fill="#ffd18a"/>
+    <circle cx="476" cy="358" r="44" fill="url(#isik)" opacity="0.8"/></g>
+  <rect width="800" height="1000" filter="url(#grain)" opacity="0.09" style="mix-blend-mode:multiply"/>
+  <rect width="800" height="1000" fill="url(#vinyet)"/>
+</svg>

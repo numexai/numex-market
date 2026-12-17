@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#121413" />
+    <meta
+      name="description"
+      content="KRİTİK HAT — etkinlik prodüksiyon ekipleri için canlı iş haritası. Bir iş tamamlanınca etkisi bağlantı boyunca görünür."
+    />
+    <title>KRİTİK HAT — Etkinlik prodüksiyonu iş haritası</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23121413'/%3E%3Cpath d='M7 20h9M24 20h9' stroke='%23d89b64' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23ffb454'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./assets/fonts.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar" aria-label="Proje özeti">
+        <div class="topbar-main">
+          <div class="brand" aria-label="KRİTİK HAT">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M4 20h10M26 20h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M10 10v20M30 10v20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".45" />
+              <circle cx="20" cy="20" r="5.5" fill="#ffb454" />
+              <circle cx="20" cy="20" r="9.5" stroke="#ffb454" stroke-width="1" opacity=".35" />
+            </svg>
+            <div class="brand-copy">
+              <span class="brand-name">KRİTİK HAT</span>
+              <span class="brand-sub">PRODÜKSİYON PLANI</span>
+            </div>
+          </div>
+
+          <div class="project-id">
+            <span class="eyebrow">ETKİNLİK PRODÜKSİYONU</span>
+            <div class="project-line">
+              <strong id="project-name">Fuar Açılışı</strong>
+              <span class="project-code" id="project-code">SALON 14</span>
+            </div>
+          </div>
+
+          <div class="topbar-actions">
+            <button class="btn btn-ghost" id="btn-connect" type="button" title="Bağlantı kur" aria-label="Bağlantı kur">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="5" cy="10" r="2.4" /><circle cx="15" cy="10" r="2.4" /><path d="M7.4 10h5.2" /></svg>
+              <span class="btn-label">Bağlantı kur</span>
+            </button>
+            <button class="btn btn-primary" id="btn-add-task" type="button" title="Görev ekle" aria-label="Görev ekle">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+              <span class="btn-label">Görev ekle</span>
+            </button>
+            <button class="btn btn-ghost btn-history" id="btn-history" type="button" title="Değişiklik geçmişi" aria-label="Değişiklik geçmişi">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.6" /><path d="M10 6.2V10l2.6 1.7" /></svg>
+              <span class="btn-label">Geçmiş</span>
+              <span class="count-badge" id="history-count">0</span>
+            </button>
+            <button class="icon-btn" id="btn-reset" type="button" title="Örnek projeyi sıfırla" aria-label="Örnek projeyi sıfırla">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10a5.5 5.5 0 1 0 1.9-4.2" /><path d="M4.2 4.4v3.4h3.4" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="rail" aria-label="Plan özeti">
+          <div class="rail-block rail-opening">
+            <span class="rail-label">AÇILIŞ TAHMİNİ</span>
+            <div class="rail-opening-line">
+              <strong id="opening-date">—</strong>
+              <span id="opening-weekday">—</span>
+              <span class="delta-chip" id="opening-delta">—</span>
+            </div>
+          </div>
+          <div class="rail-divider" aria-hidden="true"></div>
+          <div class="rail-block rail-critical">
+            <span class="rail-label">KRİTİK HAT <span class="rail-meta-inline" id="critical-meta">—</span></span>
+            <div class="rail-critical-path" id="critical-path">—</div>
+          </div>
+          <div class="rail-block rail-counts" id="counts" aria-label="İş durumu sayıları"></div>
+          <div class="rail-block rail-meta">
+            <span>BAŞLANGIÇ</span>
+            <strong id="start-meta">—</strong>
+            <span>Takvim günü · TSİ (UTC+3)</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="map-view" id="map-view" aria-label="Canlı iş haritası">
+          <div class="map-viewport" id="map-viewport">
+            <div class="world" id="world">
+              <div class="world-meta" aria-hidden="true">
+                <span>SAHA HARİTASI · PAFTA 01</span>
+                <span>BAĞIMLILIK AKIŞI · SOLDAN SAĞA</span>
+              </div>
+              <svg class="world-contours" viewBox="0 0 1500 900" aria-hidden="true">
+                <circle cx="1043" cy="440" r="168" />
+                <circle cx="1043" cy="440" r="288" />
+                <circle cx="1043" cy="440" r="408" />
+                <circle cx="1335" cy="624" r="148" />
+                <circle cx="1335" cy="624" r="236" />
+                <path d="M40 800H1460M40 808H260M1240 808H1460" />
+              </svg>
+              <svg class="edges" id="edges" viewBox="0 0 1500 900" aria-label="Bağlantılar" role="img"></svg>
+              <div class="nodes-layer" id="nodes-layer"></div>
+            </div>
+
+            <div class="map-legend" aria-label="Harita göstergesi">
+              <span class="legend-item"><i class="lg-dot is-done"></i>Tamamlandı</span>
+              <span class="legend-item"><i class="lg-dot is-ready"></i>Hazır</span>
+              <span class="legend-item"><i class="lg-dot is-active"></i>Devam ediyor</span>
+              <span class="legend-item"><i class="lg-dot is-blocked"></i>Kilitli</span>
+              <span class="legend-sep" aria-hidden="true"></span>
+              <span class="legend-hint">Düğümü sürükle · boşlukta kaydır · tekerlekle yakınlaş</span>
+            </div>
+
+            <div class="zoom-controls" role="group" aria-label="Harita yakınlaştırma">
+              <button type="button" id="zoom-out" aria-label="Uzaklaş" title="Uzaklaş">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12" /></svg>
+              </button>
+              <span id="zoom-label" aria-live="off">100%</span>
+              <button type="button" id="zoom-in" aria-label="Yakınlaş" title="Yakınlaş">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
+              </button>
+              <span class="zoom-sep" aria-hidden="true"></span>
+              <button type="button" id="zoom-fit" aria-label="Haritayı ekrana sığdır" title="Ekrana sığdır">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8V4h4M12 4h4v4M16 12v4h-4M8 16H4v-4" /></svg>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="mobile-view" id="mobile-view" aria-label="Şimdi neyi bekliyoruz?"></section>
+      </main>
+
+      <div class="scrim" id="scrim" aria-hidden="true"></div>
+
+      <aside class="panel detail-panel" id="detail-panel" aria-label="Görev ayrıntısı" aria-hidden="true"></aside>
+      <aside class="panel history-panel" id="history-panel" aria-label="Değişiklik geçmişi" aria-hidden="true"></aside>
+
+      <div class="impact-toast" id="impact-toast" role="status" aria-live="polite" aria-hidden="true">
+        <div class="impact-copy">
+          <span class="impact-kicker" id="impact-kicker"></span>
+          <strong class="impact-title" id="impact-title"></strong>
+          <p class="impact-text" id="impact-text"></p>
+        </div>
+        <button type="button" class="impact-close" id="impact-close" aria-label="Bildirimi kapat" title="Kapat">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+        </button>
+      </div>
+
+      <div class="modal-root" id="modal-root" hidden></div>
+      <div class="sr-only" id="sr-live" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

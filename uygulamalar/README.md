@@ -1,15 +1,16 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **120 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **125 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
 **Etiketler:** `açık kaynak` · `türkçe` · `yapay zeka ile yapıldı` · `open source` · `javascript` · `ai generated` · `numex ai` · `html5` · `web apps` · `free apps`
 
-## 🎮 Oyunlar (14)
+## 🎮 Oyunlar (15)
 
 | Uygulama | Ne yapar |
 |---|---|
+| [**canlı ebru tenesi**](canli-ebru-tenesi/) | Ebru Teknesi — Sudan Kâğıda: tek sahnelik tarayıcı uygulaması |
 | [**Hız Yarışı**](hiz-yarisi/) | PWA destekli tarayıcı yarış oyunu — skor tablosu ve mobil dokunmatik kontroller. |
 | [**Işın İzleyici 3D Labirent**](raycaster-3d/) | Saf JavaScript ile yazılmış DOOM-vari 3D raycasting oyun motoru — duvarlar, dokular ve akıcı hareket. |
 | [**Kayıp Eser Dosyası — Sarnıç Müzesi**](kayip-eser-dosyasi/) | Sarnıç Müzesi'nden çalınan Yıldız Küresi vakasını çözdüğün tek kişilik dedektiflik oyunu: delil masası, mantar pano, tanıklar ve zaman çizelgesi. |
@@ -64,7 +65,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Sinir Akışı**](neuralflow/) | Sinir ağı katmanlarını görsel olarak kurup eğitimi canlı izleyebildiğin etkileşimli araç. |
 | [**Yol Bulucu — Yapay Zekâ**](pathfinder-ai/) | A* ve Dijkstra yol bulma algoritmalarını canlı gösteren etkileşimli görselleştirme. |
 
-## 🛠️ Araçlar (30)
+## 🛠️ Araçlar (31)
 
 | Uygulama | Ne yapar |
 |---|---|
@@ -76,6 +77,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Hava Durumu**](hava-durumu/) | Şehir bazında hava durumunu gösteren temiz ve modern arayüz. |
 | [**İlan Platformu**](numex-ilan/) | İlan verme, arama ve listeleme özellikli örnek ilan/pazar platformu: emlak, vasıta, ikinci el ve hizmet kategorileri, filtreler, ilan detayı ve mesajlaşma. Express sunucusu; canlı demoda eklenen ilanlar 30 dakikada bir silinir. |
 | [**Kelime & Karakter Sayacı**](kelime-sayaci/) | Metnindeki kelime, karakter ve cümle sayısını anlık gösteren pratik araç. |
+| [**kritik hat**](kritik-hat/) | KRİTİK HAT — etkinlik prodüksiyon ekipleri için canlı iş haritası |
 | [**Kuaför Randevu Sistemi**](kuafor-randevu/) | 15 dakikalık dilimlerle, çakışmayı engelleyen kuaför randevu uygulaması: hizmet, çalışan ve saat seçimi; yönetici ekranında günün randevuları. |
 | [**Mahalle Fırını Sipariş Takibi**](mahalle-firini/) | Fırın için sipariş takibi: simit, poğaça, açma, ekmek; müşteri adıyla sipariş, hazır/teslim işareti, gün sonu cirosu. Veriler tarayıcıda saklanır, telefonda da rahat kullanılır. |
 | [**Nöbetçi Operasyon Merkezi**](nobetci-operasyon/) | Operasyon izleme ve nöbet yönetim paneli. |
@@ -122,7 +124,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**PulseDesk — Destek Operasyon Merkezi**](pulsedesk-destek/) | Mini destek/ticket operasyon merkezi paneli. |
 | [**Yapılacaklar Listesi**](yapilacaklar/) | Görevlerini ekle, tamamla ve takip et — sade ve hızlı bir yapılacaklar (to-do) uygulaması. |
 
-## 🖥️ Web / OS (14)
+## 🖥️ Web / OS (15)
 
 | Uygulama | Ne yapar |
 |---|---|
@@ -131,6 +133,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Aura — Tarayıcı Masaüstü**](aura-os/) | Tarayıcıda çalışan tam teşekküllü web işletim sistemi — pencere yöneticisi, dosya sistemi ve gömülü uygulamalar. |
 | [**Demo E-Ticaret Mağazası**](eticaret-sitesi/) | Aydınlatma, seramik, tekstil ve yaşam objeleri satan, tam çalışan demo e-ticaret mağazası; sunucu ve veritabanı gerektirmez. |
 | [**Kütüphane Tanıtım Sitesi — 3D Gezintili**](kutuphane-sitesi/) | Halk kütüphanesi için tek sayfa tanıtım sitesi: gece cephe görseliyle açılış, hakkımızda, koleksiyonlar, hizmetler, çalışma saatleri ve etkinlikler. Görseller gerçek zamanlı 3D sahneden alındı; "3D Gezintiyi Başlat" düğmesi binayı tarayıcıda gezdirir. Ad, adres ve iletişim bilgileri örnektir. |
+| [**MIRA Studio**](e-ticaret-sitesi/) | MIRA Studio — premium mobilya, aydınlatma ve tasarım objeleri için tam çalışan e-ticaret platformu (Node.js + node:sqlite, sıfır bağımlılık). |
 | [**Mimarlık Ofisi Sitesi — Teknik Çizim ve 3D Villa**](mimarlik-ofisi-3d/) | Mimarlık ofisi için çok sayfalı tanıtım sitesi: projeler, AutoCAD estetiğinde teknik çizimler (plan, kesit, tesisat şemaları), hizmetler, çalışma süreci, hakkımızda ve iletişim. "3D Keşif" sayfasında modern villa tarayıcıda gezilir: çatıyı ve katları gizle/göster, gece/gündüz, malzeme değiştir. Projeler ve iletişim bilgileri temsilîdir. |
 | [**Minik Yıldızlar Anaokulu — Tanıtım Sitesi**](minik-yildizlar-anaokulu/) | Rengârenk, hareketli ve oynanabilir anaokulu tanıtım sitesi: hakkımızda, sınıflar, etkinlikler ve iletişim; içinde küçük bir renk oyunu. |
 | [**NovaX Akıllı Saat**](novax-saat/) | Akıllı saat konseptini tanıtan etkileşimli, animasyonlu ürün deneyimi sayfası. |
@@ -149,13 +152,14 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Numex Devre — Akıllı Elektronik Laboratuvarı**](numex-devre/) | Gerçek elektriksel hesaplama yapan etkileşimli DC devre simülatörü: pil, direnç, LED ve anahtarlarla devre kur; seri, paralel ve kısa devre örnekleri. |
 | [**Optik Laboratuvar**](optik-laboratuvar/) | Işık kaynakları, aynalar ve merceklerle ışının yolunu canlı izlediğin etkileşimli optik deney ortamı; SVG/PNG ve rapor çıktısı. |
 
-## 📦 Diğer (12)
+## 📦 Diğer (14)
 
 | Uygulama | Ne yapar |
 |---|---|
 | [**Cam Kanat — Kelebek Girişi**](numex-cam-kanat/) | Tek ekranlık, siyah sahnede geçen Türkçe bir kelebek girişi. Ortada kullanıcının verdiği |
 | [**Foto — İkinci El Fotoğraf Makinesi**](foto/) | İkinci el fotoğraf makinesi alım–satımı için tek sayfalık tanıtım/vitrin sitesi. |
 | [**Işık Atölyesi — Ayna ve Işık Bulmacası**](isik-atolyesi/) | Işık Atölyesi — aynaları döndürüp ışığı vitrayla buluşturan tek ekranlık Türkçe bulmaca |
+| [**Karagöz ile Hacivat — Etkileşimli Gölge Oyunu**](hacivat-ile-karagoz/) | Karagöz ile Hacivat'ı tarayıcıda kendin oynat: perdeye dokun, kandil yansın, kuklaları ve kollarını sürükle ya da "Kandil Kimin?" adlı kısa gölge oyununu izle. |
 | [**Kaya Mermer**](kaya-mermer/) | Gezilebilir 3B mermer atölyesi: çalışan vinç, ham bloklar, tezgâh, hayvan figürleri ve süit odası; hakkımızda ve galeri bölümleriyle tek sayfalık tanıtım sitesi. |
 | [**Kor Ateş — Mangal Ekibi**](kor-ates-mangal-ekibi/) | İstek: İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web sitesi canlı olacak mouse ile ateşin üzerine geldiğimizde ateş daha çok kızacak karanlık tema yazıların böyle okunaklı olmasını istiyorum senin de böyle dolu dolu güzel görünmesini istiyorum animasyonunu site bekl |
 | [**Kor Ateş — Restoran Sitesi**](kor-ates/) | Sıfırdan yazılmış tek sayfalık restoran arayüzü: piksellerden çözülerek açılan giriş ekranı ve imlecin boyadığı kor efekti. |
@@ -165,3 +169,4 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Monark Kelebek — SVG İllüstrasyon**](kelebek-svg/) | Tek dosyalık, vektörel bir monark kelebeği illüstrasyonu ve onu sayfada ortalayan bir önizleme sayfası. Her boyutta net açılır; PNG'ye çevirmeye gerek yok. |
 | [**Numex Widget**](numex-widget/) | Tek dosyalık, bağımlılıksız, hareketli 3 × 2 widget gridi. |
 | [**Rose Essence — Parfüm Tanıtımı**](rose-parfum/) | Isparta gülünden Rose Essence parfümü için animasyonlu tanıtım sitesi: üç katman, koku notaları, altın ışık ve kadife yaprak sahneleri. |
+| [**TREN ATÖLYESİ**](tren-atolyesi/) | Numex Market için tarayıcıda çalışan minyatür 3B tren masası. Tek ekranda, çapraz üst açıdan görülen |

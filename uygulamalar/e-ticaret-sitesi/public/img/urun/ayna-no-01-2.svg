@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" preserveAspectRatio="xMidYMid slice">
+  
+  
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3eadc"/><stop offset="1" stop-color="#dfccb1"/>
+    </linearGradient>
+    <linearGradient id="zeminKoyu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3527"/><stop offset="1" stop-color="#2a1b13"/>
+    </linearGradient>
+    <radialGradient id="isik" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffd9a0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kure" cx="0.36" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#d1ba90"/>
+      <stop offset="0.85" stop-color="#ab9976"/>
+      <stop offset="1" stop-color="#8a7b5f"/>
+    </radialGradient>
+    <linearGradient id="pirinc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6cfa2"/><stop offset="0.45" stop-color="#c2a36b"/><stop offset="1" stop-color="#8d6f3f"/>
+    </linearGradient>
+    <linearGradient id="tas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1ebe0"/><stop offset="0.5" stop-color="#ddd2c0"/><stop offset="1" stop-color="#b9ab95"/>
+    </linearGradient>
+    <linearGradient id="ayna" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f1e8"/><stop offset="0.35" stop-color="#cfc5b4"/><stop offset="0.55" stop-color="#f2ece1"/><stop offset="1" stop-color="#9d9384"/>
+    </linearGradient>
+    <radialGradient id="vinyet" cx="0.5" cy="0.46" r="0.72">
+      <stop offset="0.55" stop-color="#1e1611" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1e1611" stop-opacity="0.42"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="yumusak" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="yumusakAz" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs><rect width="800" height="1000" fill="#f3eadc"/>
+      <circle cx="620" cy="240" r="300" fill="#dfccb1" opacity="0.55"/><g transform="translate(-140,-210) scale(1.45)">
+    <circle cx="400" cy="470" r="268" fill="url(#isik)" opacity="0.7"/>
+    <circle cx="400" cy="470" r="216" fill="#c2a36b"/>
+    <circle cx="400" cy="470" r="216" fill="url(#pirinc)" opacity="0.35"/>
+    <circle cx="400" cy="470" r="190" fill="url(#ayna)"/>
+    <path d="M262 610 L540 330 L590 380 L310 660 Z" fill="#ffffff" opacity="0.28"/>
+    <path d="M430 660 L600 480 L616 498 L446 678 Z" fill="#ffffff" opacity="0.18"/>
+    <circle cx="400" cy="470" r="190" fill="none" stroke="#88724b" stroke-opacity="0.5"/></g>
+  <rect width="800" height="1000" filter="url(#grain)" opacity="0.09" style="mix-blend-mode:multiply"/>
+  <rect width="800" height="1000" fill="url(#vinyet)"/>
+</svg>

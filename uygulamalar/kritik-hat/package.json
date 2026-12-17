@@ -1,0 +1,11 @@
+{
+  "name": "kritik-hat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "KRİTİK HAT — etkinlik prodüksiyon ekipleri için canlı iş haritası",
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "test": "node --test test/engine.test.mjs test/storage.test.mjs"
+  }
+}

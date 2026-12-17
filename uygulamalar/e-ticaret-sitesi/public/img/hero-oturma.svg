@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" preserveAspectRatio="xMidYMid slice">
+  
+  
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efe3d3"/><stop offset="1" stop-color="#d3b998"/>
+    </linearGradient>
+    <linearGradient id="zeminKoyu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3527"/><stop offset="1" stop-color="#2a1b13"/>
+    </linearGradient>
+    <radialGradient id="isik" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3d6" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#ffd9a0" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="kure" cx="0.36" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.35" stop-color="#F4EDE3"/>
+      <stop offset="0.85" stop-color="#c8c2ba"/>
+      <stop offset="1" stop-color="#a19c96"/>
+    </radialGradient>
+    <linearGradient id="pirinc" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e6cfa2"/><stop offset="0.45" stop-color="#c2a36b"/><stop offset="1" stop-color="#8d6f3f"/>
+    </linearGradient>
+    <linearGradient id="tas" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1ebe0"/><stop offset="0.5" stop-color="#ddd2c0"/><stop offset="1" stop-color="#b9ab95"/>
+    </linearGradient>
+    <linearGradient id="ayna" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f1e8"/><stop offset="0.35" stop-color="#cfc5b4"/><stop offset="0.55" stop-color="#f2ece1"/><stop offset="1" stop-color="#9d9384"/>
+    </linearGradient>
+    <radialGradient id="vinyet" cx="0.5" cy="0.46" r="0.72">
+      <stop offset="0.55" stop-color="#1e1611" stop-opacity="0"/>
+      <stop offset="1" stop-color="#1e1611" stop-opacity="0.42"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="yumusak" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="yumusakAz" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs><rect width="1600" height="1000" fill="url(#zemin)"/>
+      <circle cx="1300" cy="260" r="200" fill="#eab27c" opacity="0.6" filter="url(#yumusakAz)"/>
+      <path d="M390 880 L390 410 A330 330 0 0 1 1050 410 L1050 880 Z" fill="#fffaf2" opacity="0.58"/>
+      <rect y="880" width="1600" height="120" fill="#b19b80"/>
+      <line x1="0" y1="880" x2="1600" y2="880" stroke="#3F2A1E" stroke-opacity="0.14" stroke-width="2"/><g transform="translate(860,248.60000000000002) scale(0.82)">
+    <ellipse cx="400" cy="778" rx="260" ry="22" fill="#3f2a1e" opacity="0.24"/>
+    <rect x="212" y="588" width="22" height="176" fill="#3F2A1E"/>
+    <rect x="566" y="588" width="22" height="176" fill="#3F2A1E"/>
+    <ellipse cx="400" cy="596" rx="256" ry="66" fill="#a89d8b"/>
+    <ellipse cx="400" cy="576" rx="256" ry="66" fill="#dbcdb8"/>
+    <ellipse cx="400" cy="576" rx="256" ry="66" fill="none" stroke="#fff" stroke-opacity="0.25"/>
+    <ellipse cx="330" cy="552" rx="120" ry="24" fill="#fff" opacity="0.14"/>
+    <ellipse cx="400" cy="560" rx="140" ry="34" fill="#3f2a1e" opacity="0.1"/></g><g transform="translate(160,279.4) scale(0.78)">
+    <ellipse cx="400" cy="772" rx="180" ry="18" fill="#3f2a1e" opacity="0.26"/>
+    <path d="M298 742 l12 38 h16 l-6 -38 z" fill="#3F2A1E"/>
+    <path d="M502 742 l-12 38 h-16 l6 -38 z" fill="#3F2A1E"/>
+    <path d="M276 742 L276 512 C276 412 330 344 400 344 C470 344 524 412 524 512 L524 742 Z" fill="#d9cbb3"/>
+    <path d="M276 742 L276 512 C276 412 330 344 400 344 C470 344 524 412 524 512 L524 742 Z" fill="url(#vinyet)" opacity="0.24"/>
+    <path d="M280 448 C244 462 232 512 242 574 L284 584 Z" fill="#c8bba5"/>
+    <path d="M520 448 C556 462 568 512 558 574 L516 584 Z" fill="#c8bba5"/>
+    <rect x="300" y="626" width="200" height="108" rx="28" fill="#e1d5c2"/>
+    <path d="M300 690 H500" stroke="#bfb39e" stroke-width="2" opacity="0.5"/>
+    <rect x="254" y="606" width="52" height="136" rx="24" fill="#ddd0bb"/>
+    <rect x="494" y="606" width="52" height="136" rx="24" fill="#ddd0bb"/></g><g transform="translate(470,233.20000000000005) scale(0.84)">
+    <ellipse cx="400" cy="772" rx="200" ry="20" fill="#3f2a1e" opacity="0.26"/>
+    <path d="M286 742 l14 40 h18 l-8 -40 z" fill="#3F2A1E"/>
+    <path d="M514 742 l-14 40 h-18 l8 -40 z" fill="#3F2A1E"/>
+    <path d="M262 738 L262 548 C262 420 326 368 400 368 C474 368 538 420 538 548 L538 738 Z" fill="#e8dfd0"/>
+    <path d="M262 738 L262 548 C262 420 326 368 400 368 C474 368 538 420 538 548 L538 738 Z" fill="url(#vinyet)" opacity="0.22"/>
+    <path d="M300 600 C320 520 480 520 500 600" fill="none" stroke="#ccc4b7" stroke-width="3" opacity="0.6"/>
+    <rect x="236" y="560" width="84" height="186" rx="38" fill="#ebe3d6"/>
+    <rect x="480" y="560" width="84" height="186" rx="38" fill="#ebe3d6"/>
+    <rect x="296" y="612" width="208" height="116" rx="30" fill="#ede6da"/>
+    <rect x="296" y="612" width="208" height="116" rx="30" fill="none" stroke="#c5beb1" stroke-opacity="0.4"/></g>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity="0.09" style="mix-blend-mode:multiply"/>
+  <rect width="1600" height="1000" fill="url(#vinyet)"/>
+</svg>

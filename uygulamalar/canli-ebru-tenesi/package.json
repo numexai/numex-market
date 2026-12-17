@@ -1,0 +1,11 @@
+{
+  "name": "ebru-teknesi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ebru Teknesi — Sudan Kâğıda: tek sahnelik tarayıcı uygulaması",
+  "scripts": {
+    "test": "node --test test/ebru.test.mjs",
+    "start": "python -m http.server 8000"
+  }
+}
