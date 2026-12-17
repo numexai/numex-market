@@ -74,10 +74,12 @@ jobs:
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .gitattributes -exec rm -rf {} +
           cp -a "$GITHUB_WORKSPACE/uygulamalar/." ./
           { cat "$GITHUB_WORKSPACE/scripts/hf-space.md"; echo; tail -n +2 "$GITHUB_WORKSPACE/uygulamalar/README.md"; } > README.md
-          # HF, uzantısı ne olursa olsun ikili (NUL baytlı / UTF-8 olmayan) ya da 10 MB üstü dosyayı LFS'siz kabul etmiyor
-          # (ör. numex-data-store/vendor/xlsx.full.min.js → "Your push was rejected because it contains binary files").
+          # HF, uzantısı ne olursa olsun ikili (NUL ya da sekme/satır sonu dışı kontrol baytlı / UTF-8 olmayan) ya da 10 MB üstü
+          # dosyayı LFS'siz kabul etmiyor (ör. numex-data-store/vendor/xlsx.full.min.js: NUL yok ama 806 kontrol baytı →
+          # "Your push was rejected because it contains binary files").
           python3 - > "$RUNNER_TEMP/ikili.txt" <<'PY'
           import os
+          KONTROL = bytes(set(range(32)) - {9, 10, 12, 13})
           for kok, dizinler, dosyalar in os.walk('.'):
               dizinler[:] = [d for d in dizinler if d != '.git']
               for ad in dosyalar:
@@ -85,7 +87,7 @@ jobs:
                   if yol == '.gitattributes' or os.path.islink(yol): continue
                   veri = open(yol, 'rb').read()
                   try:
-                      veri.decode('utf-8'); ikili = b'\0' in veri
+                      veri.decode('utf-8'); ikili = len(veri.translate(None, KONTROL)) != len(veri)
                   except UnicodeDecodeError:
                       ikili = True
                   if ikili or len(veri) > 10_000_000: print(yol)
