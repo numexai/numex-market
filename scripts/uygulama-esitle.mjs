@@ -2,12 +2,16 @@
 // Kaynak: numexai.com.tr vitrini (/api/hub/apps) ve her uygulamanın herkese açık kaynak zip'i (/api/hub/download/<id>/zip).
 // Güvenlik: .env, anahtar/sertifika, .exe ve büyük dosyalar alınmaz; içinde gizli anahtar izi bulunan uygulama hiç yayımlanmaz.
 // Liste okunamaz ya da uygulama sayısı %20'den çok düşerse hiçbir şey değiştirilmez.
+// Yalnız yeni ya da değişen uygulamanın zip'i indirilir (scripts/uygulama-surumleri.json): sitenin indirme sınırı 15 dakikada 100 istek,
+// her gece hepsini indirmek 429'a düşüyordu. 429'da Retry-After / RateLimit-Reset kadar beklenip yeniden denenir.
 // Yerel deneme: MARKET_KAYNAK=/yol/apps.json MARKET_INDIR=/zip/klasoru node scripts/uygulama-esitle.mjs
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, statSync, rmSync, renameSync, mkdtempSync, cpSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
-import { numexUygulamalari, kova, KOVALAR, sade } from './market-esitle.mjs';
+import { createHash } from 'node:crypto';
+import { numexUygulamalari, kova, KOVALAR, sade, kisaAd } from './market-esitle.mjs';
+export { kisaAd };
 
 const KAYNAK = process.env.MARKET_KAYNAK || 'https://www.numexai.com.tr/api/hub/apps';
 const INDIR = process.env.MARKET_INDIR || new URL('/api/hub/download/', KAYNAK).href;
@@ -19,7 +23,11 @@ const ALINMAZ = [/(^|\/)\.env(\.|$)/i, /\.(pem|key|p12|pfx|crt|exe|dll|msi)$/i, 
   /\.(log|nc)$/i, /(^|\/)test[-_]?(run[-_]?out|sonuc|final|dogrulama)[^/]*\.txt$/i, /(^|\/)_[^/]*\.py$/, /(^|\/)_js_check\.js$/, /[\[\]()]{2,}[^/]*$/];
 const GIZLI_IZ = [/\bsk-(proj-|ant-)?[A-Za-z0-9_-]{32,}/, /AKIA[0-9A-Z]{16}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /gh[pousr]_[A-Za-z0-9]{36}/, /AIza[0-9A-Za-z_-]{35}/, /xox[baprs]-[A-Za-z0-9-]{10,}/];
 
-export const kisaAd = (id) => String(id || '').toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+const SURUMLER = process.env.MARKET_SURUMLER || 'scripts/uygulama-surumleri.json';
+// Klasördeki kopyanın hangi kayıttan üretildiği. BICIM, aşağıdaki README/blok biçimi değişince artırılır (hepsi yeniden üretilir).
+const BICIM = 1;
+export const surum = (u) => createHash('sha1').update(JSON.stringify([BICIM, u.updatedAt || null, u.name, u.description, u.category, u.demo_url || null])).digest('hex').slice(0, 16);
+const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function dosyalar(kok, dizin = kok) {
   return readdirSync(dizin, { withFileTypes: true }).flatMap((g) => {
@@ -30,7 +38,14 @@ function dosyalar(kok, dizin = kok) {
 
 async function zipAl(id, hedef) {
   if (/^https?:/.test(INDIR)) {
-    const r = await fetch(`${INDIR}${encodeURIComponent(id)}/zip`);
+    let r;
+    for (let deneme = 1; ; deneme++) {
+      r = await fetch(`${INDIR}${encodeURIComponent(id)}/zip`);
+      if (r.status !== 429 || deneme >= 3) break;
+      const sn = Math.min(900, Number(r.headers.get('retry-after') || r.headers.get('ratelimit-reset')) || 60);
+      console.log(`${id}: indirme sınırı (429) — ${sn} sn bekleniyor`);
+      await bekle(sn * 1000 + 500);
+    }
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     writeFileSync(hedef, Buffer.from(await r.arrayBuffer()));
   } else {
@@ -241,16 +256,24 @@ if (process.argv[1]?.endsWith('uygulama-esitle.mjs')) {
   rmSync(HAZIRLIK, { recursive: true, force: true });
   mkdirSync(HAZIRLIK);
   const yayimlanan = [];
+  const eskiSurum = existsSync(SURUMLER) ? JSON.parse(readFileSync(SURUMLER, 'utf8')) : {};
+  const yeniSurum = {};
+  let indirilen = 0;
   for (const u of liste) {
     const ad = kisaAd(u.app_id), eski = join(KLASOR, ad), yeni = join(HAZIRLIK, ad);
+    // Kayıt değişmediyse ve kopya duruyorsa indirmeden aynen alınır
+    if (eskiSurum[u.app_id] === surum(u) && existsSync(eski)) {
+      cpSync(eski, yeni, { recursive: true }); yayimlanan.push(u); yeniSurum[u.app_id] = eskiSurum[u.app_id]; continue;
+    }
+    indirilen++;
     const gecici = mkdtempSync(join(tmpdir(), 'numex-'));
     try {
       const kok = await hazirla(u, gecici);
-      if (kok) { cpSync(kok, yeni, { recursive: true }); yayimlanan.push(u); } // gizli iz bulunduysa (null) eski kopya da alınmaz
+      if (kok) { cpSync(kok, yeni, { recursive: true }); yayimlanan.push(u); yeniSurum[u.app_id] = surum(u); } // gizli iz bulunduysa (null) eski kopya da alınmaz
     } catch (e) {
       const korundu = existsSync(eski);
       console.warn(`⚠️  ${u.app_id}: kaynak alınamadı (${e.message}) — ${korundu ? 'önceki kopya korundu' : 'atlandı'}`);
-      if (korundu) { cpSync(eski, yeni, { recursive: true }); yayimlanan.push(u); }
+      if (korundu) { cpSync(eski, yeni, { recursive: true }); yayimlanan.push(u); if (eskiSurum[u.app_id]) yeniSurum[u.app_id] = eskiSurum[u.app_id]; }
     } finally { rmSync(gecici, { recursive: true, force: true }); }
   }
   if (yayimlanan.length < liste.length * 0.8) {
@@ -265,5 +288,6 @@ if (process.argv[1]?.endsWith('uygulama-esitle.mjs')) {
   writeFileSync(join(HAZIRLIK, 'index.html'), galeri(yayimlanan, (u) => existsSync(join(HAZIRLIK, kisaAd(u.app_id), 'index.html'))));
   rmSync(KLASOR, { recursive: true, force: true });
   renameSync(HAZIRLIK, KLASOR); // ikisi de çalışma klasöründe, aynı disk
-  console.log(`Uygulamalar: ${yayimlanan.length}/${liste.length} yayımlandı → ${KLASOR}/`);
+  writeFileSync(SURUMLER, JSON.stringify(Object.fromEntries(Object.entries(yeniSurum).sort()), null, 2) + '\n');
+  console.log(`Uygulamalar: ${yayimlanan.length}/${liste.length} yayımlandı → ${KLASOR}/ (${indirilen} uygulama indirildi)`);
 }
