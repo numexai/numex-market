@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazan Başı — Masa Karekodları</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  .tepe { background: linear-gradient(180deg, #2a1a12, #3a2519); color: #fff4e2; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .tepe h1 { margin: 0; font-size: 24px; color: #ffd998; }
+  .tepe a { color: #ffd998; font-weight: 700; text-decoration: none; font-size: 14px; }
+  .icerik { max-width: 1200px; margin: 0 auto; padding: 18px 20px 50px; }
+  .aciklama { font-size: 15px; color: var(--kahve-acik); margin: 0 0 18px; }
+  .qr-izgara { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  @media (max-width: 900px) { .qr-izgara { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .qr-izgara { grid-template-columns: repeat(2, 1fr); } }
+  .qr-kart { background: var(--kagit); border: 1px solid #eadcc5; border-radius: 16px; padding: 14px; text-align: center; box-shadow: var(--golge); }
+  .qr-kart .ust { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--kiremit); }
+  .qr-kart .no { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1; margin: 2px 0 8px; }
+  .qr-kart img { width: 100%; max-width: 190px; margin: 0 auto; border-radius: 8px; }
+  .qr-kart .adres { font-size: 11px; color: var(--kahve-acik); margin-top: 8px; word-break: break-all; }
+  .yazdir { border: 0; background: #e5a23a; color: #2a1a12; border-radius: 10px; padding: 10px 16px; font-weight: 800; cursor: pointer; min-height: 44px; }
+  @media print {
+    .tepe, .aciklama { display: none; }
+    body { background: #fff; }
+    .qr-izgara { grid-template-columns: repeat(4, 1fr); gap: 8mm; }
+    .qr-kart { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<header class="tepe">
+  <h1>Masa Karekodları</h1>
+  <div style="display:flex;gap:12px;align-items:center;">
+    <button class="yazdir" type="button" onclick="window.print()">Yazdır</button>
+    <a href="index.html">← Ana sayfa</a>
+  </div>
+</header>
+<main class="icerik">
+  <p class="aciklama">Her karekod, masanın numarasını taşıyan menü adresini açar (<code>menu.html?masa=N</code>). Karekodu masaya koyun; müşteri okuttuğunda masa numarası kendiliğinden gelir.</p>
+  <div class="qr-izgara" id="izgara"></div>
+</main>
+<script>
+(function () {
+  var izgara = document.getElementById('izgara');
+  var html = '';
+  for (var i = 1; i <= 40; i++) {
+    html += '<div class="qr-kart">' +
+      '<div class="ust">Kazan Başı</div>' +
+      '<div class="no">' + i + '</div>' +
+      '<img src="api/qr/' + i + '.svg" alt="Masa ' + i + ' karekodu" loading="lazy">' +
+      '<div class="adres">menu.html?masa=' + i + '</div>' +
+    '</div>';
+  }
+  izgara.innerHTML = html;
+})();
+</script>
+</body>
+</html>

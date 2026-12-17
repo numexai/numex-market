@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kazan Başı — Menü</title>
+<meta name="theme-color" content="#b8441f">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  body { background: #f3e9d8; }
+  .uygulama { max-width: 620px; margin: 0 auto; min-height: 100vh; background: var(--krem); padding-bottom: 110px; box-shadow: 0 0 40px rgba(42,26,18,.12); }
+
+  .ust { position: sticky; top: 0; z-index: 20; background: linear-gradient(180deg, #2a1a12, #3a2519); color: #fff4e2; padding: 14px 16px 12px; }
+  .ust-satir { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .marka { font-family: var(--serif); font-size: 22px; line-height: 1.1; }
+  .marka small { display: block; font-family: var(--sans); font-size: 11.5px; letter-spacing: .18em; text-transform: uppercase; color: #e0b77a; margin-top: 2px; }
+  .masa-kutu { background: #e5a23a; color: #2a1a12; border-radius: 12px; padding: 6px 12px; text-align: center; line-height: 1.1; font-weight: 800; }
+  .masa-kutu small { display: block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+  .masa-kutu b { font-size: 20px; font-family: var(--serif); }
+  .ust-alt { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+  .canli { font-size: 12.5px; color: #cfe6d2; display: inline-flex; align-items: center; gap: 6px; }
+  .canli::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #6fd08c; box-shadow: 0 0 0 3px rgba(111,208,140,.25); }
+  .canli.kopuk { color: #ffd2c2; }
+  .canli.kopuk::before { background: #e5735a; box-shadow: none; }
+  .siparis-dugme { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 999px; padding: 7px 14px; font-size: 13.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+  .siparis-dugme .n { background: #e5a23a; color: #2a1a12; border-radius: 999px; min-width: 20px; padding: 0 6px; font-size: 12px; line-height: 20px; text-align: center; }
+
+  .kategoriler { position: sticky; top: 96px; z-index: 15; background: var(--krem); display: flex; gap: 8px; overflow-x: auto; padding: 12px 16px 10px; scrollbar-width: none; border-bottom: 1px solid #e7d9c2; }
+  .kategoriler::-webkit-scrollbar { display: none; }
+  .kat-dugme { flex: 0 0 auto; border: 1px solid #dcc9aa; background: var(--kagit); color: var(--kahve); border-radius: 999px; padding: 8px 15px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; min-height: 40px; }
+  .kat-dugme.secili { background: var(--kiremit); border-color: var(--kiremit); color: #fff; }
+
+  .bolum-bas { padding: 22px 16px 6px; }
+  .bolum-bas h2 { font-size: 26px; margin: 0 0 2px; }
+  .bolum-bas p { margin: 0; font-size: 13.5px; color: var(--kahve-acik); }
+
+  .liste { padding: 8px 12px 0; display: grid; gap: 10px; }
+  .yemek { display: grid; grid-template-columns: 104px 1fr; gap: 12px; background: var(--kagit); border-radius: 16px; padding: 10px; box-shadow: var(--golge); border: 1px solid #eee1cc; position: relative; }
+  .yemek-foto { width: 104px; height: 104px; border-radius: 12px; overflow: hidden; background: #e9dcc6; position: relative; }
+  .yemek-foto img { width: 100%; height: 100%; object-fit: cover; }
+  .yemek.tukendi .yemek-foto img { filter: grayscale(.9) brightness(.85); }
+  .tukendi-damga { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(42,26,18,.45); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .yemek.tukendi .tukendi-damga { display: flex; }
+  .yemek-icerik { min-width: 0; display: flex; flex-direction: column; }
+  .yemek-icerik h3 { font-family: var(--sans); font-size: 16.5px; font-weight: 700; margin: 0 0 2px; }
+  .yemek-icerik .aciklama { font-size: 13px; color: var(--kahve-acik); margin: 0 0 8px; line-height: 1.35; }
+  .yemek-alt { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .fiyat { font-weight: 800; font-size: 17px; color: var(--kiremit-koyu); white-space: nowrap; }
+  .fiyat small { font-weight: 600; font-size: 12px; color: var(--kahve-acik); }
+  .porsiyon { display: inline-flex; border: 1px solid #dcc9aa; border-radius: 10px; overflow: hidden; background: #fbf3e6; }
+  .porsiyon button { border: 0; background: transparent; padding: 7px 11px; font-size: 13px; font-weight: 700; color: var(--kahve-acik); cursor: pointer; min-height: 36px; }
+  .porsiyon button.secili { background: var(--kahve); color: #fff; }
+  .ekle { border: 0; background: var(--kiremit); color: #fff; border-radius: 10px; padding: 8px 15px; font-weight: 800; font-size: 14px; cursor: pointer; min-height: 40px; }
+  .ekle:active { background: var(--kiremit-koyu); }
+  .ekle[disabled] { background: #cfc3b2; cursor: not-allowed; }
+  .tukendi-yazi { font-size: 13px; font-weight: 800; color: var(--kirmizi); letter-spacing: .04em; }
+
+  .sepet-cubuk { position: fixed; left: 50%; transform: translateX(-50%); bottom: 14px; width: min(600px, calc(100% - 24px)); z-index: 30; background: var(--kahve); color: #fff; border-radius: 16px; padding: 10px 10px 10px 18px; display: none; align-items: center; justify-content: space-between; gap: 12px; box-shadow: var(--golge-buyuk); }
+  .sepet-cubuk.gorunur { display: flex; }
+  .sepet-cubuk .bilgi { font-size: 14px; }
+  .sepet-cubuk .bilgi b { display: block; font-size: 17px; }
+  .sepet-cubuk button { border: 0; background: #e5a23a; color: #2a1a12; font-weight: 800; border-radius: 12px; padding: 12px 18px; font-size: 15.5px; cursor: pointer; min-height: 48px; }
+
+  .perde { position: fixed; inset: 0; background: rgba(20,12,6,.55); z-index: 40; display: none; }
+  .perde.acik { display: block; }
+  .sayfa { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: min(620px, 100%); max-height: 88vh; background: var(--kagit); border-radius: 22px 22px 0 0; z-index: 41; display: none; flex-direction: column; box-shadow: var(--golge-buyuk); }
+  .sayfa.acik { display: flex; }
+  .sayfa-bas { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 12px; border-bottom: 1px solid #eadcc5; }
+  .sayfa-bas h2 { margin: 0; font-size: 22px; }
+  .kapat { border: 0; background: #efe2cd; width: 40px; height: 40px; border-radius: 50%; font-size: 20px; cursor: pointer; color: var(--kahve); line-height: 1; }
+  .sayfa-icerik { overflow-y: auto; padding: 14px 16px; flex: 1; -webkit-overflow-scrolling: touch; }
+  .sayfa-alt { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid #eadcc5; background: var(--kagit); border-radius: 0 0 0 0; }
+
+  .sepet-satir { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 12px 0; border-bottom: 1px dashed #e2d2b8; }
+  .sepet-satir:last-child { border-bottom: 0; }
+  .sepet-satir .ad { font-weight: 700; font-size: 15.5px; }
+  .sepet-satir .ad small { font-weight: 600; color: var(--kiremit-koyu); margin-left: 6px; font-size: 12.5px; }
+  .sepet-satir .birim { font-size: 12.5px; color: var(--kahve-acik); }
+  .sepet-satir .not-girdi { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+  .not-girdi input { flex: 1; min-width: 0; border: 1px solid #dcc9aa; border-radius: 10px; padding: 9px 11px; font-size: 14px; font-family: inherit; background: #fff; min-height: 42px; }
+  .adet-kutu { display: inline-flex; align-items: center; gap: 2px; border: 1px solid #dcc9aa; border-radius: 10px; background: #fff; }
+  .adet-kutu button { border: 0; background: transparent; width: 38px; height: 40px; font-size: 20px; font-weight: 700; cursor: pointer; color: var(--kahve); }
+  .adet-kutu span { min-width: 24px; text-align: center; font-weight: 800; }
+  .satir-sag { display: flex; align-items: center; gap: 8px; }
+  .satir-toplam { font-weight: 800; min-width: 74px; text-align: right; }
+  .sil { border: 0; background: transparent; color: var(--kirmizi); font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px; text-decoration: underline; }
+  .bos-mesaj { text-align: center; padding: 34px 16px; color: var(--kahve-acik); font-size: 15px; }
+  .genel-not { width: 100%; border: 1px solid #dcc9aa; border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 14.5px; resize: none; min-height: 58px; margin-top: 10px; background: #fff; }
+  .toplam-satir { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .toplam-satir b { font-size: 24px; font-family: var(--serif); color: var(--kiremit-koyu); }
+  .etiket { font-size: 12.5px; font-weight: 700; color: var(--kahve-acik); display: block; margin-bottom: 5px; }
+
+  .sip-kart { background: #fff; border: 1px solid #eadcc5; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .sip-ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .sip-ust b { font-size: 15px; }
+  .durum { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .durum--yeni { background: #fff1d6; color: #8a5a00; }
+  .durum--hazirlaniyor { background: #e3eefb; color: #1f4e7d; }
+  .durum--hazir { background: var(--yesil-acik); color: #1f5c38; }
+  .durum--teslim { background: #ece6dc; color: #6a5a4b; }
+  .sip-kalem { font-size: 14px; padding: 3px 0; display: flex; justify-content: space-between; gap: 10px; }
+  .sip-kalem small { color: var(--kiremit-koyu); font-weight: 700; }
+  .sip-not { font-size: 12.5px; color: var(--kahve-acik); font-style: italic; }
+  .sip-toplam { text-align: right; font-weight: 800; margin-top: 6px; border-top: 1px dashed #e2d2b8; padding-top: 6px; }
+  .hesap-kutu { background: var(--yesil-acik); color: #1f5c38; padding: 11px 14px; border-radius: 12px; font-weight: 700; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+
+  .masa-secici { position: fixed; inset: 0; z-index: 60; background: var(--krem); display: none; align-items: center; justify-content: center; padding: 20px; }
+  .masa-secici.acik { display: flex; }
+  .masa-secici .kutu { background: var(--kagit); border-radius: 18px; padding: 24px; max-width: 420px; width: 100%; box-shadow: var(--golge-buyuk); text-align: center; }
+  .masa-secici select { width: 100%; font-size: 18px; padding: 12px; border-radius: 12px; border: 1px solid #dcc9aa; margin: 14px 0; font-family: inherit; background: #fff; }
+</style>
+</head>
+<body>
+<div class="uygulama">
+  <header class="ust">
+    <div class="ust-satir">
+      <div class="marka">Kazan Başı<small>Esnaf Lokantası · Menü</small></div>
+      <div class="masa-kutu" id="masaKutu"><small>Masa</small><b id="masaNo">–</b></div>
+    </div>
+    <div class="ust-alt">
+      <span class="canli" id="canliDurum">Canlı</span>
+      <button class="siparis-dugme" id="siparislerimDugme" type="button">Siparişlerim <span class="n" id="acikSayi">0</span></button>
+    </div>
+  </header>
+
+  <nav class="kategoriler" id="kategoriler" aria-label="Menü kategorileri"></nav>
+  <main id="menuListe"><div class="yukleniyor">Menü yükleniyor…</div></main>
+</div>
+
+<div class="sepet-cubuk" id="sepetCubuk">
+  <div class="bilgi"><span id="sepetOzet">0 ürün</span><b id="sepetTutar">0,00 ₺</b></div>
+  <button type="button" id="sepetAc">Sepeti Gör</button>
+</div>
+
+<div class="perde" id="perde"></div>
+
+<!-- Sepet -->
+<section class="sayfa" id="sepetSayfa" aria-label="Sepet">
+  <div class="sayfa-bas"><h2>Sepetim</h2><button class="kapat" type="button" data-kapat aria-label="Kapat">×</button></div>
+  <div class="sayfa-icerik" id="sepetIcerik"></div>
+  <div class="sayfa-alt" id="sepetAlt"></div>
+</section>
+
+<!-- Siparişlerim -->
+<section class="sayfa" id="siparisSayfa" aria-label="Siparişlerim">
+  <div class="sayfa-bas"><h2>Siparişlerim</h2><button class="kapat" type="button" data-kapat aria-label="Kapat">×</button></div>
+  <div class="sayfa-icerik" id="siparisIcerik"></div>
+  <div class="sayfa-alt" id="siparisAlt" style="display:none;"></div>
+</section>
+
+<!-- Masa seçici (karekod yoksa) -->
+<div class="masa-secici" id="masaSecici">
+  <div class="kutu">
+    <h2>Masa numarası gerekli</h2>
+    <p style="color:var(--kahve-acik);font-size:14.5px;">Masadaki karekodu okuttuğunuzda masa numarası kendiliğinden gelir. Karekod yoksa aşağıdan seçin:</p>
+    <select id="masaSec" aria-label="Masa numarası"></select>
+    <button class="dugme dugme--kiremit dugme--genis" type="button" id="masaDevam">Menüye Gir</button>
+  </div>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const E = KB.esc;
+
+  const durum = {
+    masa: null,
+    kategoriler: [],
+    urunler: [],
+    urunMap: new Map(),
+    secilenPorsiyon: {},   // urunId -> 'tam' | 'yarim'
+    sepet: [],             // { key, urunId, porsiyon, adet, not }
+    siparisler: [],
+    hesapIstendi: false,
+    canli: false,
+  };
+  let sepetSayac = 0;
+
+  // ---------- Masa numarası karekoddan (?masa=7) ----------
+  const params = new URLSearchParams(location.search);
+  const masaParam = parseInt(params.get('masa'), 10);
+  if (Number.isInteger(masaParam) && masaParam >= 1 && masaParam <= 40) {
+    durum.masa = masaParam;
+    document.getElementById('masaNo').textContent = masaParam;
+  } else {
+    const sec = document.getElementById('masaSec');
+    for (let i = 1; i <= 40; i++) { const o = document.createElement('option'); o.value = i; o.textContent = i + ' numaralı masa'; sec.appendChild(o); }
+    document.getElementById('masaSecici').classList.add('acik');
+    document.getElementById('masaDevam').addEventListener('click', function () {
+      const n = parseInt(sec.value, 10);
+      history.replaceState(null, '', 'menu.html?masa=' + n);
+      durum.masa = n;
+      document.getElementById('masaNo').textContent = n;
+      document.getElementById('masaSecici').classList.remove('acik');
+      siparisleriYukle();
+    });
+  }
+
+  // ---------- Menü çizimi ----------
+  function porsiyonSec(urun) {
+    const s = durum.secilenPorsiyon[urun.id];
+    if (s === 'yarim' && urun.yarimFiyat != null) return 'yarim';
+    return 'tam';
+  }
+
+  function kategoriCiz() {
+    const nav = document.getElementById('kategoriler');
+    nav.innerHTML = durum.kategoriler.map(function (k) {
+      return '<button class="kat-dugme" type="button" data-kat="' + E(k.id) + '">' + E(k.ad) + '</button>';
+    }).join('');
+    nav.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const baslik = document.getElementById('kat-' + b.dataset.kat);
+        if (baslik) baslik.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        nav.querySelectorAll('button').forEach(function (x) { x.classList.toggle('secili', x === b); });
+      });
+    });
+  }
+
+  function menuCiz() {
+    const kok = document.getElementById('menuListe');
+    let html = '';
+    for (const k of durum.kategoriler) {
+      const urunler = durum.urunler.filter(function (u) { return u.kategori === k.id; });
+      if (!urunler.length) continue;
+      html += '<section class="kat-bolum" aria-labelledby="kat-' + E(k.id) + '">' +
+        '<div class="bolum-bas" id="kat-' + E(k.id) + '"><h2>' + E(k.ad) + '</h2><p>' + E(k.aciklama || '') + '</p></div>' +
+        '<div class="liste">';
+      for (const u of urunler) {
+        const p = porsiyonSec(u);
+        const yarimVar = u.yarimFiyat != null;
+        const guncelFiyat = p === 'yarim' && yarimVar ? u.yarimFiyat : u.fiyat;
+        const fiyatAlt = yarimVar ? '<small> · Yarım ' + KB.tl(u.yarimFiyat) + '</small>' : '';
+        html += '<article class="yemek' + (u.mevcut ? '' : ' tukendi') + '" data-urun="' + E(u.id) + '">' +
+          '<div class="yemek-foto"><img src="' + E(u.resim) + '" alt="' + E(u.ad) + '" loading="lazy"><span class="tukendi-damga">Tükendi</span></div>' +
+          '<div class="yemek-icerik">' +
+            '<h3>' + E(u.ad) + '</h3>' +
+            '<p class="aciklama">' + E(u.aciklama || '') + '</p>' +
+            '<div class="yemek-alt">' +
+              '<span class="fiyat" data-fiyat>' + KB.tl(guncelFiyat) + (p === 'tam' ? fiyatAlt : '') + '</span>' +
+              (u.mevcut
+                ? (yarimVar
+                    ? '<span class="porsiyon" role="group" aria-label="Porsiyon">' +
+                        '<button type="button" data-p="tam" class="' + (p === 'tam' ? 'secili' : '') + '">Tam</button>' +
+                        '<button type="button" data-p="yarim" class="' + (p === 'yarim' ? 'secili' : '') + '">Yarım</button>' +
+                      '</span>'
+                    : '') +
+                  '<button class="ekle" type="button" data-ekle>＋ Ekle</button>'
+                : '<span class="tukendi-yazi">Bugün tükendi</span>') +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }
+      html += '</div></section>';
+    }
+    kok.innerHTML = html;
+
+    kok.querySelectorAll('.yemek').forEach(function (kart) {
+      const id = kart.dataset.urun;
+      kart.querySelectorAll('[data-p]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          durum.secilenPorsiyon[id] = b.dataset.p;
+          const u = durum.urunMap.get(id);
+          const p = b.dataset.p;
+          kart.querySelectorAll('[data-p]').forEach(function (x) { x.classList.toggle('secili', x === b); });
+          const fiyatEl = kart.querySelector('[data-fiyat]');
+          const yarimVar = u.yarimFiyat != null;
+          fiyatEl.innerHTML = KB.tl(p === 'yarim' ? u.yarimFiyat : u.fiyat) + (p === 'tam' && yarimVar ? '<small> · Yarım ' + KB.tl(u.yarimFiyat) + '</small>' : '');
+        });
+      });
+      const ekleBtn = kart.querySelector('[data-ekle]');
+      if (ekleBtn) ekleBtn.addEventListener('click', function () { sepeteEkle(id); });
+    });
+  }
+
+  async function menuyuYukle() {
+    const m = await KB.istek('/api/menu');
+    durum.kategoriler = m.kategoriler;
+    durum.urunler = m.urunler;
+    durum.urunMap = new Map(m.urunler.map(function (u) { return [u.id, u]; }));
+    kategoriCiz();
+    menuCiz();
+    sepetiCiz();
+  }
+
+  // ---------- Sepet ----------
+  function sepeteEkle(urunId) {
+    const u = durum.urunMap.get(urunId);
+    if (!u || !u.mevcut) { KB.bildir('Bu yemek tükendi', 'hata'); return; }
+    const p = porsiyonSec(u);
+    const varOlan = durum.sepet.find(function (s) { return s.urunId === urunId && s.porsiyon === p && !s.not; });
+    if (varOlan) varOlan.adet += 1;
+    else durum.sepet.push({ key: 'k' + (++sepetSayac), urunId: urunId, porsiyon: p, adet: 1, not: '' });
+    sepetiCiz();
+    KB.bildir(u.ad + ' sepete eklendi', 'tamam');
+  }
+
+  function sepetTutari() {
+    return durum.sepet.reduce(function (t, s) {
+      const u = durum.urunMap.get(s.urunId);
+      if (!u) return t;
+      const f = s.porsiyon === 'yarim' && u.yarimFiyat != null ? u.yarimFiyat : u.fiyat;
+      return t + f * s.adet;
+    }, 0);
+  }
+
+  function sepetiCiz() {
+    const adet = durum.sepet.reduce(function (t, s) { return t + s.adet; }, 0);
+    const cubuk = document.getElementById('sepetCubuk');
+    cubuk.classList.toggle('gorunur', adet > 0);
+    document.getElementById('sepetOzet').textContent = adet + ' ürün';
+    document.getElementById('sepetTutar').textContent = KB.tl(sepetTutari());
+
+    const ic = document.getElementById('sepetIcerik');
+    const alt = document.getElementById('sepetAlt');
+    if (durum.sepet.length === 0) {
+      ic.innerHTML = '<div class="bos-mesaj">Sepetiniz henüz boş.<br>Menüden yemek seçip “Ekle”ye dokunun.</div>';
+      alt.innerHTML = '';
+      return;
+    }
+    ic.innerHTML = durum.sepet.map(function (s) {
+      const u = durum.urunMap.get(s.urunId) || { ad: s.urunId, fiyat: 0, yarimFiyat: null };
+      const f = s.porsiyon === 'yarim' && u.yarimFiyat != null ? u.yarimFiyat : u.fiyat;
+      const tukendi = u.mevcut === false;
+      return '<div class="sepet-satir" data-key="' + s.key + '">' +
+        '<div><div class="ad">' + E(u.ad) + '<small>' + (s.porsiyon === 'yarim' ? 'Yarım' : 'Tam') + '</small>' + (tukendi ? ' <small style="color:var(--kirmizi)">tükendi</small>' : '') + '</div>' +
+        '<div class="birim">' + KB.tl(f) + ' × ' + s.adet + '</div></div>' +
+        '<div class="satir-sag"><span class="adet-kutu"><button type="button" data-eksi aria-label="Azalt">−</button><span>' + s.adet + '</span><button type="button" data-arti aria-label="Artır">+</button></span>' +
+        '<span class="satir-toplam">' + KB.tl(f * s.adet) + '</span></div>' +
+        '<div class="not-girdi"><input type="text" maxlength="140" placeholder="Not yazın (örn. soğansız, acısız)" value="' + E(s.not) + '" data-not aria-label="' + E(u.ad) + ' için not">' +
+        '<button type="button" class="sil" data-sil>Kaldır</button></div>' +
+      '</div>';
+    }).join('');
+
+    ic.querySelectorAll('.sepet-satir').forEach(function (satir) {
+      const key = satir.dataset.key;
+      const s = durum.sepet.find(function (x) { return x.key === key; });
+      satir.querySelector('[data-eksi]').addEventListener('click', function () {
+        s.adet -= 1; if (s.adet <= 0) durum.sepet = durum.sepet.filter(function (x) { return x !== s; });
+        sepetiCiz();
+      });
+      satir.querySelector('[data-arti]').addEventListener('click', function () { if (s.adet < 20) s.adet += 1; sepetiCiz(); });
+      satir.querySelector('[data-sil]').addEventListener('click', function () { durum.sepet = durum.sepet.filter(function (x) { return x !== s; }); sepetiCiz(); });
+      satir.querySelector('[data-not]').addEventListener('input', function (ev) { s.not = ev.target.value.slice(0, 140); });
+    });
+
+    const nota = document.getElementById('genelNot');
+    const genelNotDeger = nota ? nota.value : '';
+    alt.innerHTML = '<label class="etiket" for="genelNot">Sipariş notu (isteğe bağlı)</label>' +
+      '<textarea class="genel-not" id="genelNot" maxlength="200" placeholder="Masa için genel not: örn. yemekler birlikte gelsin">' + E(genelNotDeger) + '</textarea>' +
+      '<div class="toplam-satir" style="margin-top:12px;"><span>Toplam</span><b>' + KB.tl(sepetTutari()) + '</b></div>' +
+      '<button class="dugme dugme--kiremit dugme--genis" type="button" id="gonder">Siparişi Gönder</button>';
+    document.getElementById('gonder').addEventListener('click', siparisGonder);
+  }
+
+  let gonderiliyor = false;
+  async function siparisGonder() {
+    if (gonderiliyor) return;
+    if (durum.sepet.length === 0) return;
+    if (!durum.masa) { KB.bildir('Masa numarası yok', 'hata'); return; }
+    gonderiliyor = true;
+    const btn = document.getElementById('gonder');
+    if (btn) { btn.disabled = true; btn.textContent = 'Gönderiliyor…'; }
+    try {
+      const genelNot = (document.getElementById('genelNot') || {}).value || '';
+      const govde = {
+        masa: durum.masa,
+        not: genelNot.trim(),
+        kalemler: durum.sepet.map(function (s) { return { urunId: s.urunId, porsiyon: s.porsiyon, adet: s.adet, not: (s.not || '').trim() }; }),
+      };
+      const sip = await KB.istek('/api/siparisler', { yontem: 'POST', govde: govde });
+      durum.sepet = [];
+      sepetiCiz();
+      sayfayiKapat();
+      KB.bildir('Siparişiniz mutfağa iletildi (' + sip.kod + ')', 'tamam');
+      await siparisleriYukle();
+      siparisSayfasiniAc();
+    } catch (e) {
+      KB.bildir(e.message, 'hata');
+      sepetiCiz();
+    } finally {
+      gonderiliyor = false;
+    }
+  }
+
+  // ---------- Siparişlerim ----------
+  const DURUM_ADI = { yeni: 'Mutfakta sırada', hazirlaniyor: 'Hazırlanıyor', hazir: 'Hazır — garson getiriyor', teslim: 'Masaya geldi' };
+
+  async function siparisleriYukle() {
+    if (!durum.masa) return;
+    try {
+      const d = await KB.istek('/api/masalar/' + durum.masa);
+      durum.siparisler = d.siparisler || [];
+      durum.hesapIstendi = !!d.hesapIstendi;
+      siparisleriCiz();
+    } catch (e) { /* sessiz: bir sonraki olayda yeniden denenir */ }
+  }
+
+  function siparisleriCiz() {
+    document.getElementById('acikSayi').textContent = durum.siparisler.length;
+    const ic = document.getElementById('siparisIcerik');
+    const alt = document.getElementById('siparisAlt');
+    if (durum.siparisler.length === 0) {
+      ic.innerHTML = '<div class="bos-mesaj">Bu masada açık sipariş yok.<br>Menüden sipariş verdiğinizde burada durumunu görürsünüz.</div>';
+      alt.style.display = 'none';
+      return;
+    }
+    const toplam = durum.siparisler.reduce(function (t, s) { return t + s.toplam; }, 0);
+    ic.innerHTML = durum.siparisler.slice().reverse().map(function (s) {
+      return '<div class="sip-kart">' +
+        '<div class="sip-ust"><b>Sipariş ' + E(s.kod) + '</b><span class="durum durum--' + E(s.durum) + '">' + E(DURUM_ADI[s.durum] || s.durum) + '</span></div>' +
+        s.kalemler.map(function (k) {
+          return '<div class="sip-kalem"><span>' + E(k.ad) + ' <small>' + (k.porsiyon === 'yarim' ? 'Yarım' : 'Tam') + ' × ' + k.adet + '</small>' + (k.not ? '<div class="sip-not">Not: ' + E(k.not) + '</div>' : '') + '</span><span>' + KB.tl(k.birimFiyat * k.adet) + '</span></div>';
+        }).join('') +
+        (s.not ? '<div class="sip-not">Masa notu: ' + E(s.not) + '</div>' : '') +
+        '<div class="sip-toplam">' + KB.tl(s.toplam) + '</div>' +
+      '</div>';
+    }).join('');
+
+    alt.style.display = 'block';
+    alt.innerHTML = '<div class="toplam-satir"><span>Açık hesap</span><b>' + KB.tl(toplam) + '</b></div>' +
+      (durum.hesapIstendi
+        ? '<div class="hesap-kutu">✓ Hesap istendi, garson masanıza geliyor.</div>'
+        : '<button class="dugme dugme--cizgi dugme--genis" type="button" id="hesapIste">Hesap İste</button>');
+    const hb = document.getElementById('hesapIste');
+    if (hb) hb.addEventListener('click', async function () {
+      hb.disabled = true;
+      try {
+        await KB.istek('/api/masalar/' + durum.masa + '/hesap-iste', { yontem: 'POST', govde: {} });
+        KB.bildir('Hesap istendi, garson geliyor', 'tamam');
+        await siparisleriYukle();
+      } catch (e) { KB.bildir(e.message, 'hata'); hb.disabled = false; }
+    });
+  }
+
+  // ---------- Sayfa (drawer) aç/kapat ----------
+  const perde = document.getElementById('perde');
+  const sepetSayfa = document.getElementById('sepetSayfa');
+  const siparisSayfa = document.getElementById('siparisSayfa');
+  function sayfaAc(el) {
+    sepetSayfa.classList.remove('acik'); siparisSayfa.classList.remove('acik');
+    perde.classList.add('acik'); el.classList.add('acik');
+  }
+  function sayfayiKapat() { perde.classList.remove('acik'); sepetSayfa.classList.remove('acik'); siparisSayfa.classList.remove('acik'); }
+  function siparisSayfasiniAc() { siparisleriCiz(); sayfaAc(siparisSayfa); }
+  perde.addEventListener('click', sayfayiKapat);
+  document.querySelectorAll('[data-kapat]').forEach(function (b) { b.addEventListener('click', sayfayiKapat); });
+  document.getElementById('sepetAc').addEventListener('click', function () { sepetiCiz(); sayfaAc(sepetSayfa); });
+  document.getElementById('siparislerimDugme').addEventListener('click', function () { siparisSayfasiniAc(); });
+
+  // ---------- Canlı yayın ----------
+  function canliDurumGuncelle() {
+    const el = document.getElementById('canliDurum');
+    el.textContent = durum.canli ? 'Canlı' : 'Bağlantı bekleniyor…';
+    el.classList.toggle('kopuk', !durum.canli);
+  }
+  KB.canliBaglan(function (olay) {
+    if (olay.tur === 'baglanti') { durum.canli = true; canliDurumGuncelle(); menuyuYukle().catch(function () {}); siparisleriYukle(); return; }
+    durum.canli = true; canliDurumGuncelle();
+    if (olay.tur === 'menu') {
+      menuyuYukle().then(function () {
+        // sepetteki tükenen ürünler için uyarı
+        const tukenen = durum.sepet.filter(function (s) { const u = durum.urunMap.get(s.urunId); return u && !u.mevcut; });
+        if (tukenen.length) KB.bildir(tukenen[0].ad + ' tükendi — sepetten kaldırın', 'hata');
+      }).catch(function () {});
+      if (sepetSayfa.classList.contains('acik')) sepetiCiz();
+    }
+    if (olay.tur === 'siparis' || olay.tur === 'masa' || olay.tur === 'odeme') siparisleriYukle();
+  });
+  setTimeout(function () { if (!durum.canli) canliDurumGuncelle(); }, 1500);
+
+  // ---------- Başlat ----------
+  canliDurumGuncelle();
+  menuyuYukle().catch(function (e) { document.getElementById('menuListe').innerHTML = '<div class="yukleniyor">Menü yüklenemedi: ' + E(e.message) + '</div>'; });
+  siparisleriYukle();
+})();
+</script>
+</body>
+</html>

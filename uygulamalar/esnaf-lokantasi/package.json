@@ -1,0 +1,14 @@
+{
+  "name": "kazan-basi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kazan Başı esnaf lokantası: müşteri menüsü, mutfak ekranı, garson tableti ve patron paneli tek sunucuda",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/api.test.js test/client.test.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

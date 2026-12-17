@@ -1,14 +1,14 @@
 <!-- Bu dosya scripts/README.sablon.md şablonundan Market listesiyle (scripts/market-esitle.mjs) üretilir; elle değiştirme, şablonu değiştir. -->
 <div align="center">
 
-<img src="gorseller/banner.png" alt="Numex Market — 125 açık kaynak uygulama" width="100%">
+<img src="gorseller/banner.png" alt="Numex Market — 126 açık kaynak uygulama" width="100%">
 
 # 🛍️ Numex Market
 
-### Numex'in kendi yazdığı 125 uygulama — hepsi ücretsiz ve açık kaynak.
+### Numex'in kendi yazdığı 126 uygulama — hepsi ücretsiz ve açık kaynak.
 
 [![Web](https://img.shields.io/badge/market.numexai.com.tr-00C9A7?style=for-the-badge)](https://market.numexai.com.tr)
-[![Uygulama](https://img.shields.io/badge/125-uygulama-0A1628?style=for-the-badge)](https://market.numexai.com.tr)
+[![Uygulama](https://img.shields.io/badge/126-uygulama-0A1628?style=for-the-badge)](https://market.numexai.com.tr)
 [![Dene](https://img.shields.io/badge/canlı_dene-dene.numexai.com.tr-0A1628?style=for-the-badge)](https://dene.numexai.com.tr/cyberbeats/)
 
 </div>
@@ -21,7 +21,7 @@
 > **Numex AI'nın sıfırdan kodladığı uygulamalar — hepsi ücretsiz ve açık kaynak.**
 > İster çalışan halini indir, ister kodunu incele, ister kendine göre değiştir.
 
-| **125** | **8** | **₺0** |
+| **126** | **8** | **₺0** |
 |:---:|:---:|:---:|
 | Uygulama | Kategori | Her zaman ücretsiz |
 
@@ -46,7 +46,7 @@ Bu yüzden Market aynı zamanda Numex'in ne üretebildiğinin **canlı kanıtıd
 | 🤖 **Yapay Zekâ** | 4 | Sinir Ağı Çekirdeği, Sinir Ağı Laboratuvarı, Sinir Akışı ve 1 uygulama daha |
 | 🛠️ **Araçlar** | 31 | Aidat Takip, Canlı Döviz, Depo Yönetim Sistemi ve 28 uygulama daha |
 | ⚡ **Üretkenlik** | 18 | Anadolu Atölyesi, Markdown Not Defteri, Nexus Komuta Merkezi ve 15 uygulama daha |
-| 🖥️ **Web / OS** | 15 | Ada Lune, Atelier, Aura ve 12 uygulama daha |
+| 🖥️ **Web / OS** | 16 | Ada Lune, Atelier, Aura ve 13 uygulama daha |
 | 🎓 **Eğitim** | 3 | İnsan Vücudu, Numex Devre, Optik Laboratuvar |
 | 📦 **Diğer** | 14 | Cam Kanat, Foto, Işık Atölyesi ve 11 uygulama daha |
 
@@ -180,7 +180,7 @@ Bu yüzden Market aynı zamanda Numex'in ne üretebildiğinin **canlı kanıtıd
 
 </details>
 
-<details><summary>🖥️ <b>Web / OS</b> (15)</summary>
+<details><summary>🖥️ <b>Web / OS</b> (16)</summary>
 
 | Uygulama | Ne yapar |
 |---|---|
@@ -188,6 +188,7 @@ Bu yüzden Market aynı zamanda Numex'in ne üretebildiğinin **canlı kanıtıd
 | [**Atelier — E-Ticaret Sitesi**](https://market.numexai.com.tr/market/app/eticaret) · [kod](uygulamalar/eticaret/) | Ev dekorasyonu, aydınlatma ve seramik satan premium bir e-ticaret vitrini: kategoriler, sepet ve yönetim paneli; kurulum gerektirmez. |
 | [**Aura — Tarayıcı Masaüstü**](https://market.numexai.com.tr/market/app/aura-os) · [kod](uygulamalar/aura-os/) | Tarayıcıda çalışan tam teşekküllü web işletim sistemi — pencere yöneticisi, dosya sistemi ve gömülü uygulamalar. |
 | [**Demo E-Ticaret Mağazası**](https://market.numexai.com.tr/market/app/eticaret-sitesi) · [kod](uygulamalar/eticaret-sitesi/) | Aydınlatma, seramik, tekstil ve yaşam objeleri satan, tam çalışan demo e-ticaret mağazası; sunucu ve veritabanı gerektirmez. |
+| [**esnaf lokantası**](https://market.numexai.com.tr/market/app/esnaf-lokantasi) · [kod](uygulamalar/esnaf-lokantasi/) | Kazan Başı esnaf lokantası: müşteri menüsü, mutfak ekranı, garson tableti ve patron paneli tek sunucuda |
 | [**Kütüphane Tanıtım Sitesi — 3D Gezintili**](https://market.numexai.com.tr/market/app/kutuphane-sitesi) · [kod](uygulamalar/kutuphane-sitesi/) | Halk kütüphanesi için tek sayfa tanıtım sitesi: gece cephe görseliyle açılış, hakkımızda, koleksiyonlar, hizmetler, çalışma saatleri ve etkinlikler. Görseller gerçek zamanlı 3D sahneden alındı; "3D Gezintiyi Başlat" düğmesi binayı tarayıcıda gezdirir. Ad, adres ve iletişim bilgileri örnektir. |
 | [**MIRA Studio**](https://market.numexai.com.tr/market/app/e-ticaret-sitesi) · [kod](uygulamalar/e-ticaret-sitesi/) | MIRA Studio — premium mobilya, aydınlatma ve tasarım objeleri için tam çalışan e-ticaret platformu (Node.js + node:sqlite, sıfır bağımlılık). |
 | [**Mimarlık Ofisi Sitesi — Teknik Çizim ve 3D Villa**](https://market.numexai.com.tr/market/app/mimarlik-ofisi-3d) · [kod](uygulamalar/mimarlik-ofisi-3d/) | Mimarlık ofisi için çok sayfalı tanıtım sitesi: projeler, AutoCAD estetiğinde teknik çizimler (plan, kesit, tesisat şemaları), hizmetler, çalışma süreci, hakkımızda ve iletişim. "3D Keşif" sayfasında modern villa tarayıcıda gezilir: çatıyı ve katları gizle/göster, gece/gündüz, malzeme değiştir. Projeler ve iletişim bilgileri temsilîdir. |
@@ -249,7 +250,7 @@ Market uygulamaları **dene.numexai.com.tr** üzerinde kurulum gerektirmeden can
 | 🔊 **Ses motoru** | Tüm sesler **saf Web Audio API** ile sentezlenir — tek bir ses dosyası yok |
 | 🎨 **Tasarım** | Neon siberpunk arayüz, durum göstergesi (● ÇALIYOR) |
 
-Bir cümlelik istekten çalışan, test edilmiş ve yayınlanmış bir uygulamaya: Market'teki 125
+Bir cümlelik istekten çalışan, test edilmiş ve yayınlanmış bir uygulamaya: Market'teki 126
 uygulamanın her biri bu hattan geçti.
 
 ## Nasıl kullanılır?
@@ -270,7 +271,7 @@ Uygulama kodları **[MIT lisanslı](uygulamalar/LICENSE)** — kullan, değişti
 ```mermaid
 flowchart LR
   CORE[🧠 Core — Beyin<br/>otonom üretim] --> FORGE[(🏗️ Forge<br/>kaynak kod)]
-  FORGE --> MARKET[🛍️ Market<br/>125 uygulama]
+  FORGE --> MARKET[🛍️ Market<br/>126 uygulama]
   MARKET -->|indir| USER[👤 Kullanıcı]
   MARKET -->|çatalla| HUB[📦 Hub]
   HUB -->|düzenle| CODEX[🧩 Codex]

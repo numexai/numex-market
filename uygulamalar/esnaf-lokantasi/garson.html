@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kazan Başı — Garson Tableti</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  body { background: #efe4d1; }
+  .tepe { position: sticky; top: 0; z-index: 20; background: linear-gradient(180deg, #2a1a12, #3a2519); color: #fff4e2; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .tepe h1 { margin: 0; font-size: 24px; color: #ffd998; }
+  .tepe h1 small { display: block; font-family: var(--sans); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #d9b98a; font-weight: 700; margin-top: 2px; }
+  .ozetler { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .ozet { background: rgba(255,255,255,.1); border-radius: 12px; padding: 6px 12px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 7px; }
+  .ozet i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .canli-nokta { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #d9c6ad; }
+  .canli-nokta::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #58c77a; }
+  .canli-nokta.kopuk::before { background: #d9534f; }
+
+  .icerik { padding: 16px 18px 40px; max-width: 1400px; margin: 0 auto; }
+  .hazir-serit { display: none; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; background: var(--yesil-acik); border: 1px solid #b9dcc5; border-radius: 14px; padding: 10px 14px; }
+  .hazir-serit.gorunur { display: flex; }
+  .hazir-serit b { color: #1f5c38; font-size: 14.5px; }
+  .hazir-cip { border: 0; background: var(--yesil); color: #fff; border-radius: 999px; padding: 8px 14px; font-weight: 800; font-size: 14px; cursor: pointer; min-height: 40px; }
+  .hazir-cip small { opacity: .9; font-weight: 700; margin-left: 4px; }
+
+  .lejant { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; font-size: 13px; color: var(--kahve-acik); }
+  .lejant span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .lejant i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; border: 1px solid rgba(42,26,18,.15); }
+
+  .plan { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 1100px) { .plan { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  @media (max-width: 820px) { .plan { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .plan { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; } }
+
+  .masa { position: relative; border-radius: 14px; padding: 10px 8px 9px; min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; border: 2px solid transparent; font-family: inherit; text-align: center; transition: transform .08s, box-shadow .15s; box-shadow: var(--golge); }
+  .masa:active { transform: scale(.97); }
+  .masa .no { font-family: var(--serif); font-size: 30px; font-weight: 700; line-height: 1; }
+  .masa .no small { display: block; font-family: var(--sans); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .75; margin-bottom: 1px; }
+  .masa .etiket { font-size: 12px; font-weight: 800; letter-spacing: .02em; }
+  .masa .tutar { font-size: 12.5px; font-weight: 700; opacity: .9; font-variant-numeric: tabular-nums; }
+  .masa .isaret { position: absolute; top: 6px; right: 6px; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.9); color: #1f5c38; }
+  .masa--bos { background: #f8f1e4; color: #9a8672; border-color: #dccdb6; border-style: dashed; box-shadow: none; }
+  .masa--bos .no { font-size: 26px; }
+  .masa--dolu { background: var(--kiremit); color: #fff; }
+  .masa--hazir { background: var(--yesil); color: #fff; animation: yesilNabiz 1.8s infinite; }
+  .masa--hesap { background: #e5a23a; color: #2a1a12; }
+  .masa.secili { border-color: #2a1a12; box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--kahve); }
+  @keyframes yesilNabiz { 0%,100% { box-shadow: 0 0 0 0 rgba(47,125,79,.55); } 50% { box-shadow: 0 0 0 8px rgba(47,125,79,0); } }
+
+  /* Yan panel */
+  .perde { position: fixed; inset: 0; background: rgba(20,12,6,.5); z-index: 40; display: none; }
+  .perde.acik { display: block; }
+  .panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); background: var(--kagit); z-index: 41; transform: translateX(102%); transition: transform .22s ease; display: flex; flex-direction: column; box-shadow: -10px 0 40px rgba(42,26,18,.25); }
+  .panel.acik { transform: translateX(0); }
+  .panel-bas { padding: 16px 18px 12px; background: #2a1a12; color: #fff4e2; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .panel-bas h2 { margin: 0; font-size: 24px; color: #ffd998; }
+  .panel-bas h2 small { display: block; font-family: var(--sans); font-size: 12px; color: #e0c9a6; font-weight: 600; letter-spacing: .04em; }
+  .panel-bas .kapat { background: rgba(255,255,255,.14); color: #fff; }
+  .panel-icerik { flex: 1; overflow-y: auto; padding: 14px 16px 20px; -webkit-overflow-scrolling: touch; }
+
+  .sip-kart { background: #fff; border: 1px solid #eadcc5; border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+  .sip-ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .sip-ust b { font-size: 15px; }
+  .durum { font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .durum--yeni { background: #fff1d6; color: #8a5a00; }
+  .durum--hazirlaniyor { background: #e3eefb; color: #1f4e7d; }
+  .durum--hazir { background: var(--yesil-acik); color: #1f5c38; }
+  .durum--teslim { background: #ece6dc; color: #6a5a4b; }
+  .sip-kalem { font-size: 14.5px; padding: 3px 0; display: flex; justify-content: space-between; gap: 10px; }
+  .sip-kalem small { color: var(--kiremit-koyu); font-weight: 700; }
+  .sip-not { font-size: 12.5px; color: var(--kahve-acik); font-style: italic; }
+  .sip-alt { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2d2b8; gap: 8px; }
+  .sip-alt b { font-size: 16px; }
+  .bos-mesaj { text-align: center; padding: 26px 12px; color: var(--kahve-acik); font-size: 14.5px; background: #fbf3e6; border-radius: 14px; border: 1px dashed #dcc9aa; }
+
+  .hesap-kutu { margin-top: 16px; background: #fff; border: 2px solid var(--kahve); border-radius: 16px; padding: 14px 16px 16px; }
+  .hesap-kutu h3 { font-size: 20px; margin: 0 0 4px; }
+  .hesap-toplam { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0 12px; border-bottom: 1px dashed #e2d2b8; margin-bottom: 12px; }
+  .hesap-toplam b { font-family: var(--serif); font-size: 30px; color: var(--kiremit-koyu); }
+  .sekme { display: flex; gap: 6px; margin-bottom: 12px; background: #f0e6d4; padding: 4px; border-radius: 12px; }
+  .sekme button { flex: 1; border: 0; background: transparent; padding: 10px 6px; border-radius: 9px; font-weight: 800; font-size: 13.5px; cursor: pointer; color: var(--kahve-acik); min-height: 44px; }
+  .sekme button.secili { background: var(--kahve); color: #fff; }
+  .yontem-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .yontem-sec button { border: 1.5px solid #dcc9aa; background: #fff; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 15px; cursor: pointer; min-height: 50px; color: var(--kahve); }
+  .yontem-sec button.secili { background: var(--kahve); border-color: var(--kahve); color: #fff; }
+  .parca-sec { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .parca-sec button { border: 1.5px solid #dcc9aa; background: #fff; border-radius: 12px; min-width: 52px; padding: 10px 12px; font-weight: 800; font-size: 16px; cursor: pointer; min-height: 46px; color: var(--kahve); }
+  .parca-sec button.secili { background: var(--kiremit); border-color: var(--kiremit); color: #fff; }
+  .parca-satir { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #e2d2b8; }
+  .parca-satir:last-child { border-bottom: 0; }
+  .parca-satir .no { width: 26px; height: 26px; border-radius: 50%; background: var(--kagit-koyu); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex: 0 0 auto; }
+  .parca-satir .tutar-girdi { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; }
+  .parca-satir input { width: 100%; min-width: 0; border: 1px solid #dcc9aa; border-radius: 10px; padding: 10px 10px; font-size: 16px; font-weight: 700; font-family: inherit; min-height: 46px; background: #fff; }
+  .parca-satir .yontem { display: inline-flex; border: 1px solid #dcc9aa; border-radius: 10px; overflow: hidden; flex: 0 0 auto; }
+  .parca-satir .yontem button { border: 0; background: #fff; padding: 10px 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; min-height: 46px; color: var(--kahve-acik); }
+  .parca-satir .yontem button.secili { background: var(--kahve); color: #fff; }
+  .parca-satir .sil-x { border: 0; background: transparent; color: var(--kirmizi); font-size: 20px; cursor: pointer; width: 36px; height: 44px; }
+  .bolme-ozet { font-size: 13.5px; margin: 8px 0 12px; padding: 9px 12px; border-radius: 10px; background: #fbf3e6; color: var(--kahve-acik); font-weight: 600; }
+  .bolme-ozet.tamam { background: var(--yesil-acik); color: #1f5c38; }
+  .bolme-ozet.eksik { background: var(--kirmizi-acik); color: #8f1d1d; }
+
+  .bildirim { z-index: 60; }
+  @media (max-width: 520px) {
+    .tepe { padding: 10px 12px; }
+    .tepe h1 { font-size: 20px; }
+    .icerik { padding: 12px 10px 30px; }
+  }
+</style>
+</head>
+<body>
+<header class="tepe">
+  <h1>Garson Tableti<small>Kazan Başı · Masa planı</small></h1>
+  <div class="ozetler">
+    <span class="ozet"><i style="background:#f8f1e4;border:1px solid #dccdb6"></i>Boş <span id="ozetBos">–</span></span>
+    <span class="ozet"><i style="background:#b8441f"></i>Dolu <span id="ozetDolu">–</span></span>
+    <span class="ozet"><i style="background:#2f7d4f"></i>Hazır <span id="ozetHazir">–</span></span>
+    <span class="ozet"><i style="background:#e5a23a"></i>Hesap <span id="ozetHesap">–</span></span>
+    <span class="canli-nokta" id="canli">Canlı</span>
+  </div>
+</header>
+
+<main class="icerik">
+  <div class="hazir-serit" id="hazirSerit"></div>
+  <div class="lejant">
+    <span><i style="background:#f8f1e4;border-style:dashed"></i>Boş</span>
+    <span><i style="background:#b8441f"></i>Dolu (hesap açık)</span>
+    <span><i style="background:#2f7d4f"></i>Hazır yemek bekliyor</span>
+    <span><i style="background:#e5a23a"></i>Hesap istedi</span>
+  </div>
+  <div class="plan" id="plan"><div class="yukleniyor">Masalar yükleniyor…</div></div>
+</main>
+
+<div class="perde" id="perde"></div>
+<aside class="panel" id="panel" aria-label="Masa detayı">
+  <div class="panel-bas">
+    <h2 id="panelBaslik">Masa</h2>
+    <button class="kapat" type="button" id="panelKapat" aria-label="Kapat" style="border:0;width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer;">×</button>
+  </div>
+  <div class="panel-icerik" id="panelIcerik"></div>
+</aside>
+
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const E = KB.esc;
+  const DURUM_ADI = { yeni: 'Mutfakta sırada', hazirlaniyor: 'Hazırlanıyor', hazir: 'Hazır — garson bekliyor', teslim: 'Masaya geldi' };
+  const ETIKET = { bos: 'Boş', dolu: 'Dolu', hazir: 'Hazır bekliyor', hesap: 'Hesap istedi' };
+
+  let masalar = [];
+  let seciliMasa = null;
+  let detay = null;
+  // Bölerek ödeme durumu (panel açıkken korunur)
+  let bolme = { mod: 'tek', yontem: 'nakit', parca: 2, parcaYontemleri: [], ozel: [{ tutar: '', yontem: 'nakit' }, { tutar: '', yontem: 'nakit' }], hata: '' };
+
+  function bolmeSifirla() {
+    bolme = { mod: 'tek', yontem: 'nakit', parca: 2, parcaYontemleri: [], ozel: [{ tutar: '', yontem: 'nakit' }, { tutar: '', yontem: 'nakit' }], hata: '' };
+  }
+
+  // ---------- Plan ----------
+  function masaDurumSinifi(m) {
+    if (m.durum === 'hesap') return 'hesap';
+    if (m.hazirAdet > 0) return 'hazir';
+    if (m.durum === 'dolu') return 'dolu';
+    return 'bos';
+  }
+
+  function planCiz() {
+    const plan = document.getElementById('plan');
+    plan.innerHTML = masalar.map(function (m) {
+      const s = masaDurumSinifi(m);
+      let altSatir = '';
+      if (m.durum === 'bos') altSatir = '<span class="etiket">Boş</span>';
+      else if (s === 'hazir') altSatir = '<span class="etiket">Hazır yemek</span><span class="tutar">' + KB.tl(m.hesap) + '</span>';
+      else if (s === 'hesap') altSatir = '<span class="etiket">Hesap istedi</span><span class="tutar">' + KB.tl(m.hesap) + '</span>';
+      else altSatir = '<span class="etiket">Dolu</span><span class="tutar">' + KB.tl(m.hesap) + '</span>';
+      const isaret = s !== 'bos' && m.hazirAdet > 0 ? '<span class="isaret">' + (s === 'hesap' ? '🍽 ' : '') + m.hazirAdet + ' hazır</span>' : '';
+      return '<button class="masa masa--' + s + (seciliMasa === m.no ? ' secili' : '') + '" type="button" data-masa="' + m.no + '" aria-label="Masa ' + m.no + ' — ' + ETIKET[s] + '">' +
+        isaret +
+        '<span class="no"><small>Masa</small>' + m.no + '</span>' + altSatir +
+      '</button>';
+    }).join('');
+
+    const say = { bos: 0, dolu: 0, hazir: 0, hesap: 0 };
+    masalar.forEach(function (m) { say[masaDurumSinifi(m)] += 1; });
+    document.getElementById('ozetBos').textContent = say.bos;
+    document.getElementById('ozetDolu').textContent = say.dolu;
+    document.getElementById('ozetHazir').textContent = say.hazir;
+    document.getElementById('ozetHesap').textContent = say.hesap;
+
+    const hazirlar = masalar.filter(function (m) { return m.hazirAdet > 0; });
+    const serit = document.getElementById('hazirSerit');
+    serit.classList.toggle('gorunur', hazirlar.length > 0);
+    serit.innerHTML = hazirlar.length
+      ? '<b>Hazır yemekler:</b>' + hazirlar.map(function (m) { return '<button class="hazir-cip" type="button" data-masa="' + m.no + '">Masa ' + m.no + '<small>· ' + m.hazirAdet + ' tabak</small></button>'; }).join('')
+      : '';
+  }
+
+  async function masalariYukle() {
+    try {
+      const d = await KB.istek('/api/masalar');
+      masalar = d.masalar;
+      planCiz();
+      canliGuncelle(true);
+    } catch (e) { canliGuncelle(false); }
+  }
+
+  async function detayYukle() {
+    if (seciliMasa == null) return;
+    try {
+      const d = await KB.istek('/api/masalar/' + seciliMasa);
+      // hesap toplamı değiştiyse özel tutarları sıfırla
+      if (detay && detay.hesap && Math.abs(detay.hesap.toplam - d.hesap.toplam) > 0.001) {
+        bolme.ozel = [{ tutar: '', yontem: 'nakit' }, { tutar: '', yontem: 'nakit' }];
+      }
+      detay = d;
+      panelCiz();
+    } catch (e) { KB.bildir(e.message, 'hata'); }
+  }
+
+  // ---------- Panel ----------
+  function panelAc(no) {
+    seciliMasa = no;
+    detay = null;
+    bolmeSifirla();
+    planCiz();
+    document.getElementById('perde').classList.add('acik');
+    document.getElementById('panel').classList.add('acik');
+    document.getElementById('panelBaslik').innerHTML = 'Masa ' + no + '<small>Yükleniyor…</small>';
+    document.getElementById('panelIcerik').innerHTML = '<div class="yukleniyor">Yükleniyor…</div>';
+    detayYukle();
+  }
+  function panelKapat() {
+    seciliMasa = null;
+    detay = null;
+    document.getElementById('perde').classList.remove('acik');
+    document.getElementById('panel').classList.remove('acik');
+    planCiz();
+  }
+
+  function panelCiz() {
+    if (!detay) return;
+    const d = detay;
+    const durumSinif = d.durum === 'hesap' ? 'hesap' : (d.hazirAdet > 0 ? 'hazir' : (d.durum === 'dolu' ? 'dolu' : 'bos'));
+    document.getElementById('panelBaslik').innerHTML = 'Masa ' + E(d.no) + ' <small>' + ETIKET[durumSinif] + (d.durum !== 'bos' ? ' · ' + d.siparisSayisi + ' sipariş' : '') + '</small>';
+
+    let html = '';
+    if (d.siparisler.length === 0) {
+      html += '<div class="bos-mesaj">Bu masa boş. Müşteri karekodu okutup sipariş verdiğinde burada görünür.</div>';
+    } else {
+      html += d.siparisler.slice().sort(function (a, b) { return a.olusturma < b.olusturma ? 1 : -1; }).map(function (s) {
+        const dk = KB.gecenDakika(s.olusturma);
+        const gecti = dk >= 15 && s.durum !== 'teslim' && s.durum !== 'hazir';
+        return '<div class="sip-kart" data-sip="' + E(s.id) + '">' +
+          '<div class="sip-ust"><b>Sipariş #' + E(s.kod) + ' · ' + KB.saatYazi(s.olusturma) + ' (' + KB.sureYazi(dk) + ')</b><span class="durum durum--' + E(s.durum) + '">' + E(DURUM_ADI[s.durum] || s.durum) + '</span></div>' +
+          s.kalemler.map(function (k) {
+            return '<div class="sip-kalem"><span>' + E(k.ad) + ' <small>' + (k.porsiyon === 'yarim' ? 'Yarım' : 'Tam') + ' × ' + k.adet + '</small>' + (k.not ? '<div class="sip-not">Not: ' + E(k.not) + '</div>' : '') + '</span><span>' + KB.tl(k.birimFiyat * k.adet) + '</span></div>';
+          }).join('') +
+          (s.not ? '<div class="sip-not">Masa notu: ' + E(s.not) + '</div>' : '') +
+          '<div class="sip-alt"><b>' + KB.tl(s.toplam) + '</b>' +
+            (s.durum === 'hazir' ? '<button class="dugme dugme--yesil dugme--kucuk" type="button" data-teslim="' + E(s.id) + '">Teslim Ettim</button>' : '') +
+            (gecti ? '<span style="font-size:12.5px;color:var(--kirmizi);font-weight:700;">15 dk geçti</span>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    if (d.durum !== 'bos') {
+      // hesap istendi düğmesi
+      html += '<div style="margin:14px 0 4px;">' +
+        (d.hesapIstendi
+          ? '<button class="dugme dugme--genis" type="button" id="hesapIptal">Hesap istendi işaretini kaldır</button>'
+          : '<button class="dugme dugme--cizgi dugme--genis" type="button" id="hesapIste">Hesap istedi olarak işaretle</button>') +
+        '</div>';
+
+      html += '<div class="hesap-kutu">' +
+        '<h3>Hesabı Kapat</h3>' +
+        '<div class="hesap-toplam"><span>Açık hesap (' + d.siparisSayisi + ' sipariş)</span><b>' + KB.tl(d.hesap.toplam) + '</b></div>' +
+        '<div class="sekme" role="tablist">' +
+          '<button type="button" data-mod="tek" class="' + (bolme.mod === 'tek' ? 'secili' : '') + '">Tek ödeme</button>' +
+          '<button type="button" data-mod="esit" class="' + (bolme.mod === 'esit' ? 'secili' : '') + '">Eşit böl</button>' +
+          '<button type="button" data-mod="ozel" class="' + (bolme.mod === 'ozel' ? 'secili' : '') + '">Tutar gir</button>' +
+        '</div>' +
+        '<div id="bolmeAlan"></div>' +
+        '<div class="bolme-ozet" id="bolmeOzet"></div>' +
+        '<button class="dugme dugme--yesil dugme--genis" type="button" id="tahsilEt" style="min-height:54px;font-size:17px;">Tahsil Et ve Masayı Kapat</button>' +
+      '</div>';
+    }
+
+    document.getElementById('panelIcerik').innerHTML = html;
+    bolmeAlanCiz();
+  }
+
+  function esitTutarlar(toplam, parca) {
+    const kurus = Math.round(toplam * 100);
+    const taban = Math.floor(kurus / parca);
+    let kalan = kurus - taban * parca;
+    const liste = [];
+    for (let i = 0; i < parca; i++) {
+      let k = taban; if (kalan > 0) { k += 1; kalan -= 1; }
+      liste.push(k / 100);
+    }
+    return liste;
+  }
+
+  function bolmeAlanCiz() {
+    const alan = document.getElementById('bolmeAlan');
+    const ozet = document.getElementById('bolmeOzet');
+    const btn = document.getElementById('tahsilEt');
+    if (!alan || !detay || !detay.hesap) return;
+    const toplam = detay.hesap.toplam;
+
+    if (bolme.mod === 'tek') {
+      alan.innerHTML = '<div class="yontem-sec">' +
+        '<button type="button" data-yontem="nakit" class="' + (bolme.yontem === 'nakit' ? 'secili' : '') + '">💵 Nakit</button>' +
+        '<button type="button" data-yontem="kart" class="' + (bolme.yontem === 'kart' ? 'secili' : '') + '">💳 Kart</button>' +
+      '</div>';
+      ozet.className = 'bolme-ozet tamam';
+      ozet.textContent = 'Tek ödeme: ' + KB.tl(toplam) + ' · ' + (bolme.yontem === 'nakit' ? 'Nakit' : 'Kart');
+      btn.disabled = false;
+      btn.textContent = 'Tahsil Et ve Masayı Kapat';
+    } else if (bolme.mod === 'esit') {
+      const parca = bolme.parca;
+      while (bolme.parcaYontemleri.length < parca) bolme.parcaYontemleri.push('nakit');
+      bolme.parcaYontemleri.length = parca;
+      const tutarlar = esitTutarlar(toplam, parca);
+      alan.innerHTML = '<div class="parca-sec" role="group" aria-label="Parça sayısı">' +
+        [2, 3, 4, 5, 6].map(function (n) { return '<button type="button" data-parca="' + n + '" class="' + (n === parca ? 'secili' : '') + '">' + n + ' kişi</button>'; }).join('') +
+      '</div>' +
+      tutarlar.map(function (t, i) {
+        return '<div class="parca-satir"><span class="no">' + (i + 1) + '</span><div class="tutar-girdi"><b style="font-size:17px;">' + KB.tl(t) + '</b></div>' +
+          '<span class="yontem">' +
+            '<button type="button" data-parca-yontem="' + i + '" data-y="nakit" class="' + (bolme.parcaYontemleri[i] === 'nakit' ? 'secili' : '') + '">Nakit</button>' +
+            '<button type="button" data-parca-yontem="' + i + '" data-y="kart" class="' + (bolme.parcaYontemleri[i] === 'kart' ? 'secili' : '') + '">Kart</button>' +
+          '</span></div>';
+      }).join('');
+      ozet.className = 'bolme-ozet tamam';
+      ozet.textContent = toplam + ' ₺ ' + parca + ' eşit parçaya bölündü (' + tutarlar.map(function (t) { return KB.tl(t); }).join(' + ') + ')';
+      btn.disabled = false;
+      btn.textContent = parca + ' Parçayı Tahsil Et ve Kapat';
+    } else {
+      // ozel: serbest tutar
+      alan.innerHTML = bolme.ozel.map(function (p, i) {
+        const sonParca = i === bolme.ozel.length - 1 && bolme.ozel.length > 2;
+        return '<div class="parca-satir"><span class="no">' + (i + 1) + '</span>' +
+          '<div class="tutar-girdi"><input type="number" inputmode="decimal" min="0" step="0.01" placeholder="Tutar ₺" value="' + E(p.tutar) + '" data-ozel-tutar="' + i + '" aria-label="' + (i + 1) + '. parça tutarı"><span>₺</span></div>' +
+          '<span class="yontem">' +
+            '<button type="button" data-ozel-yontem="' + i + '" data-y="nakit" class="' + (p.yontem === 'nakit' ? 'secili' : '') + '">Nakit</button>' +
+            '<button type="button" data-ozel-yontem="' + i + '" data-y="kart" class="' + (p.yontem === 'kart' ? 'secili' : '') + '">Kart</button>' +
+          '</span>' +
+          (bolme.ozel.length > 2 ? '<button type="button" class="sil-x" data-ozel-sil="' + i + '" aria-label="Parçayı kaldır">×</button>' : '') +
+        '</div>';
+      }).join('') +
+      (bolme.ozel.length < 6 ? '<button type="button" class="dugme dugme--cizgi dugme--kucuk" id="parcaEkle" style="margin-top:8px;">＋ Parça ekle</button>' : '');
+      ozelOzetGuncelle();
+    }
+  }
+
+  function ozelOzetGuncelle() {
+    const ozet = document.getElementById('bolmeOzet');
+    const btn = document.getElementById('tahsilEt');
+    if (!ozet || !btn || !detay || !detay.hesap) return;
+    const toplamK = Math.round(detay.hesap.toplam * 100);
+    let girilenK = 0; let gecerli = true;
+    for (const p of bolme.ozel) {
+      const t = Math.round(Number(String(p.tutar).replace(',', '.')) * 100);
+      if (p.tutar === '' || !Number.isFinite(t) || t < 0) { gecerli = false; continue; }
+      girilenK += t;
+    }
+    const fark = toplamK - girilenK;
+    if (fark === 0 && gecerli) {
+      ozet.className = 'bolme-ozet tamam';
+      ozet.textContent = 'Tutarlar hesaba eşit: ' + KB.tl(toplamK / 100) + ' · ' + bolme.ozel.length + ' parça';
+      btn.disabled = false;
+    } else if (fark > 0) {
+      ozet.className = 'bolme-ozet eksik';
+      ozet.textContent = 'Kalan: ' + KB.tl(fark / 100) + ' (hesap ' + KB.tl(toplamK / 100) + ')';
+      btn.disabled = true;
+    } else {
+      ozet.className = 'bolme-ozet eksik';
+      ozet.textContent = 'Girilen tutarlar hesabı ' + KB.tl(-fark / 100) + ' aşıyor';
+      btn.disabled = true;
+    }
+  }
+
+  // ---------- Panel olayları ----------
+  document.getElementById('panelIcerik').addEventListener('click', async function (ev) {
+    const hedef = ev.target.closest('button');
+    if (!hedef || !detay) return;
+
+    if (hedef.id === 'hesapIste' || hedef.id === 'hesapIptal') {
+      hedef.disabled = true;
+      try {
+        await KB.istek('/api/masalar/' + detay.no + (hedef.id === 'hesapIste' ? '/hesap-iste' : '/hesap-iptal'), { yontem: 'POST', govde: {} });
+        await detayYukle();
+      } catch (e) { KB.bildir(e.message, 'hata'); hedef.disabled = false; }
+      return;
+    }
+
+    if (hedef.dataset.teslim) {
+      hedef.disabled = true;
+      try {
+        await KB.istek('/api/siparisler/' + encodeURIComponent(hedef.dataset.teslim) + '/durum', { yontem: 'POST', govde: { durum: 'teslim' } });
+        KB.bildir('Sipariş teslim edildi', 'tamam');
+        await detayYukle(); await masalariYukle();
+      } catch (e) { KB.bildir(e.message, 'hata'); hedef.disabled = false; }
+      return;
+    }
+
+    if (hedef.dataset.mod) { bolme.mod = hedef.dataset.mod; bolme.hata = ''; panelCiz(); return; }
+    if (hedef.dataset.yontem) { bolme.yontem = hedef.dataset.yontem; bolmeAlanCiz(); return; }
+    if (hedef.dataset.parca) { bolme.parca = Number(hedef.dataset.parca); bolme.parcaYontemleri = []; bolmeAlanCiz(); return; }
+    if (hedef.dataset.parcaYontem != null) { bolme.parcaYontemleri[Number(hedef.dataset.parcaYontem)] = hedef.dataset.y; bolmeAlanCiz(); return; }
+    if (hedef.dataset.ozelYontem != null) { bolme.ozel[Number(hedef.dataset.ozelYontem)].yontem = hedef.dataset.y; bolmeAlanCiz(); return; }
+    if (hedef.id === 'parcaEkle') { bolme.ozel.push({ tutar: '', yontem: 'nakit' }); bolmeAlanCiz(); return; }
+    if (hedef.dataset.ozelSil != null) { bolme.ozel.splice(Number(hedef.dataset.ozelSil), 1); bolmeAlanCiz(); return; }
+
+    if (hedef.id === 'tahsilEt') {
+      hedef.disabled = true;
+      try {
+        let govde;
+        if (bolme.mod === 'tek') govde = { mod: 'tek', yontem: bolme.yontem };
+        else if (bolme.mod === 'esit') govde = { mod: 'esit', parca: bolme.parca, parcalar: bolme.parcaYontemleri.map(function (y) { return { yontem: y }; }) };
+        else govde = { mod: 'ozel', parcalar: bolme.ozel.map(function (p) { return { yontem: p.yontem, tutar: Number(String(p.tutar).replace(',', '.')) }; }) };
+        const sonuc = await KB.istek('/api/masalar/' + detay.no + '/ode', { yontem: 'POST', govde: govde });
+        const parcaSayisi = sonuc.odemeler.length;
+        KB.bildir('Masa ' + detay.no + ' hesabı kapatıldı · ' + KB.tl(sonuc.toplam) + (parcaSayisi > 1 ? ' · ' + parcaSayisi + ' parça' : '') + ' · Ciroya işlendi', 'tamam');
+        panelKapat();
+        await masalariYukle();
+      } catch (e) {
+        KB.bildir(e.message, 'hata');
+        hedef.disabled = false;
+      }
+    }
+  });
+
+  document.getElementById('panelIcerik').addEventListener('input', function (ev) {
+    const g = ev.target.closest('[data-ozel-tutar]');
+    if (!g) return;
+    bolme.ozel[Number(g.dataset.ozelTutar)].tutar = g.value;
+    ozelOzetGuncelle();
+  });
+
+  // ---------- Plan tıklama ----------
+  document.getElementById('plan').addEventListener('click', function (ev) {
+    const b = ev.target.closest('[data-masa]');
+    if (b) panelAc(Number(b.dataset.masa));
+  });
+  document.getElementById('hazirSerit').addEventListener('click', function (ev) {
+    const b = ev.target.closest('[data-masa]');
+    if (b) panelAc(Number(b.dataset.masa));
+  });
+  document.getElementById('perde').addEventListener('click', panelKapat);
+  document.getElementById('panelKapat').addEventListener('click', panelKapat);
+
+  function canliGuncelle(acik) {
+    const el = document.getElementById('canli');
+    el.textContent = acik ? 'Canlı' : 'Bağlantı bekleniyor…';
+    el.classList.toggle('kopuk', !acik);
+  }
+
+  KB.canliBaglan(function (olay) {
+    if (olay.tur === 'baglanti') { canliGuncelle(true); masalariYukle(); if (seciliMasa != null) detayYukle(); return; }
+    canliGuncelle(true);
+    if (olay.tur === 'siparis' || olay.tur === 'odeme' || olay.tur === 'masa') {
+      masalariYukle();
+      if (seciliMasa != null) detayYukle();
+    }
+  });
+
+  masalariYukle();
+  setInterval(masalariYukle, 20000);
+})();
+</script>
+</body>
+</html>

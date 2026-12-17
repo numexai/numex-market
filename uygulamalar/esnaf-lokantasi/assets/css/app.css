@@ -1,0 +1,88 @@
+/* Kazan Başı — ortak tema */
+:root {
+  --krem: #f6eee0;
+  --kagit: #fffaf2;
+  --kagit-koyu: #efe3cf;
+  --kahve: #2a1a12;
+  --kahve-acik: #5a4436;
+  --kiremit: #b8441f;
+  --kiremit-koyu: #8f3115;
+  --altin: #d99a2b;
+  --yesil: #2f7d4f;
+  --yesil-acik: #e3f2e8;
+  --mavi: #27567f;
+  --kirmizi: #c62828;
+  --kirmizi-acik: #fdecea;
+  --golge: 0 2px 10px rgba(42, 26, 18, .08);
+  --golge-buyuk: 0 10px 30px rgba(42, 26, 18, .18);
+  --radius: 14px;
+  --serif: Georgia, 'Times New Roman', 'Noto Serif', serif;
+  --sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--kahve);
+  background: var(--krem);
+  line-height: 1.5;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--kiremit); }
+button { font-family: inherit; }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .4em; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--altin);
+  outline-offset: 2px;
+}
+
+/* Düğmeler */
+.dugme {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 18px;
+  border: 1px solid transparent; border-radius: 12px;
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  background: var(--kagit-koyu); color: var(--kahve);
+  transition: background .15s, transform .05s, box-shadow .15s;
+  text-decoration: none;
+}
+.dugme:hover { background: #e5d5bb; }
+.dugme:active { transform: translateY(1px); }
+.dugme[disabled] { opacity: .5; cursor: not-allowed; }
+.dugme--kiremit { background: var(--kiremit); color: #fff; }
+.dugme--kiremit:hover { background: var(--kiremit-koyu); }
+.dugme--yesil { background: var(--yesil); color: #fff; }
+.dugme--yesil:hover { background: #24613d; }
+.dugme--kirmizi { background: var(--kirmizi); color: #fff; }
+.dugme--kirmizi:hover { background: #a51f1f; }
+.dugme--cizgi { background: transparent; border-color: currentColor; color: var(--kahve); }
+.dugme--cizgi:hover { background: rgba(42, 26, 18, .06); }
+.dugme--kucuk { min-height: 38px; padding: 6px 12px; font-size: 14px; border-radius: 10px; }
+.dugme--genis { width: 100%; }
+
+.rozet {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; letter-spacing: .2px;
+  background: var(--kagit-koyu); color: var(--kahve-acik);
+}
+
+.bildirim {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+  background: var(--kahve); color: #fff; padding: 12px 20px; border-radius: 12px;
+  box-shadow: var(--golge-buyuk); font-weight: 600; font-size: 15px;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  z-index: 9999; max-width: 90vw; text-align: center;
+}
+.bildirim.gorunur { opacity: 1; transform: translateX(-50%) translateY(0); }
+.bildirim--hata { background: var(--kirmizi); }
+.bildirim--tamam { background: var(--yesil); }
+
+.ekran-uyari {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff4d6; border: 1px solid #e8c874; color: #6b4b00;
+  padding: 10px 14px; border-radius: 12px; font-size: 14px;
+}
+
+.yukleniyor { padding: 48px; text-align: center; color: var(--kahve-acik); }

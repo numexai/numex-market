@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazan Başı — Mutfak Ekranı</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  :root { --panel: #1b1512; --panel2: #241c17; --cizgi: #3a2d24; --yazi: #f4ead9; --soluk: #b9a892; }
+  html, body { height: 100%; }
+  body { background: #120d0a; color: var(--yazi); font-family: var(--sans); overflow-x: hidden; }
+  .mutfak { min-height: 100vh; display: flex; flex-direction: column; }
+
+  .tepe { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 22px; background: var(--panel); border-bottom: 1px solid var(--cizgi); position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+  .tepe-sol { display: flex; align-items: baseline; gap: 14px; }
+  .tepe h1 { font-size: 26px; margin: 0; color: #ffd998; letter-spacing: .01em; }
+  .tepe .alt-yazi { font-size: 13px; color: var(--soluk); letter-spacing: .14em; text-transform: uppercase; }
+  .tepe-sag { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .saat { font-family: var(--serif); font-size: 30px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; }
+  .tarih { font-size: 13px; color: var(--soluk); }
+  .canli-nokta { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; color: var(--soluk); }
+  .canli-nokta::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #58c77a; }
+  .canli-nokta.kopuk::before { background: #d9534f; }
+  .ses-dugme { border: 1px solid var(--cizgi); background: var(--panel2); color: var(--yazi); border-radius: 10px; padding: 9px 14px; font-size: 14px; font-weight: 700; cursor: pointer; min-height: 42px; }
+  .ses-dugme.kapali { border-color: #e5a23a; color: #ffd998; animation: nabiz 1.6s infinite; }
+  @keyframes nabiz { 50% { background: #3a2c18; } }
+
+  .sutunlar { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 14px 18px 22px; align-items: start; }
+  .sutun { background: var(--panel); border: 1px solid var(--cizgi); border-radius: 16px; min-height: 60vh; display: flex; flex-direction: column; }
+  .sutun-bas { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--cizgi); position: sticky; top: 74px; border-radius: 16px 16px 0 0; background: var(--panel); z-index: 2; }
+  .sutun-bas h2 { font-size: 21px; margin: 0; letter-spacing: .01em; display: flex; align-items: center; gap: 10px; }
+  .sutun-bas h2::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--renk); }
+  .sutun-bas .adet { background: var(--renk); color: #1a120c; font-weight: 800; border-radius: 999px; min-width: 30px; text-align: center; padding: 2px 9px; font-size: 15px; }
+  .sutun--yeni { --renk: #e5a23a; }
+  .sutun--hazirlaniyor { --renk: #6aa9e0; }
+  .sutun--hazir { --renk: #58c77a; }
+  .sutun-ic { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+  .bos { color: var(--soluk); font-size: 15px; text-align: center; padding: 26px 10px; border: 1px dashed var(--cizgi); border-radius: 12px; }
+
+  .siparis { background: var(--panel2); border: 1px solid var(--cizgi); border-radius: 14px; overflow: hidden; border-left: 6px solid var(--renk); }
+  .siparis.bekliyor { border-color: #d9534f; }
+  .siparis-bas { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; background: rgba(255,255,255,.03); }
+  .masa-yazi { font-family: var(--serif); font-size: 30px; font-weight: 700; color: #fff; line-height: 1; }
+  .masa-yazi small { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .14em; color: var(--soluk); text-transform: uppercase; font-weight: 700; }
+  .sure { text-align: right; line-height: 1.05; }
+  .sure b { display: block; font-size: 28px; font-variant-numeric: tabular-nums; color: var(--yazi); }
+  .sure small { font-size: 12px; color: var(--soluk); }
+  .siparis.bekliyor .sure b { color: #ff6b5e; }
+  .siparis.bekliyor { background: linear-gradient(180deg, #3a1a16, var(--panel2)); box-shadow: 0 0 0 1px #d9534f, 0 0 22px rgba(217, 83, 79, .35); }
+  .siparis.bekliyor .sure small { color: #ffb3aa; }
+  .siparis-kalemler { padding: 8px 14px 4px; }
+  .kalem { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.09); font-size: 19px; }
+  .kalem:last-child { border-bottom: 0; }
+  .kalem .adet { font-weight: 800; color: #ffd998; min-width: 34px; font-size: 20px; }
+  .kalem .ad { flex: 1; font-weight: 600; line-height: 1.25; }
+  .kalem .porsiyon { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .05em; padding: 1px 7px; border-radius: 6px; margin-left: 6px; vertical-align: middle; background: #4a3a2a; color: #ffe0b0; }
+  .kalem .porsiyon--yarim { background: #2f4a5e; color: #cfe8ff; }
+  .kalem-not { display: block; font-size: 15px; color: #ffcf6e; font-weight: 700; margin-top: 2px; }
+  .kalem-not.dikkat { color: #ff8b7d; }
+  .siparis-notu { margin: 0 14px 8px; padding: 8px 10px; background: rgba(229, 162, 58, .12); border-radius: 8px; font-size: 14.5px; color: #ffd998; }
+  .siparis-alt { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px 12px; }
+  .kod { font-size: 12.5px; color: var(--soluk); }
+  .islem { border: 0; border-radius: 10px; padding: 12px 18px; font-size: 16px; font-weight: 800; cursor: pointer; min-height: 48px; }
+  .islem--basla { background: #6aa9e0; color: #10202f; }
+  .islem--hazir { background: #58c77a; color: #0f2618; }
+  .islem--hazirla { background: #e5a23a; color: #2a1a12; }
+  .islem:active { transform: translateY(1px); }
+  .bekleyen-yazi { font-size: 14px; color: #ffb3aa; font-weight: 700; }
+
+  @media (max-width: 1000px) {
+    .sutunlar { grid-template-columns: 1fr; }
+    .sutun { min-height: auto; }
+    .sutun-bas { top: 0; position: static; }
+  }
+</style>
+</head>
+<body>
+<div class="mutfak">
+  <header class="tepe">
+    <div class="tepe-sol">
+      <h1>Kazan Başı · Mutfak</h1>
+      <span class="alt-yazi">Sipariş ekranı</span>
+    </div>
+    <div class="tepe-sag">
+      <span class="canli-nokta" id="canli">Canlı</span>
+      <button class="ses-dugme" id="sesDugme" type="button">🔔 Sesi Aç</button>
+      <div style="text-align:right;">
+        <div class="saat" id="saat">--:--</div>
+        <div class="tarih" id="tarih"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="sutunlar">
+    <section class="sutun sutun--yeni" aria-label="Yeni siparişler">
+      <div class="sutun-bas"><h2>Yeni</h2><span class="adet" id="sayi-yeni">0</span></div>
+      <div class="sutun-ic" id="liste-yeni"></div>
+    </section>
+    <section class="sutun sutun--hazirlaniyor" aria-label="Hazırlanan siparişler">
+      <div class="sutun-bas"><h2>Hazırlanıyor</h2><span class="adet" id="sayi-hazirlaniyor">0</span></div>
+      <div class="sutun-ic" id="liste-hazirlaniyor"></div>
+    </section>
+    <section class="sutun sutun--hazir" aria-label="Hazır siparişler">
+      <div class="sutun-bas"><h2>Hazır</h2><span class="adet" id="sayi-hazir">0</span></div>
+      <div class="sutun-ic" id="liste-hazir"></div>
+    </section>
+  </main>
+</div>
+
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const E = KB.esc;
+  const ESIK = 15; // dakika — bu süreyi geçen kırmızı yanar
+  let siparisler = [];
+  let bilinenYeni = new Set();
+  let ilkYukleme = true;
+
+  // ---------- Ses (WebAudio — dosya gerekmez) ----------
+  let sesCtx = null;
+  let sesAcik = false;
+  const sesDugme = document.getElementById('sesDugme');
+  function sesDugmesiniGuncelle() {
+    sesDugme.textContent = sesAcik ? '🔔 Ses açık' : '🔔 Sesi Aç (dokun)';
+    sesDugme.classList.toggle('kapali', !sesAcik);
+  }
+  function sesiAc() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { sesDugme.textContent = 'Ses desteklenmiyor'; return; }
+    if (!sesCtx) sesCtx = new AC();
+    sesCtx.resume().then(function () { sesAcik = sesCtx.state === 'running'; sesDugmesiniGuncelle(); }).catch(function () {});
+  }
+  sesDugme.addEventListener('click', sesiAc);
+  function zilCal() {
+    if (!sesCtx || !sesAcik) return;
+    const t0 = sesCtx.currentTime;
+    [0, 0.28].forEach(function (gecikme) {
+      [880, 1320].forEach(function (frekans, i) {
+        const osc = sesCtx.createOscillator();
+        const kazanc = sesCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = frekans;
+        const bas = t0 + gecikme + i * 0.11;
+        kazanc.gain.setValueAtTime(0.0001, bas);
+        kazanc.gain.exponentialRampToValueAtTime(0.28, bas + 0.02);
+        kazanc.gain.exponentialRampToValueAtTime(0.0001, bas + 0.28);
+        osc.connect(kazanc).connect(sesCtx.destination);
+        osc.start(bas); osc.stop(bas + 0.3);
+      });
+    });
+  }
+  // Tarayıcı izin verirse kendiliğinden açmayı dene
+  sesDugmesiniGuncelle();
+
+  // ---------- Saat / tarih ----------
+  function saatiGuncelle() {
+    const d = new Date();
+    document.getElementById('saat').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    document.getElementById('tarih').textContent = KB.gunAdi(d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'));
+  }
+  saatiGuncelle();
+  setInterval(saatiGuncelle, 15000);
+
+  // ---------- Çizim ----------
+  const SUTUNLAR = [
+    { durum: 'yeni', liste: 'liste-yeni', sayi: 'sayi-yeni', bos: 'Yeni sipariş yok — kazan hazır bekliyor.' },
+    { durum: 'hazirlaniyor', liste: 'liste-hazirlaniyor', sayi: 'sayi-hazirlaniyor', bos: 'Şu an hazırlanan sipariş yok.' },
+    { durum: 'hazir', liste: 'liste-hazir', sayi: 'sayi-hazir', bos: 'Hazır bekleyen sipariş yok.' },
+  ];
+
+  function kartHtml(s, simdi) {
+    const dk = KB.gecenDakika(s.olusturma, simdi);
+    const gecti = dk >= ESIK;
+    let html = '<article class="siparis sutun--' + E(s.durum) + (gecti ? ' bekliyor' : '') + '" data-id="' + E(s.id) + '" data-olusturma="' + E(s.olusturma) + '" data-durum="' + E(s.durum) + '">' +
+      '<div class="siparis-bas">' +
+        '<div class="masa-yazi"><small>Masa</small>' + E(s.masa) + '</div>' +
+        '<div class="sure"><b data-sure>' + KB.sureYazi(dk) + '</b><small data-sure-alt>' + (gecti ? '15 dk sınırı aşıldı!' : 'bekliyor') + '</small></div>' +
+      '</div>' +
+      '<div class="siparis-kalemler">' +
+      s.kalemler.map(function (k) {
+        return '<div class="kalem"><span class="adet">' + E(k.adet) + '×</span><span class="ad">' + E(k.ad) +
+          (k.porsiyon === 'yarim' ? '<span class="porsiyon porsiyon--yarim">YARIM</span>' : '') +
+          (k.not ? '<span class="kalem-not' + (/soğan|acı|alerji/i.test(k.not) ? ' dikkat' : '') + '">Not: ' + E(k.not) + '</span>' : '') +
+          '</span></div>';
+      }).join('') +
+      '</div>' +
+      (s.not ? '<div class="siparis-notu">Masa notu: ' + E(s.not) + '</div>' : '') +
+      '<div class="siparis-alt">' +
+        '<span class="kod">#' + E(s.kod) + ' · ' + KB.saatYazi(s.olusturma) + '</span>' +
+        (s.durum === 'yeni' ? '<button class="islem islem--basla" type="button" data-islem="hazirlaniyor">Hazırlamaya Başla</button>' : '') +
+        (s.durum === 'hazirlaniyor' ? '<button class="islem islem--hazir" type="button" data-islem="hazir">Hazır</button>' : '') +
+        (s.durum === 'hazir' ? '<span class="bekleyen-yazi">Garson alacak</span>' : '') +
+      '</div>' +
+    '</article>';
+    return html;
+  }
+
+  function ciz() {
+    const simdi = Date.now();
+    for (const sut of SUTUNLAR) {
+      const liste = siparisler.filter(function (s) { return s.durum === sut.durum; })
+        .sort(function (a, b) { return a.olusturma < b.olusturma ? -1 : 1; });
+      document.getElementById(sut.sayi).textContent = liste.length;
+      const kapsayici = document.getElementById(sut.liste);
+      kapsayici.innerHTML = liste.length
+        ? liste.map(function (s) { return kartHtml(s, simdi); }).join('')
+        : '<div class="bos">' + sut.bos + '</div>';
+    }
+  }
+
+  function sureleriTazele() {
+    const simdi = Date.now();
+    document.querySelectorAll('.siparis').forEach(function (kart) {
+      const dk = KB.gecenDakika(kart.dataset.olusturma, simdi);
+      const gecti = dk >= ESIK;
+      kart.classList.toggle('bekliyor', gecti);
+      const b = kart.querySelector('[data-sure]');
+      const alt = kart.querySelector('[data-sure-alt]');
+      if (b) b.textContent = KB.sureYazi(dk);
+      if (alt) alt.textContent = gecti ? '15 dk sınırı aşıldı!' : 'bekliyor';
+    });
+  }
+  setInterval(sureleriTazele, 5000);
+
+  // ---------- İşlemler ----------
+  document.addEventListener('click', async function (ev) {
+    const btn = ev.target.closest('[data-islem]');
+    if (!btn) return;
+    const kart = btn.closest('.siparis');
+    if (!kart) return;
+    const id = kart.dataset.id;
+    const yeniDurum = btn.dataset.islem;
+    btn.disabled = true;
+    try {
+      await KB.istek('/api/siparisler/' + encodeURIComponent(id) + '/durum', { yontem: 'POST', govde: { durum: yeniDurum } });
+      await yukle();
+    } catch (e) {
+      KB.bildir(e.message, 'hata');
+      btn.disabled = false;
+      await yukle();
+    }
+  });
+
+  async function yukle() {
+    try {
+      const d = await KB.istek('/api/mutfak');
+      siparisler = d.siparisler || [];
+      const yeniSet = new Set(siparisler.filter(function (s) { return s.durum === 'yeni'; }).map(function (s) { return s.id; }));
+      if (!ilkYukleme) {
+        let yeniGeldi = false;
+        yeniSet.forEach(function (id) { if (!bilinenYeni.has(id)) yeniGeldi = true; });
+        if (yeniGeldi) {
+          zilCal();
+          document.title = '🔔 Yeni sipariş — Kazan Başı Mutfak';
+          setTimeout(function () { document.title = 'Kazan Başı — Mutfak Ekranı'; }, 6000);
+        }
+      }
+      bilinenYeni = yeniSet;
+      ilkYukleme = false;
+      ciz();
+      canliGuncelle(true);
+    } catch (e) {
+      canliGuncelle(false);
+    }
+  }
+
+  function canliGuncelle(acik) {
+    const el = document.getElementById('canli');
+    el.textContent = acik ? 'Canlı' : 'Bağlantı koptu, yeniden deniyor…';
+    el.classList.toggle('kopuk', !acik);
+  }
+
+  KB.canliBaglan(function (olay) {
+    if (olay.tur === 'baglanti') { canliGuncelle(true); yukle(); return; }
+    canliGuncelle(true);
+    if (olay.tur === 'siparis' || olay.tur === 'odeme') yukle();
+  });
+
+  yukle();
+  setInterval(yukle, 30000); // SSE kaçsa bile ekran taze kalır
+})();
+</script>
+</body>
+</html>

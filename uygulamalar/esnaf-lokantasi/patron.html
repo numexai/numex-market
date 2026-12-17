@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazan Başı — Patron Paneli</title>
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  body { background: #efe4d1; }
+  .tepe { position: sticky; top: 0; z-index: 20; background: linear-gradient(180deg, #2a1a12, #3a2519); color: #fff4e2; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .tepe h1 { margin: 0; font-size: 24px; color: #ffd998; }
+  .tepe h1 small { display: block; font-family: var(--sans); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: #d9b98a; font-weight: 700; margin-top: 2px; }
+  .tepe-sag { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .canli-nokta { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #d9c6ad; }
+  .canli-nokta::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #58c77a; }
+  .canli-nokta.kopuk::before { background: #d9534f; }
+  .geri { color: #ffd998; text-decoration: none; font-weight: 700; font-size: 14px; }
+
+  .icerik { max-width: 1280px; margin: 0 auto; padding: 16px 20px 50px; }
+  .gunler { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: thin; }
+  .gun-dugme { flex: 0 0 auto; border: 1px solid #dcc9aa; background: var(--kagit); border-radius: 12px; padding: 9px 14px; cursor: pointer; text-align: left; min-height: 56px; font-family: inherit; color: var(--kahve); }
+  .gun-dugme b { display: block; font-size: 14px; }
+  .gun-dugme small { font-size: 12px; color: var(--kahve-acik); }
+  .gun-dugme.secili { background: var(--kahve); border-color: var(--kahve); color: #fff; }
+  .gun-dugme.secili small { color: #e0c9a6; }
+
+  .kup { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kart { background: var(--kagit); border-radius: 16px; padding: 16px 18px; box-shadow: var(--golge); border: 1px solid #eadcc5; }
+  .kart .baslik { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 800; color: var(--kahve-acik); margin-bottom: 6px; }
+  .kart .deger { font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--kahve); line-height: 1.05; }
+  .kart .deger.kiremit { color: var(--kiremit); }
+  .kart .alt { font-size: 13px; color: var(--kahve-acik); margin-top: 4px; }
+  .kart--ciro { background: linear-gradient(160deg, #b8441f, #8f3115); color: #fff; border: 0; }
+  .kart--ciro .baslik { color: #ffd9b8; }
+  .kart--ciro .deger { color: #fff; }
+  .kart--ciro .alt { color: #ffe3cf; }
+
+  .izgara { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
+  .kart h2 { font-size: 21px; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .kart h2 small { font-family: var(--sans); font-size: 12.5px; color: var(--kahve-acik); font-weight: 600; }
+
+  /* Saatlik grafik */
+  .grafik { display: flex; align-items: flex-end; gap: 7px; height: 220px; padding-top: 8px; }
+  .cubuk-kap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; min-width: 0; }
+  .cubuk-deger { font-size: 11px; font-weight: 800; color: var(--kahve-acik); white-space: nowrap; }
+  .cubuk { width: 100%; max-width: 46px; background: linear-gradient(180deg, #e5a23a, #b8441f); border-radius: 7px 7px 3px 3px; min-height: 3px; transition: height .3s; }
+  .cubuk.sifir { background: #e6d8c2; }
+  .cubuk-saat { font-size: 12px; color: var(--kahve-acik); font-weight: 700; }
+  .grafik-alt { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--kahve-acik); margin-top: 8px; border-top: 1px dashed #e2d2b8; padding-top: 8px; }
+
+  /* Top 10 */
+  .top-liste { display: flex; flex-direction: column; gap: 9px; }
+  .top-satir { display: grid; grid-template-columns: 26px 1fr auto; gap: 4px 10px; align-items: center; }
+  .top-satir .sira { font-family: var(--serif); font-weight: 700; font-size: 17px; color: var(--kiremit); text-align: center; }
+  .top-satir .ad { font-weight: 700; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-satir .sayi { font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .top-satir .sayi small { font-weight: 600; color: var(--kahve-acik); margin-left: 5px; }
+  .top-bar { grid-column: 2 / -1; height: 7px; background: #efe2cc; border-radius: 99px; overflow: hidden; }
+  .top-bar i { display: block; height: 100%; background: linear-gradient(90deg, #d99a2b, #b8441f); border-radius: 99px; }
+
+  /* Menü yönetimi */
+  .menu-bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .menu-bas input { border: 1px solid #dcc9aa; border-radius: 10px; padding: 9px 12px; font-size: 14.5px; font-family: inherit; min-height: 44px; min-width: 200px; background: #fff; }
+  .menu-grup { margin-bottom: 18px; }
+  .menu-grup h3 { font-family: var(--sans); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--kiremit-koyu); margin: 0 0 8px; }
+  .urun-satir { display: grid; grid-template-columns: 54px 1.4fr 130px 130px 120px 150px; gap: 10px; align-items: center; background: #fff; border: 1px solid #eadcc5; border-radius: 12px; padding: 8px 10px; margin-bottom: 7px; }
+  .urun-satir img { width: 54px; height: 54px; object-fit: cover; border-radius: 9px; }
+  .urun-satir.tukendi img { filter: grayscale(.9); }
+  .urun-satir .ad { font-weight: 700; font-size: 15px; }
+  .urun-satir .ad small { display: block; font-weight: 500; color: var(--kahve-acik); font-size: 12.5px; }
+  .fiyat-girdi { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--kahve-acik); }
+  .fiyat-girdi input { width: 100%; min-width: 0; border: 1px solid #dcc9aa; border-radius: 9px; padding: 8px 8px; font-size: 15px; font-weight: 700; font-family: inherit; text-align: right; min-height: 42px; background: #fff; }
+  .durum-dugme { border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; min-height: 44px; white-space: nowrap; }
+  .durum-dugme--var { background: var(--yesil-acik); color: #1f5c38; }
+  .durum-dugme--yok { background: var(--kirmizi-acik); color: #9b1c1c; }
+  .kaydet { border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; min-height: 44px; background: var(--kahve); color: #fff; white-space: nowrap; }
+  .kaydet:disabled { opacity: .4; cursor: not-allowed; }
+  .kaydet.kirli { background: var(--kiremit); }
+  .odeme-liste { display: flex; flex-direction: column; gap: 6px; max-height: 230px; overflow-y: auto; }
+  .odeme-satir { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 6px 0; border-bottom: 1px dashed #e2d2b8; }
+  .odeme-satir span:first-child { color: var(--kahve-acik); }
+  .yontem-etiket { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+  .yontem-etiket--nakit { background: var(--yesil-acik); color: #1f5c38; }
+  .yontem-etiket--kart { background: #e3eefb; color: #1f4e7d; }
+
+  @media (max-width: 1050px) {
+    .kup { grid-template-columns: repeat(3, 1fr); }
+    .izgara { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .kup { grid-template-columns: repeat(2, 1fr); }
+    .urun-satir { grid-template-columns: 46px 1fr; }
+    .urun-satir img { width: 46px; height: 46px; }
+    .urun-satir .ad { grid-column: 2; }
+    .fiyat-girdi, .durum-dugme, .kaydet { grid-column: auto; }
+    .urun-satir { grid-template-columns: 46px 1fr 1fr; }
+    .urun-satir .fiyat-girdi:nth-of-type(2) { grid-column: 2; }
+    .icerik { padding: 12px 12px 40px; }
+  }
+</style>
+</head>
+<body>
+<header class="tepe">
+  <h1>Patron Paneli<small>Kazan Başı · Ciro, satış ve menü</small></h1>
+  <div class="tepe-sag">
+    <span class="canli-nokta" id="canli">Canlı</span>
+    <a class="geri" href="index.html">← Ana sayfa</a>
+  </div>
+</header>
+
+<main class="icerik">
+  <div class="gunler" id="gunler" role="tablist" aria-label="Gün seçimi"></div>
+  <div class="gun-baslik" id="gunBaslik" style="margin: -4px 0 12px; font-family: var(--serif); font-size: 22px;"></div>
+
+  <section class="kup" id="kuplar" aria-label="Günün özeti"></section>
+
+  <section class="izgara">
+    <div class="kart">
+      <h2>Saatlik Yoğunluk <small id="grafikAlt"></small></h2>
+      <div class="grafik" id="grafik" role="img" aria-label="Saatlik sipariş grafiği"></div>
+      <div class="grafik-alt"><span>Çubuk yüksekliği: sipariş adedi · üstteki sayı: ciro</span><span id="grafikToplam"></span></div>
+    </div>
+    <div class="kart">
+      <h2>En Çok Satan 10 Yemek <small>adet bazında</small></h2>
+      <div class="top-liste" id="topListe"></div>
+    </div>
+  </section>
+
+  <section class="izgara">
+    <div class="kart">
+      <h2>Menü Yönetimi <small>“Tükendi” yapınca müşteri menüsünde anında görünür</small></h2>
+      <div class="menu-bas">
+        <input type="search" id="urunAra" placeholder="Yemek ara…" aria-label="Yemek ara">
+        <span style="font-size:13px;color:var(--kahve-acik);">Fiyatı değiştirmek açık siparişlerin fiyatını değiştirmez.</span>
+      </div>
+      <div id="menuYonetim"><div class="yukleniyor">Menü yükleniyor…</div></div>
+    </div>
+    <div class="kart">
+      <h2>Günün Ödemeleri <small id="odemeSayisi"></small></h2>
+      <div class="odeme-liste" id="odemeListe"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/common.js"></script>
+<script>
+(function () {
+  'use strict';
+  const E = KB.esc;
+  let gunler = [];
+  let seciliGun = null;
+  let bugun = null;
+  let menu = { kategoriler: [], urunler: [] };
+  let arama = '';
+
+  // ---------- Gün seçici ----------
+  function gunleriYukle() {
+    return KB.istek('/api/patron/gunler').then(function (d) {
+      bugun = d.bugun;
+      gunler = d.gunler; // en yeni → en eski
+      if (!seciliGun) seciliGun = bugun;
+      gunleriCiz();
+    });
+  }
+  function gunleriCiz() {
+    document.getElementById('gunler').innerHTML = gunler.map(function (g) {
+      const d = new Date(g.gun + 'T12:00:00');
+      const kisaGun = d.toLocaleDateString('tr-TR', { weekday: 'short' });
+      return '<button class="gun-dugme' + (g.gun === seciliGun ? ' secili' : '') + '" type="button" data-gun="' + E(g.gun) + '">' +
+        '<b>' + (g.bugun ? 'Bugün' : kisaGun + ' · ' + g.gun.slice(8) + '.' + g.gun.slice(5, 7)) + '</b>' +
+        '<small>' + KB.tl(g.ciro) + ' · ' + g.siparisSayisi + ' sipariş</small></button>';
+    }).join('');
+  }
+  document.getElementById('gunler').addEventListener('click', function (ev) {
+    const b = ev.target.closest('[data-gun]');
+    if (!b) return;
+    seciliGun = b.dataset.gun;
+    gunleriCiz();
+    gunYukle();
+  });
+
+  // ---------- Gün özeti ----------
+  async function gunYukle() {
+    const d = await KB.istek('/api/patron/gun?gun=' + encodeURIComponent(seciliGun));
+    gunCiz(d);
+  }
+
+  function gunCiz(d) {
+    const bugunMu = d.gun === d.bugun;
+    document.getElementById('gunBaslik').textContent = (bugunMu ? 'Bugün · ' : '') + KB.gunAdi(d.gun) + (bugunMu ? ' (canlı)' : ' (geçmiş gün)');
+
+    const kuplar = [
+      { sinif: 'kart kart--ciro', baslik: bugunMu ? 'Bugünkü Ciro' : 'Günün Cirosu', deger: KB.tl(d.ciro), alt: 'Nakit ' + KB.tl(d.nakit) + ' · Kart ' + KB.tl(d.kart) },
+      { baslik: 'Sipariş Sayısı', deger: KB.sayi(d.siparisSayisi), alt: 'Hesap sayısı: ' + d.hesapSayisi, sinif: 'kart' },
+      { baslik: 'Ortalama Hesap', deger: KB.tl(d.ortalamaHesap), alt: 'Hesap başına ortalama', sinif: 'kart' },
+    ];
+    if (bugunMu) {
+      kuplar.push({ baslik: 'Açık Masa', deger: KB.sayi(d.acikMasalar), alt: 'Açık hesap: ' + KB.tl(d.acikHesap), sinif: 'kart' });
+      kuplar.push({ baslik: 'Nakit / Kart', deger: d.ciro ? Math.round(d.nakit / d.ciro * 100) + '% nakit' : '–', alt: 'Kart: ' + KB.tl(d.kart), sinif: 'kart' });
+    } else {
+      kuplar.push({ baslik: 'En Yoğun Saat', deger: enYogunSaat(d.saatlik), alt: 'Sipariş adedine göre', sinif: 'kart' });
+      kuplar.push({ baslik: 'Günün Yıldızı', deger: d.enCok[0] ? KB.sayi(d.enCok[0].adet) + ' adet' : '–', alt: d.enCok[0] ? d.enCok[0].ad : 'satış yok', sinif: 'kart' });
+    }
+    document.getElementById('kuplar').innerHTML = kuplar.map(function (k) {
+      return '<div class="' + k.sinif + '"><div class="baslik">' + E(k.baslik) + '</div><div class="deger' + (k.sinif.indexOf('ciro') >= 0 ? '' : ' kiremit') + '">' + E(k.deger) + '</div><div class="alt">' + E(k.alt) + '</div></div>';
+    }).join('');
+
+    // Saatlik grafik
+    const veri = d.saatlik || [];
+    const maxSip = Math.max(1, ...veri.map(function (x) { return x.siparis; }));
+    const maxCiro = Math.max(1, ...veri.map(function (x) { return x.ciro; }));
+    document.getElementById('grafik').innerHTML = veri.map(function (x) {
+      const yuk = Math.round(x.siparis / maxSip * 100);
+      return '<div class="cubuk-kap" title="' + x.saat + ':00 — ' + x.siparis + ' sipariş, ' + KB.tl(x.ciro) + '">' +
+        '<span class="cubuk-deger">' + (x.ciro > 0 ? KB.sayi(x.ciro) + ' ₺' : '') + '</span>' +
+        '<div class="cubuk' + (x.siparis ? '' : ' sifir') + '" style="height:' + (x.siparis ? Math.max(4, yuk) : 2) + '%"></div>' +
+        '<span class="cubuk-saat">' + String(x.saat).padStart(2, '0') + '</span>' +
+      '</div>';
+    }).join('');
+    document.getElementById('grafikToplam').textContent = 'Toplam ' + d.siparisSayisi + ' sipariş';
+    const zirve = veri.filter(function (x) { return x.ciro === maxCiro && x.ciro > 0; })[0];
+    document.getElementById('grafikAlt').textContent = zirve ? ('En yüksek ciro: ' + String(zirve.saat).padStart(2, '0') + ':00 · ' + KB.tl(zirve.ciro)) : '';
+
+    // Top 10
+    const top = document.getElementById('topListe');
+    if (!d.enCok.length) top.innerHTML = '<div class="bos-mesaj">Bu gün için satış kaydı yok.</div>';
+    else {
+      const maxAdet = Math.max(1, d.enCok[0].adet);
+      top.innerHTML = d.enCok.map(function (u, i) {
+        return '<div class="top-satir"><span class="sira">' + (i + 1) + '</span><span class="ad">' + E(u.ad) + '</span>' +
+          '<span class="sayi">' + u.adet + ' adet<small>' + KB.tl(u.ciro) + '</small></span>' +
+          '<span class="top-bar"><i style="width:' + Math.round(u.adet / maxAdet * 100) + '%"></i></span></div>';
+      }).join('');
+    }
+
+    // Ödemeler listesi
+    const od = d.odemeler || [];
+    document.getElementById('odemeSayisi').textContent = od.length + ' ödeme kaydı';
+    const liste = document.getElementById('odemeListe');
+    liste.innerHTML = od.length ? od.slice(0, 60).map(function (o) {
+      return '<div class="odeme-satir"><span>Masa ' + E(o.masa) + ' · ' + KB.saatYazi(o.tarih) + (o.parcaAdet > 1 ? ' · ' + o.parcaNo + '/' + o.parcaAdet + ' parça' : '') + '</span>' +
+        '<span><b>' + KB.tl(o.tutar) + '</b><span class="yontem-etiket yontem-etiket--' + E(o.yontem) + '">' + (o.yontem === 'nakit' ? 'Nakit' : 'Kart') + '</span></span></div>';
+    }).join('') : '<div class="bos-mesaj">Bu gün için ödeme kaydı yok.</div>';
+  }
+
+  function enYogunSaat(saatlik) {
+    if (!saatlik || !saatlik.length) return '–';
+    const en = saatlik.slice().sort(function (a, b) { return b.siparis - a.siparis; })[0];
+    return en.siparis ? String(en.saat).padStart(2, '0') + ':00 (' + en.siparis + ' sipariş)' : '–';
+  }
+
+  // ---------- Menü yönetimi ----------
+  async function menuYukle() {
+    menu = await KB.istek('/api/menu');
+    menuCiz();
+  }
+
+  function menuCiz() {
+    const kok = document.getElementById('menuYonetim');
+    const q = arama.toLocaleLowerCase('tr-TR');
+    let html = '';
+    for (const k of menu.kategoriler) {
+      const urunler = menu.urunler.filter(function (u) { return u.kategori === k.id && (!q || u.ad.toLocaleLowerCase('tr-TR').indexOf(q) >= 0); });
+      if (!urunler.length) continue;
+      html += '<div class="menu-grup"><h3>' + E(k.ad) + '</h3>';
+      for (const u of urunler) {
+        html += '<div class="urun-satir' + (u.mevcut ? '' : ' tukendi') + '" data-urun="' + E(u.id) + '">' +
+          '<img src="' + E(u.resim) + '" alt="" loading="lazy">' +
+          '<div class="ad">' + E(u.ad) + '<small>' + E(u.aciklama || '') + '</small></div>' +
+          '<label class="fiyat-girdi" title="Tam porsiyon fiyatı">Tam <input type="number" min="1" step="1" value="' + E(u.fiyat) + '" data-tam aria-label="' + E(u.ad) + ' tam fiyat"></label>' +
+          '<label class="fiyat-girdi" title="Yarım porsiyon fiyatı (yoksa boş)">Yarım <input type="number" min="1" step="1" value="' + (u.yarimFiyat == null ? '' : E(u.yarimFiyat)) + '" placeholder="yok" data-yarim aria-label="' + E(u.ad) + ' yarım fiyat"></label>' +
+          '<button type="button" class="durum-dugme ' + (u.mevcut ? 'durum-dugme--var' : 'durum-dugme--yok') + '" data-mevcut>' + (u.mevcut ? '✓ Satışta' : '✕ Tükendi') + '</button>' +
+          '<button type="button" class="kaydet" data-kaydet disabled>Kaydet</button>' +
+        '</div>';
+      }
+      html += '</div>';
+    }
+    kok.innerHTML = html || '<div class="bos-mesaj">Aramaya uyan yemek yok.</div>';
+  }
+
+  function satirDegistiMi(satir) {
+    const id = satir.dataset.urun;
+    const u = menu.urunler.find(function (x) { return x.id === id; });
+    if (!u) return false;
+    const tam = Number(satir.querySelector('[data-tam]').value);
+    const yarimHam = satir.querySelector('[data-yarim]').value.trim();
+    const yarim = yarimHam === '' ? null : Number(yarimHam);
+    return tam !== u.fiyat || yarim !== u.yarimFiyat;
+  }
+
+  document.getElementById('menuYonetim').addEventListener('input', function (ev) {
+    const satir = ev.target.closest('.urun-satir');
+    if (!satir) return;
+    const btn = satir.querySelector('[data-kaydet]');
+    const kirli = satirDegistiMi(satir);
+    btn.disabled = !kirli;
+    btn.classList.toggle('kirli', kirli);
+    btn.textContent = kirli ? 'Kaydet •' : 'Kaydet';
+  });
+
+  document.getElementById('menuYonetim').addEventListener('click', async function (ev) {
+    const btn = ev.target.closest('button');
+    if (!btn) return;
+    const satir = btn.closest('.urun-satir');
+    if (!satir) return;
+    const id = satir.dataset.urun;
+    const u = menu.urunler.find(function (x) { return x.id === id; });
+    if (!u) return;
+
+    if (btn.dataset.mevcut != null) {
+      btn.disabled = true;
+      try {
+        const yeni = await KB.istek('/api/menu/' + encodeURIComponent(id), { yontem: 'PATCH', govde: { mevcut: !u.mevcut } });
+        Object.assign(u, yeni);
+        satir.classList.toggle('tukendi', !u.mevcut);
+        btn.className = 'durum-dugme ' + (u.mevcut ? 'durum-dugme--var' : 'durum-dugme--yok');
+        btn.textContent = u.mevcut ? '✓ Satışta' : '✕ Tükendi';
+        btn.disabled = false;
+        KB.bildir(u.mevcut ? u.ad + ' yeniden satışta' : u.ad + ' tükendi olarak işaretlendi — müşteri menüsünde anında görünür', 'tamam');
+      } catch (e) { KB.bildir(e.message, 'hata'); btn.disabled = false; }
+      return;
+    }
+
+    if (btn.dataset.kaydet != null) {
+      const tam = Number(satir.querySelector('[data-tam]').value);
+      const yarimHam = satir.querySelector('[data-yarim]').value.trim();
+      const govde = { fiyat: tam };
+      if (yarimHam === '') { if (u.yarimFiyat != null) govde.yarimFiyat = null; }
+      else govde.yarimFiyat = Number(yarimHam);
+      btn.disabled = true;
+      try {
+        const yeni = await KB.istek('/api/menu/' + encodeURIComponent(id), { yontem: 'PATCH', govde: govde });
+        Object.assign(u, yeni);
+        KB.bildir(u.ad + ': yeni fiyat ' + KB.tl(u.fiyat) + (u.yarimFiyat != null ? ' / yarım ' + KB.tl(u.yarimFiyat) : '') + ' — açık siparişler eski fiyattan devam eder', 'tamam');
+        menuCiz();
+        if (seciliGun === bugun) gunYukle();
+      } catch (e) {
+        KB.bildir(e.message, 'hata');
+        btn.disabled = false;
+      }
+    }
+  });
+
+  document.getElementById('urunAra').addEventListener('input', function (ev) {
+    arama = ev.target.value.trim();
+    menuCiz();
+  });
+
+  // ---------- Canlı ----------
+  function canliGuncelle(acik) {
+    const el = document.getElementById('canli');
+    el.textContent = acik ? 'Canlı' : 'Bağlantı bekleniyor…';
+    el.classList.toggle('kopuk', !acik);
+  }
+  function aktifGirdiVar() {
+    const a = document.activeElement;
+    return a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && document.getElementById('menuYonetim').contains(a);
+  }
+  function tazele() {
+    gunleriYukle().then(function () { return gunYukle(); }).catch(function () {});
+    if (seciliGun === bugun) { gunleriYukle().then(gunYukle).catch(function () {}); }
+  }
+
+  KB.canliBaglan(function (olay) {
+    if (olay.tur === 'baglanti') { canliGuncelle(true); tazele(); return; }
+    canliGuncelle(true);
+    if (olay.tur === 'odeme' || olay.tur === 'siparis') {
+      if (seciliGun === bugun || olay.tur === 'odeme') gunleriYukle().then(function () { if (seciliGun === bugun) gunYukle(); });
+      if (seciliGun === bugun) gunYukle();
+    }
+    if (olay.tur === 'menu' && !aktifGirdiVar()) {
+      menuYukle().catch(function () {});
+    }
+  });
+
+  // ---------- Başlat ----------
+  gunleriYukle().then(gunYukle).catch(function (e) {
+    document.getElementById('kuplar').innerHTML = '<div class="kart">Veri yüklenemedi: ' + E(e.message) + '</div>';
+  });
+  menuYukle().catch(function (e) { document.getElementById('menuYonetim').innerHTML = '<div class="yukleniyor">Menü yüklenemedi: ' + E(e.message) + '</div>'; });
+})();
+</script>
+</body>
+</html>

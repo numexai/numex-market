@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kazan Başı — Esnaf Lokantası</title>
+<meta name="description" content="Kazan Başı esnaf lokantası: masadan sipariş, mutfak ekranı, garson tableti ve patron paneli tek sistemde.">
+<link rel="stylesheet" href="assets/css/app.css">
+<style>
+  .kapak { position: relative; min-height: 88vh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; background: #1a120c; }
+  .kapak img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+  .kapak::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,6,.25) 0%, rgba(20,12,6,.05) 35%, rgba(20,12,6,.82) 100%); }
+  .kapak-icerik { position: relative; z-index: 1; width: min(1120px, 92%); margin: 0 auto; padding: 64px 0 48px; }
+  .kapak .ust-yazi { display: inline-block; letter-spacing: .28em; text-transform: uppercase; font-size: 13px; font-weight: 700; color: #ffd998; margin-bottom: 10px; }
+  .kapak h1 { font-size: clamp(44px, 8vw, 96px); margin: 0 0 8px; text-shadow: 0 3px 24px rgba(0,0,0,.5); letter-spacing: -.01em; }
+  .kapak p { font-size: clamp(17px, 2.2vw, 22px); margin: 0 0 26px; max-width: 640px; text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .kapak-dugmeler { display: flex; flex-wrap: wrap; gap: 12px; }
+  .kapak .dugme--kiremit { background: #e5a23a; color: #2a1a12; font-size: 17px; min-height: 54px; padding: 12px 26px; }
+  .kapak .dugme--kiremit:hover { background: #f0b24e; }
+  .kapak .dugme--cizgi { color: #fff; border-color: rgba(255,255,255,.7); background: rgba(20,12,6,.25); backdrop-filter: blur(4px); }
+  .kapak .dugme--cizgi:hover { background: rgba(255,255,255,.15); }
+
+  .bolum { width: min(1120px, 92%); margin: 0 auto; padding: 64px 0; }
+  .bolum h2 { font-size: clamp(28px, 4vw, 40px); margin-bottom: 12px; }
+  .bolum .giris { font-size: 18px; color: var(--kahve-acik); max-width: 720px; margin: 0 0 34px; }
+
+  .hikaye { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+  .hikaye p { font-size: 17px; margin: 0 0 14px; }
+  .imza { font-family: var(--serif); font-style: italic; font-size: 19px; color: var(--kiremit-koyu); }
+  .istatistik { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .istatistik div { background: var(--kagit); border-radius: var(--radius); padding: 20px; box-shadow: var(--golge); border-top: 4px solid var(--altin); }
+  .istatistik b { display: block; font-family: var(--serif); font-size: 34px; color: var(--kiremit); line-height: 1; }
+  .istatistik span { font-size: 14px; color: var(--kahve-acik); }
+
+  .panolar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .pano { display: flex; flex-direction: column; background: var(--kagit); border-radius: var(--radius); box-shadow: var(--golge); overflow: hidden; text-decoration: none; color: inherit; border: 1px solid #eadfcd; transition: transform .15s, box-shadow .15s; }
+  .pano:hover { transform: translateY(-3px); box-shadow: var(--golge-buyuk); }
+  .pano .renk { height: 8px; }
+  .pano .ic { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
+  .pano h3 { font-size: 22px; margin-bottom: 6px; }
+  .pano p { font-size: 14.5px; color: var(--kahve-acik); margin: 0 0 16px; flex: 1; }
+  .pano .git { font-weight: 700; color: var(--kiremit); font-size: 15px; }
+  .pano--menu .renk { background: var(--kiremit); }
+  .pano--mutfak .renk { background: #1c1613; }
+  .pano--garson .renk { background: var(--yesil); }
+  .pano--patron .renk { background: var(--altin); }
+
+  .kayit { background: var(--kahve); color: #f6eee0; border-radius: 22px; padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+  .kayit h2 { color: #fff; }
+  .kayit p { margin: 0 0 12px; color: #e7d8c4; }
+  .kayit .satir { display: flex; gap: 10px; flex-wrap: wrap; }
+  .kayit code { background: rgba(255,255,255,.12); padding: 3px 8px; border-radius: 6px; font-size: 14px; }
+  .saatler { background: rgba(255,255,255,.07); border-radius: 16px; padding: 22px 24px; }
+  .saatler div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed rgba(255,255,255,.2); font-size: 15.5px; }
+  .saatler div:last-child { border-bottom: 0; }
+
+  footer { text-align: center; padding: 30px 16px 46px; color: var(--kahve-acik); font-size: 14px; }
+
+  @media (max-width: 900px) {
+    .hikaye, .kayit { grid-template-columns: 1fr; }
+    .panolar { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .panolar { grid-template-columns: 1fr; }
+    .kapak { min-height: 80vh; }
+    .kayit { padding: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="kapak">
+  <img src="assets/img/hero.png" alt="Kazan Başı lokantasının içi: bakır kazanlarda buharı tüten kuru fasulye, pilav ve sebze yemekleri">
+  <div class="kapak-icerik">
+    <span class="ust-yazi">Esnaf Lokantası · 1987</span>
+    <h1>Kazan Başı</h1>
+    <p>Bakır kazanlar sabah beşte ocakta. Öğlen buharı tüter, akşam hesabı temiz kapanır. Sipariş masadan mutfağa, mutfaktan garsona; hepsi tek sistemde.</p>
+    <div class="kapak-dugmeler">
+      <a class="dugme dugme--kiremit" href="menu.html?masa=3">Masadan Sipariş Ver</a>
+      <a class="dugme dugme--cizgi" href="mutfak.html">Mutfak Ekranı</a>
+      <a class="dugme dugme--cizgi" href="garson.html">Garson Tableti</a>
+      <a class="dugme dugme--cizgi" href="patron.html">Patron Paneli</a>
+    </div>
+  </div>
+</header>
+
+<section class="bolum">
+  <div class="hikaye">
+    <div>
+      <h2>Aynı ocak, aynı kazan, kırk masa</h2>
+      <p>Kazan Başı bir mahalle lokantasıdır: kuru fasulyesi düdüklüde değil bakır kazanda pişer, pilavı tane tane olur, çorbanın üstüne tereyağı kokusu siner. Vitrinde zeytinyağlılar, buzdolabında soğuk ayran, tezgahta fırından yeni çıkmış sütlaç durur.</p>
+      <p>Artık her masanın üstünde bir karekod var. Müşteri telefonundan menüye bakar, tam ya da yarım porsiyon seçer, “soğansız” diye not düşer ve siparişi gönderir. Sipariş anında mutfaktaki büyük ekrana düşer; garson tabletinde masa rengi değişir; patron gün sonunda kasanın ve kazanın hesabını tek ekranda görür.</p>
+      <p class="imza">“Yemek sıcak, hesap açık, gönül tok olsun.”</p>
+    </div>
+    <div class="istatistik">
+      <div><b>40</b><span>masa, tek plan</span></div>
+      <div><b>30</b><span>çeşit günlük yemek</span></div>
+      <div><b>5</b><span>kategori: çorba, ana yemek, zeytinyağlı, tatlı, içecek</span></div>
+      <div><b>0</b><span>kaybolan sipariş — sunucu yeniden başlasa da yerinde</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" style="padding-top: 8px;">
+  <h2>Sistemin dört ekranı</h2>
+  <p class="giris">Her ekran kendi işine bakar, hepsi aynı anda canlıdır: bir yerde değişen şey diğerlerinde sayfa yenilemeden görünür.</p>
+  <div class="panolar">
+    <a class="pano pano--menu" href="menu.html?masa=3">
+      <div class="renk"></div>
+      <div class="ic">
+        <h3>Müşteri Menüsü</h3>
+        <p>Karekoddan masa numarası gelir. Kategoriler, fotoğraflar, tam/yarım porsiyon, not yazma, sepet ve sipariş. Tükenen yemek anında “tükendi” görünür.</p>
+        <span class="git">Menüyü aç →</span>
+      </div>
+    </a>
+    <a class="pano pano--mutfak" href="mutfak.html">
+      <div class="renk"></div>
+      <div class="ic">
+        <h3>Mutfak Ekranı</h3>
+        <p>Gelen siparişler Yeni / Hazırlanıyor / Hazır sütunlarında. Her siparişin kaç dakikadır beklediği yazar; 15 dakikayı geçen kırmızı yanar, yeni siparişte ses çalar.</p>
+        <span class="git">Mutfak ekranını aç →</span>
+      </div>
+    </a>
+    <a class="pano pano--garson" href="garson.html">
+      <div class="renk"></div>
+      <div class="ic">
+        <h3>Garson Tableti</h3>
+        <p>40 masanın planı: boş, dolu, hesap istedi, hazır yemek bekliyor. Masaya dokununca siparişler ve hesap; nakit, kart ya da bölerek ödeme.</p>
+        <span class="git">Garson tabletini aç →</span>
+      </div>
+    </a>
+    <a class="pano pano--patron" href="patron.html">
+      <div class="renk"></div>
+      <div class="ic">
+        <h3>Patron Paneli</h3>
+        <p>Bugünün cirosu, en çok satan 10 yemek, saatlik yoğunluk grafiği, geçmiş 7 gün. Biten yemeği tek dokunuşla kaldır, fiyatı değiştir.</p>
+        <span class="git">Patron panelini aç →</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="bolum" style="padding-top: 8px;">
+  <div class="kayit">
+    <div>
+      <h2>Masadaki karekod</h2>
+      <p>Her masanın karekodu menüyü o masa numarasıyla açar:</p>
+      <p class="satir"><code>menu.html?masa=7</code> → 7 numaralı masa</p>
+      <p style="margin-top:14px;">Karekod okutulduğunda adres doğrudan menüye gider; masa numarası karekodun içindedir, müşteri elle yazmaz.</p>
+      <p class="satir" style="margin-top:16px;"><a class="dugme dugme--kiremit" href="qr.html">40 Masa Karekodu</a></p>
+    </div>
+    <div class="saatler">
+      <div><span>Öğle servisi</span><b>11:00 – 15:30</b></div>
+      <div><span>Akşam servisi</span><b>17:00 – 21:30</b></div>
+      <div><span>Adres</span><b>Çarşı Caddesi No: 14</b></div>
+      <div><span>Telefon</span><b>0212 555 14 14</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>Kazan Başı Esnaf Lokantası · Sipariş, mutfak, garson ve kasa tek sistemde</footer>
+
+</body>
+</html>
