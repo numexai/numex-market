@@ -1,12 +1,19 @@
 name: Market eşitle
-# numexai.com.tr vitrinindeki uygulama sayılarını README'ye ve karta (gorseller/banner.png), uygulamaların kaynak kodunu
-# uygulamalar/ klasörüne her gün işler; geride kalmasın.
+# Numex Market'in tek kaynağı numexai.com.tr Market listesidir (/api/hub/apps). Liste koşu başında BİR KEZ alınır; README
+# (scripts/README.sablon.md'den), kart (gorseller/banner.png), uygulamalar/ ve Hugging Face Space hep bu aynı listeden üretilir.
+# Ne zaman: Market'te uygulama yayınlanınca sunucu repository_dispatch (market-yayin) gönderir; ayrıca her gece eksikleri tamamlar.
 on:
   schedule:
     - cron: '37 3 * * *'   # her gün 06:37 (TSİ) — numex_nedir ve .github bundan sonra çalışır
+  repository_dispatch:
+    types: [market-yayin]  # backend/utils/marketEsitle.js (numexai.com.tr) — yayından birkaç dakika sonra
   workflow_dispatch: {}
 permissions:
   contents: write
+# Üst üste gelen yayınlar sıraya girer; aynı anda iki koşu aynı dala yazmaz.
+concurrency:
+  group: market-esitle
+  cancel-in-progress: false
 jobs:
   esitle:
     runs-on: ubuntu-latest
@@ -19,7 +26,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Sayıları yenile
+      - name: Market listesini al (tek kaynak)
+        env:
+          TETIKLEYEN: ${{ github.event_name }}
+          YAYINLANAN: ${{ toJSON(github.event.client_payload.uygulamalar) }}
+        run: |
+          echo "Tetikleyen: $TETIKLEYEN ${YAYINLANAN:+— yayınlanan: $YAYINLANAN}"
+          curl -sf --retry 3 --retry-delay 10 -H 'accept: application/json' https://www.numexai.com.tr/api/hub/apps -o "$RUNNER_TEMP/market.json"
+          echo "MARKET_KAYNAK=$RUNNER_TEMP/market.json" >> "$GITHUB_ENV"
+          echo "MARKET_INDIR=https://www.numexai.com.tr/api/hub/download/" >> "$GITHUB_ENV"
+      - name: Sayıları ve README'yi yenile
         run: node scripts/market-esitle.mjs
         env:
           MARKET_SAYAC: gorseller/kaynak/veri.json
@@ -35,10 +51,10 @@ jobs:
         run: node scripts/uygulama-esitle.mjs
       - name: Değiştiyse kaydet
         run: |
-          if [ -z "$(git status --porcelain -- README.md gorseller uygulamalar)" ]; then echo "değişiklik yok"; exit 0; fi
+          if [ -z "$(git status --porcelain -- README.md gorseller uygulamalar scripts/uygulama-surumleri.json)" ]; then echo "değişiklik yok"; exit 0; fi
           git config user.name "Numex AI"
           git config user.email "destek@numexai.com.tr"
-          git add README.md gorseller uygulamalar
+          git add README.md gorseller uygulamalar scripts/uygulama-surumleri.json
           git commit -m "Market güncellendi (numexai.com.tr vitrininden)"
           git push
       - name: Hugging Face Space'e yayımla
@@ -58,7 +74,26 @@ jobs:
           find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .gitattributes -exec rm -rf {} +
           cp -a "$GITHUB_WORKSPACE/uygulamalar/." ./
           { cat "$GITHUB_WORKSPACE/scripts/hf-space.md"; echo; tail -n +2 "$GITHUB_WORKSPACE/uygulamalar/README.md"; } > README.md
+          # HF, uzantısı ne olursa olsun ikili (NUL baytlı / UTF-8 olmayan) ya da 10 MB üstü dosyayı LFS'siz kabul etmiyor
+          # (ör. numex-data-store/vendor/xlsx.full.min.js → "Your push was rejected because it contains binary files").
+          python3 - > "$RUNNER_TEMP/ikili.txt" <<'PY'
+          import os
+          for kok, dizinler, dosyalar in os.walk('.'):
+              dizinler[:] = [d for d in dizinler if d != '.git']
+              for ad in dosyalar:
+                  yol = os.path.join(kok, ad)[2:]
+                  if yol == '.gitattributes' or os.path.islink(yol): continue
+                  veri = open(yol, 'rb').read()
+                  try:
+                      veri.decode('utf-8'); ikili = b'\0' in veri
+                  except UnicodeDecodeError:
+                      ikili = True
+                  if ikili or len(veri) > 10_000_000: print(yol)
+          PY
+          while IFS= read -r f; do git lfs track --filename "$f" > /dev/null; done < "$RUNNER_TEMP/ikili.txt"
+          echo "LFS'e giden uzantısız ikili dosya: $(wc -l < "$RUNNER_TEMP/ikili.txt")"
           git add -A
           if git diff --cached --quiet; then echo "Space güncel"; exit 0; fi
           git -c user.name="Numex AI" -c user.email="destek@numexai.com.tr" commit -qm "Numex Market eşitlendi"
-          git push
+          for deneme in 1 2 3; do git push && exit 0; echo "push olmadı ($deneme/3), 30 sn sonra yeniden"; sleep 30; done
+          exit 1
