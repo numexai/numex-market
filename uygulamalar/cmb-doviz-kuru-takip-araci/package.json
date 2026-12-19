@@ -1,0 +1,16 @@
+{
+  "name": "tcmb-kur-takip",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TCMB açık kur verisiyle çalışan döviz takip aracı (dış paket kullanmaz, Node çekirdek modülleri + node:sqlite)",
+  "main": "kur.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "bugun": "node kur.js bugun",
+    "panel": "node kur.js panel"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

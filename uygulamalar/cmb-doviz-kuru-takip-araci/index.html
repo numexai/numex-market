@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TCMB Döviz Kuru Paneli</title>
+<link rel="icon" href="data:,">
+<noscript><meta http-equiv="refresh" content="0; url=/?ssr=1"></noscript>
+<style>
+  :root { --zemin:#f4f6f8; --kart:#ffffff; --yazi:#1c2430; --soluk:#5b6776; --cizgi:#dfe4ea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--zemin); color:var(--yazi); font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height:1.45; }
+  .kap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 48px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--soluk); font-size: 14px; }
+  .uyari { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #fff4e5; border: 1px solid #f0c48a; color: #7a4700; font-size: 14px; }
+  .bilgi { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: #eaf2fd; border: 1px solid #b9d3f5; color: #1c4c8a; font-size: 14px; }
+  h2 { font-size: 16px; margin: 28px 0 10px; color: var(--yazi); }
+  .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(16,24,40,0.04); }
+  .kart-ust { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+  .kart-kod { font-size: 20px; font-weight: 700; }
+  .kart-ad { font-size: 13px; color: var(--soluk); }
+  .kart-satir { display: flex; justify-content: space-between; padding: 4px 0; border-top: 1px dashed var(--cizgi); font-size: 15px; }
+  .kart-satir span { color: var(--soluk); }
+  .panel { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 18px 18px 10px; box-shadow: 0 1px 2px rgba(16,24,40,0.04); }
+  .lejant { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--soluk); margin-bottom: 6px; }
+  .lejant-oge { display: inline-flex; align-items: center; gap: 7px; }
+  .cizgi { display: inline-block; width: 22px; height: 3px; border-radius: 2px; }
+  .grafik { width: 100%; height: auto; display: block; }
+  .bos { color: var(--soluk); font-size: 14px; padding: 24px 0; margin: 0; }
+  details { margin-top: 22px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 12px; padding: 12px 16px; }
+  summary { cursor: pointer; font-size: 14px; color: var(--soluk); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--cizgi); }
+  th { color: var(--soluk); font-weight: 600; }
+  td.sayi, th.sayi { text-align: right; font-variant-numeric: tabular-nums; }
+  td.yok { color: var(--soluk); font-style: italic; }
+  code { background: #eef1f4; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  footer { margin-top: 22px; font-size: 12px; color: var(--soluk); }
+</style>
+</head>
+<body>
+<div class="kap">
+  <header>
+    <h1>TCMB Döviz Kuru Paneli</h1>
+    <p id="kaynak">Kaynak: Türkiye Cumhuriyet Merkez Bankası açık kur verisi (tcmb.gov.tr) &middot; kurlar yükleniyor…</p>
+  </header>
+  <div id="notlar"></div>
+  <h2 id="bugun-baslik">Bugünün kurları</h2>
+  <div id="kartlar" class="kartlar"><p class="bos">Kurlar yükleniyor…</p></div>
+
+  <h2 id="grafik-baslik">Son 30 günün USD ve EUR satış kuru</h2>
+  <div class="panel">
+    <div class="lejant" id="lejant"></div>
+    <div id="grafik"><p class="bos">Kurlar yükleniyor…</p></div>
+  </div>
+
+  <details>
+    <summary>Günlük değerler tablosu</summary>
+    <table>
+      <thead><tr><th>Tarih</th><th>Gün</th><th class="sayi">USD satış</th><th class="sayi">EUR satış</th></tr></thead>
+      <tbody id="tablo"></tbody>
+    </table>
+  </details>
+
+  <footer>Veriler TCMB bültenlerinden alınır; hafta sonu ve resmi tatillerde bülten yayınlanmaz. Grafik kütüphanesiz, saf SVG ile çizilir.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var ANA_KODLAR = ['USD', 'EUR', 'GBP'];
+  var GUN_ADLARI = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
+  var bicim4 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+  var bicim2 = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  function $(id) { return document.getElementById(id); }
+
+  function sayiYaz(n, basamak) {
+    if (n == null || !Number.isFinite(n)) return '-';
+    return basamak === 2 ? bicim2.format(n) : bicim4.format(n);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function gunAdi(iso) { return GUN_ADLARI[new Date(iso + 'T00:00:00Z').getUTCDay()]; }
+  function kisaTarih(iso) { var p = iso.split('-'); return p[2] + '.' + p[1]; }
+  function kurBul(kurlar, kod) {
+    if (!Array.isArray(kurlar)) return null;
+    for (var i = 0; i < kurlar.length; i++) if (kurlar[i].kod === kod) return kurlar[i];
+    return null;
+  }
+
+  // Sunucudaki lib/panel.js svgGrafik ile aynı çizim: kütüphanesiz, saf SVG.
+  function svgGrafik(seriler, gunler, genislik, yukseklik) {
+    var sol = 76, sag = 62, ust = 20, alt = 44;
+    var icW = genislik - sol - sag;
+    var icH = yukseklik - ust - alt;
+
+    var degerler = [];
+    seriler.forEach(function (s) { s.noktalar.forEach(function (n) { degerler.push(n.deger); }); });
+    if (degerler.length === 0) return '';
+
+    var enAz = Math.min.apply(null, degerler);
+    var enCok = Math.max.apply(null, degerler);
+    var fark = enCok - enAz || Math.max(Math.abs(enAz) * 0.02, 0.01);
+    enAz -= fark * 0.1;
+    enCok += fark * 0.1;
+
+    var indis = {};
+    gunler.forEach(function (t, i) { indis[t] = i; });
+    function x(t) { return sol + (gunler.length <= 1 ? icW / 2 : (indis[t] / (gunler.length - 1)) * icW); }
+    function y(d) { return ust + (1 - (d - enAz) / (enCok - enAz)) * icH; }
+
+    var p = [];
+    p.push('<svg viewBox="0 0 ' + genislik + ' ' + yukseklik + '" role="img" aria-label="Son ' + gunler.length + ' günün USD ve EUR satış kuru çizgi grafiği" xmlns="http://www.w3.org/2000/svg" class="grafik">');
+
+    var adim = 4;
+    for (var i = 0; i <= adim; i++) {
+      var deger = enAz + ((enCok - enAz) * i) / adim;
+      var py = y(deger);
+      p.push('<line x1="' + sol + '" y1="' + py.toFixed(1) + '" x2="' + (genislik - sag) + '" y2="' + py.toFixed(1) + '" stroke="#dfe4ea" stroke-width="1"/>');
+      p.push('<text x="' + (sol - 8) + '" y="' + (py + 4).toFixed(1) + '" text-anchor="end" font-size="12" fill="#5b6776">' + sayiYaz(deger, 2) + '</text>');
+    }
+
+    gunler.forEach(function (t, idx) {
+      var sonuncu = idx === gunler.length - 1;
+      if (idx % 5 !== 0 && !sonuncu) return;
+      var px = x(t);
+      p.push('<line x1="' + px.toFixed(1) + '" y1="' + ust + '" x2="' + px.toFixed(1) + '" y2="' + (ust + icH) + '" stroke="#eef1f4" stroke-width="1"/>');
+      p.push('<text x="' + px.toFixed(1) + '" y="' + (yukseklik - 18) + '" text-anchor="' + (sonuncu ? 'end' : 'middle') + '" font-size="12" fill="#5b6776">' + kisaTarih(t) + '</text>');
+    });
+    p.push('<line x1="' + sol + '" y1="' + (ust + icH) + '" x2="' + (genislik - sag) + '" y2="' + (ust + icH) + '" stroke="#9aa5b1" stroke-width="1"/>');
+
+    seriler.forEach(function (s) {
+      if (!s.noktalar.length) return;
+      var yol = s.noktalar.map(function (n, idx) {
+        return (idx === 0 ? 'M' : 'L') + x(n.tarih).toFixed(1) + ' ' + y(n.deger).toFixed(1);
+      }).join(' ');
+      p.push('<path d="' + yol + '" fill="none" stroke="' + s.renk + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+      s.noktalar.forEach(function (n) {
+        p.push('<circle cx="' + x(n.tarih).toFixed(1) + '" cy="' + y(n.deger).toFixed(1) + '" r="3" fill="#ffffff" stroke="' + s.renk + '" stroke-width="2"><title>' + esc(n.tarih + ' ' + s.ad + ': ' + sayiYaz(n.deger)) + '</title></circle>');
+      });
+      var son = s.noktalar[s.noktalar.length - 1];
+      p.push('<text x="' + (x(son.tarih) + 8).toFixed(1) + '" y="' + (y(son.deger) + 4).toFixed(1) + '" font-size="12" font-weight="600" fill="' + s.renk + '">' + sayiYaz(son.deger, 2) + '</text>');
+    });
+
+    p.push('</svg>');
+    return p.join('\n');
+  }
+
+  function ciz(veri) {
+    var bugun = veri.bugun || {};
+    var b = bugun.durum === 'veri' ? bugun : null;
+    var gunler = veri.gunler || [];
+    var seriler = veri.seriler || [];
+    var sonuclar = veri.sonuclar || [];
+
+    $('kaynak').innerHTML = 'Kaynak: Türkiye Cumhuriyet Merkez Bankası açık kur verisi (tcmb.gov.tr)' +
+      (b ? ' &middot; Bülten: ' + esc(b.tarih) + ' (' + esc(gunAdi(b.tarih)) + ')' : '') +
+      (b && b.kaynak === 'onbellek' ? ' &middot; yerel önbellek' : '');
+
+    var notlar = [];
+    if (!b) {
+      notlar.push('<div class="uyari">' + esc(bugun.mesaj || 'Bugünün kurları alınamadı.') + '</div>');
+    } else {
+      if (bugun.cevrimdisi || veri.cevrimdisi) {
+        notlar.push('<div class="uyari">' + esc(bugun.cevrimdisi || veri.cevrimdisi) + ' Saklanan yerel veri gösteriliyor (son bülten: ' + esc(bugun.tarih) + ').</div>');
+      }
+      if (bugun.bugun && bugun.tarih !== bugun.bugun) {
+        notlar.push('<div class="bilgi">Bugün (' + esc(bugun.bugun) + ') TCMB bülteni yayınlamıyor; gösterilen son bülten ' + esc(bugun.tarih) + ' tarihli.</div>');
+      }
+    }
+    $('notlar').innerHTML = notlar.join('');
+
+    $('bugun-baslik').textContent = 'Bugünün kurları' + (b ? ' — ' + b.tarih : '');
+    if (b) {
+      $('kartlar').innerHTML = ANA_KODLAR.map(function (kod) {
+        var k = kurBul(b.kurlar, kod);
+        if (!k) return '';
+        return '<div class="kart">' +
+          '<div class="kart-ust"><span class="kart-kod">' + esc(k.kod) + '</span><span class="kart-ad">' + esc(k.isim) + '</span></div>' +
+          '<div class="kart-satir"><span>Alış</span><b>' + sayiYaz(k.alis) + '</b></div>' +
+          '<div class="kart-satir"><span>Satış</span><b>' + sayiYaz(k.satis) + '</b></div>' +
+          '</div>';
+      }).join('\n');
+    } else {
+      $('kartlar').innerHTML = '<p class="bos">Bugünün kurları gösterilemiyor.</p>';
+    }
+
+    $('grafik-baslik').textContent = 'Son ' + gunler.length + ' günün USD ve EUR satış kuru';
+    $('lejant').innerHTML = seriler.map(function (s) {
+      return '<span class="lejant-oge"><span class="cizgi" style="background:' + s.renk + '"></span>' + esc(s.ad) + '</span>';
+    }).join('');
+
+    var svg = svgGrafik(seriler, gunler, 920, 360);
+    $('grafik').innerHTML = svg || '<p class="bos">Grafik için yeterli kur verisi yok.</p>';
+
+    $('tablo').innerHTML = gunler.map(function (t, i) {
+      var r = sonuclar[i];
+      var usd = r && r.durum === 'veri' ? kurBul(r.kurlar, 'USD') : null;
+      var eur = r && r.durum === 'veri' ? kurBul(r.kurlar, 'EUR') : null;
+      if (!usd && !eur) {
+        var etiket = r && r.durum === 'hata' ? 'alınamadı' : ('yayın yok' + (r && r.neden ? ' (' + r.neden + ')' : ''));
+        return '<tr><td>' + esc(t) + '</td><td>' + esc(gunAdi(t)) + '</td><td colspan="2" class="yok">' + esc(etiket) + '</td></tr>';
+      }
+      return '<tr><td>' + esc(t) + '</td><td>' + esc(gunAdi(t)) + '</td><td class="sayi">' + (usd ? sayiYaz(usd.satis) : '-') + '</td><td class="sayi">' + (eur ? sayiYaz(eur.satis) : '-') + '</td></tr>';
+    }).join('');
+  }
+
+  function hataGoster(mesaj) {
+    $('kaynak').textContent = 'Kaynak: Türkiye Cumhuriyet Merkez Bankası açık kur verisi (tcmb.gov.tr)';
+    $('notlar').innerHTML = '<div class="uyari"><b>Panel verisi yüklenemedi.</b> ' + esc(mesaj) +
+      '<br>Sunucu çalışmıyor olabilir. Proje klasöründe terminalden <code>npm start</code> komutunu çalıştırın (ya da <code>node kur.js panel</code>), ardından bu sayfayı yenileyin.</div>';
+    $('kartlar').innerHTML = '<p class="bos">Bugünün kurları gösterilemiyor.</p>';
+    $('grafik').innerHTML = '<p class="bos">Grafik için kur verisi alınamadı.</p>';
+    $('tablo').innerHTML = '';
+  }
+
+  fetch('api/kurlar', { cache: 'no-store' })
+    .then(function (y) {
+      if (!y.ok) throw new Error('Sunucu HTTP ' + y.status + ' döndürdü');
+      return y.json();
+    })
+    .then(ciz)
+    .catch(function (e) { hataGoster(e && e.message ? e.message : String(e)); });
+})();
+</script>
+</body>
+</html>

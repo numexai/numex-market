@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mürekkep Kırtasiye — Defter, Kalem, Boya ve Masa Üstü</title>
+  <meta name="description" content="Mürekkep Kırtasiye: el seçimi deri defterler, dolma kalemler, suluboyalar, kanvas çanta ve ahşap masa düzenleyiciler.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e2a44'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' fill='%23f6f0e4'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="ust">
+  <div class="ust-ic">
+    <a class="marka" href="#top" aria-label="Mürekkep Kırtasiye ana sayfa">
+      <span class="marka-isaret" aria-hidden="true">M</span>
+      <span class="marka-yazi">Mürekkep<small>kırtasiye · 1987'den beri</small></span>
+    </a>
+
+    <nav class="menu" aria-label="Ana menü">
+      <a href="#urunler">Ürünler</a>
+      <a href="#kategoriler">Kategoriler</a>
+      <a href="#hakkimizda">Hakkımızda</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+
+    <div class="ust-araclar">
+      <label class="arama">
+        <span class="gizli">Ürün ara</span>
+        <input id="arama" type="search" placeholder="Ürün ara: defter, kalem…" autocomplete="off">
+      </label>
+      <button class="sepet-dugme" id="sepetAc" type="button" aria-label="Sepeti aç" aria-controls="sepet" aria-expanded="false">
+        Sepet <span class="sepet-sayi" id="sepetSayi" aria-live="polite">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="kapak" id="top" aria-labelledby="kapakBaslik">
+  <div class="kapak-ic">
+    <div class="kapak-icerik">
+      <p class="kapak-ust">Kırtasiyenin sakin hâli</p>
+      <h1 id="kapakBaslik">İyi bir sayfa, doğru kalemle başlar.</h1>
+      <p class="kapak-metin">El seçimi deri defterler, dolma kalemler, suluboyalar ve masa üstü düzenleyiciler. Siparişiniz aynı gün kargoda.</p>
+      <div class="kapak-uygula">
+        <a class="dugme dugme-birincil" href="#urunler">Ürünlere göz at</a>
+        <a class="dugme dugme-ikincil" href="#hakkimizda">Dükkânı tanı</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="urunler-bolum icerik" id="urunler" aria-labelledby="urunlerBaslik">
+    <div class="bolum-bas">
+      <div>
+        <p class="bolum-ust">Koleksiyon</p>
+        <h2 id="urunlerBaslik">Öne çıkan ürünler</h2>
+      </div>
+      <p class="sonuc-bilgi" id="sonucBilgi" aria-live="polite"></p>
+    </div>
+
+    <div class="filtreler" id="kategoriler" role="group" aria-label="Kategoriye göre süz">
+      <button class="cip secili" type="button" data-kategori="Tümü" aria-pressed="true">Tümü</button>
+      <button class="cip" type="button" data-kategori="Defter &amp; Ajanda" aria-pressed="false">Defter &amp; Ajanda</button>
+      <button class="cip" type="button" data-kategori="Kalem" aria-pressed="false">Kalem</button>
+      <button class="cip" type="button" data-kategori="Boya" aria-pressed="false">Boya</button>
+      <button class="cip" type="button" data-kategori="Çanta" aria-pressed="false">Çanta</button>
+      <button class="cip" type="button" data-kategori="Ofis" aria-pressed="false">Ofis</button>
+    </div>
+
+    <div class="izgara" id="urunIzgara"></div>
+
+    <div class="bos-durum" id="bosDurum" hidden>
+      <h3>Aradığınız ürünü bulamadık</h3>
+      <p>Farklı bir kelime deneyin ya da tüm ürünlere dönün.</p>
+      <button class="dugme dugme-birincil" id="filtreSifirla" type="button">Tüm ürünleri göster</button>
+    </div>
+  </section>
+
+  <section class="hakkimizda icerik" id="hakkimizda" aria-labelledby="hakkimizdaBaslik">
+    <div>
+      <p class="bolum-ust">Dükkân</p>
+      <h2 id="hakkimizdaBaslik">1987'den beri aynı sokakta, aynı özenle.</h2>
+      <p>Mürekkep, bir aile dükkânı olarak kurulduğu günden bu yana kâğıdı, kalemi ve mürekkebi iyi tanıyan insanlarla seçiyor. Rafımızdaki her ürün, masamızda en az bir ay denenmeden dükkâna girmez.</p>
+      <p>Ambalajları geri dönüştürülebilir kâğıtla yapar, hediye paketini ücretsiz hazırlarız. Bir defterin nasıl açılacağını, bir kalemin nasıl tutulacağını sormaktan çekinmeyin; çayımız her zaman hazır.</p>
+    </div>
+    <ul class="hak-liste">
+      <li><strong>Aynı gün kargo</strong><span>14:00'a kadar verilen siparişler aynı gün yola çıkar.</span></li>
+      <li><strong>Elde seçim</strong><span>Her ürün, raflara girmeden önce dükkânda denenir.</span></li>
+      <li><strong>Ücretsiz hediye paketi</strong><span>Kraft kâğıt, kurdele ve el yazısıyla küçük bir not.</span></li>
+      <li><strong>500,00 ₺ üzeri ücretsiz kargo</strong><span>Türkiye'nin her yerine.</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="alt-bilgi" id="iletisim">
+  <div class="icerik">
+    <div class="alt-izgara">
+      <div>
+        <h3>Mürekkep Kırtasiye</h3>
+        <p>Kâğıdı, kalemi ve mürekkebi iyi tanıyan bir aile dükkânı. 1987'den beri aynı sokakta.</p>
+      </div>
+      <div>
+        <h3>Bize ulaşın</h3>
+        <ul>
+          <li>Moda Caddesi No: 42, Kadıköy / İstanbul</li>
+          <li><a href="tel:+902125550187">0212 555 01 87</a></li>
+          <li><a href="mailto:merhaba@murekkepkirtasiye.example">merhaba@murekkepkirtasiye.example</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Çalışma saatleri</h3>
+        <ul>
+          <li>Pazartesi – Cumartesi: 09:00 – 19:30</li>
+          <li>Pazar: 11:00 – 17:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alt-son">
+      <span>© 2026 Mürekkep Kırtasiye. Bu bir vitrin demosudur.</span>
+      <span>Ürün fotoğrafları Numex atölyesinde üretildi.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sepet çekmecesi -->
+<div class="perde" id="perde" hidden></div>
+
+<aside class="sepet" id="sepet" aria-label="Sepet" aria-hidden="true">
+  <div class="sepet-ust">
+    <h2>Sepetiniz</h2>
+    <button class="kapat-dugme" id="sepetKapat" type="button" aria-label="Sepeti kapat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="sepet-liste" id="sepetListe"></div>
+  <div class="sepet-alt" id="sepetAlt">
+    <p class="sepet-toplam"><span>Toplam</span><strong id="sepetTutar">0,00 ₺</strong></p>
+    <p class="sepet-not">500,00 ₺ üzeri siparişlerde kargo ücretsiz.</p>
+    <button class="dugme dugme-birincil" id="siparisTamam" type="button">Siparişi tamamla</button>
+    <p class="siparis-sonuc" id="siparisSonuc" role="status" hidden></p>
+  </div>
+</aside>
+
+<!-- Ürün detay penceresi -->
+<div class="pencere" id="urunPencere" role="dialog" aria-modal="true" aria-labelledby="pencereAd" hidden>
+  <div class="pencere-kutu">
+    <button class="kapat-dugme pencere-kapat" id="pencereKapat" type="button" aria-label="Pencereyi kapat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="pencere-foto"><img id="pencereFoto" src="" alt=""></div>
+    <div class="pencere-govde">
+      <p class="kart-kategori" id="pencereKategori"></p>
+      <h2 id="pencereAd"></h2>
+      <p class="pencere-aciklama" id="pencereAciklama"></p>
+      <ul class="pencere-ozellikler" id="pencereOzellikler"></ul>
+      <div class="pencere-alt">
+        <span class="fiyat" id="pencereFiyat"></span>
+        <button class="dugme dugme-birincil" id="pencereEkle" type="button">Sepete ekle</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

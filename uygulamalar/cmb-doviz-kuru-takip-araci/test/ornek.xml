@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="isokur.xsl"?>
+<Tarih_Date Tarih="03.11.2026" Date="11/03/2026" Bulten_No="2026/206">
+	<Currency CrossOrder="0" Kod="USD" CurrencyCode="USD">
+			<Unit>1</Unit>
+			<Isim>ABD DOLARI</Isim>
+			<CurrencyName>US DOLLAR</CurrencyName>
+			<ForexBuying>42.1000</ForexBuying>
+			<ForexSelling>42.1500</ForexSelling>
+			<BanknoteBuying>42.0500</BanknoteBuying>
+			<BanknoteSelling>42.2000</BanknoteSelling>
+			<CrossRateUSD/>
+			<CrossRateOther/>
+	</Currency>
+	<Currency CrossOrder="1" Kod="EUR" CurrencyCode="EUR">
+			<Unit>1</Unit>
+			<Isim>EURO</Isim>
+			<CurrencyName>EURO</CurrencyName>
+			<ForexBuying>48.2000</ForexBuying>
+			<ForexSelling>48.3000</ForexSelling>
+			<BanknoteBuying>48.1000</BanknoteBuying>
+			<BanknoteSelling>48.4000</BanknoteSelling>
+			<CrossRateUSD>1.1449</CrossRateUSD>
+			<CrossRateOther/>
+	</Currency>
+	<Currency CrossOrder="2" Kod="GBP" CurrencyCode="GBP">
+			<Unit>1</Unit>
+			<Isim>İNGİLİZ STERLİNİ</Isim>
+			<CurrencyName>POUND STERLING</CurrencyName>
+			<ForexBuying>55.0000</ForexBuying>
+			<ForexSelling>55.3000</ForexSelling>
+			<BanknoteBuying>54.9000</BanknoteBuying>
+			<BanknoteSelling>55.4500</BanknoteSelling>
+			<CrossRateUSD/>
+			<CrossRateOther>1.3052</CrossRateOther>
+	</Currency>
+	<Currency CrossOrder="3" Kod="JPY" CurrencyCode="JPY">
+			<Unit>100</Unit>
+			<Isim>JAPON YENİ</Isim>
+			<CurrencyName>JAPENESE YEN</CurrencyName>
+			<ForexBuying>28.1500</ForexBuying>
+			<ForexSelling>28.3100</ForexSelling>
+			<BanknoteBuying/>
+			<BanknoteSelling/>
+			<CrossRateUSD/>
+			<CrossRateOther/>
+	</Currency>
+</Tarih_Date>

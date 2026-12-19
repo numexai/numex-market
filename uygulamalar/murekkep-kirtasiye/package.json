@@ -1,0 +1,10 @@
+{
+  "name": "murekkep-kirtasiye",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mürekkep Kırtasiye vitrin sitesi (statik HTML/CSS/JS, ürün fotoğrafları atölyede üretildi)",
+  "scripts": {
+    "test": "node --test tests/site.test.mjs"
+  }
+}

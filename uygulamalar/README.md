@@ -1,6 +1,6 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **126 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **130 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
@@ -124,19 +124,22 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**PulseDesk — Destek Operasyon Merkezi**](pulsedesk-destek/) | Mini destek/ticket operasyon merkezi paneli. |
 | [**Yapılacaklar Listesi**](yapilacaklar/) | Görevlerini ekle, tamamla ve takip et — sade ve hızlı bir yapılacaklar (to-do) uygulaması. |
 
-## 🖥️ Web / OS (16)
+## 🖥️ Web / OS (19)
 
 | Uygulama | Ne yapar |
 |---|---|
 | [**Ada Lune — Piyanist Tanıtım Sitesi**](canli-piyano/) | Gece yarısı piyanisti Ada Lune için tanıtım sitesi: sahne, hikâye ve repertuvar; tuşlara dokunup çalınabilir. |
 | [**Atelier — E-Ticaret Sitesi**](eticaret/) | Ev dekorasyonu, aydınlatma ve seramik satan premium bir e-ticaret vitrini: kategoriler, sepet ve yönetim paneli; kurulum gerektirmez. |
 | [**Aura — Tarayıcı Masaüstü**](aura-os/) | Tarayıcıda çalışan tam teşekküllü web işletim sistemi — pencere yöneticisi, dosya sistemi ve gömülü uygulamalar. |
+| [**CMB Döviz Kuru Takip Aracı**](cmb-doviz-kuru-takip-araci/) | TCMB açık kur verisiyle çalışan döviz takip aracı (dış paket kullanmaz, Node çekirdek modülleri + node:sqlite) |
 | [**Demo E-Ticaret Mağazası**](eticaret-sitesi/) | Aydınlatma, seramik, tekstil ve yaşam objeleri satan, tam çalışan demo e-ticaret mağazası; sunucu ve veritabanı gerektirmez. |
 | [**esnaf lokantası**](esnaf-lokantasi/) | Kazan Başı esnaf lokantası: müşteri menüsü, mutfak ekranı, garson tableti ve patron paneli tek sunucuda |
+| [**köprü işletme**](kopru-isletme/) |  |
 | [**Kütüphane Tanıtım Sitesi — 3D Gezintili**](kutuphane-sitesi/) | Halk kütüphanesi için tek sayfa tanıtım sitesi: gece cephe görseliyle açılış, hakkımızda, koleksiyonlar, hizmetler, çalışma saatleri ve etkinlikler. Görseller gerçek zamanlı 3D sahneden alındı; "3D Gezintiyi Başlat" düğmesi binayı tarayıcıda gezdirir. Ad, adres ve iletişim bilgileri örnektir. |
 | [**MIRA Studio**](e-ticaret-sitesi/) | MIRA Studio — premium mobilya, aydınlatma ve tasarım objeleri için tam çalışan e-ticaret platformu (Node.js + node:sqlite, sıfır bağımlılık). |
 | [**Mimarlık Ofisi Sitesi — Teknik Çizim ve 3D Villa**](mimarlik-ofisi-3d/) | Mimarlık ofisi için çok sayfalı tanıtım sitesi: projeler, AutoCAD estetiğinde teknik çizimler (plan, kesit, tesisat şemaları), hizmetler, çalışma süreci, hakkımızda ve iletişim. "3D Keşif" sayfasında modern villa tarayıcıda gezilir: çatıyı ve katları gizle/göster, gece/gündüz, malzeme değiştir. Projeler ve iletişim bilgileri temsilîdir. |
 | [**Minik Yıldızlar Anaokulu — Tanıtım Sitesi**](minik-yildizlar-anaokulu/) | Rengârenk, hareketli ve oynanabilir anaokulu tanıtım sitesi: hakkımızda, sınıflar, etkinlikler ve iletişim; içinde küçük bir renk oyunu. |
+| [**mürekkep kırtasiye**](murekkep-kirtasiye/) | Mürekkep Kırtasiye vitrin sitesi (statik HTML/CSS/JS, ürün fotoğrafları atölyede üretildi) |
 | [**NovaX Akıllı Saat**](novax-saat/) | Akıllı saat konseptini tanıtan etkileşimli, animasyonlu ürün deneyimi sayfası. |
 | [**Numex Çekirdek — Tanıtım Sitesi**](numex-cekirdek/) | Numex Çekirdek'in tanıtım sitesi: katmanlar, modüller (Numex AI, CLI, Codex, SDK) ve özellikler. |
 | [**Numex Soft ID — Giriş Ekranı Tasarımı**](3d-sablon/) | Yumuşak (neumorphic) tasarımlı giriş ve kayıt ekranı şablonu; hazır demo hesabıyla denenir. |
@@ -153,13 +156,14 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**Numex Devre — Akıllı Elektronik Laboratuvarı**](numex-devre/) | Gerçek elektriksel hesaplama yapan etkileşimli DC devre simülatörü: pil, direnç, LED ve anahtarlarla devre kur; seri, paralel ve kısa devre örnekleri. |
 | [**Optik Laboratuvar**](optik-laboratuvar/) | Işık kaynakları, aynalar ve merceklerle ışının yolunu canlı izlediğin etkileşimli optik deney ortamı; SVG/PNG ve rapor çıktısı. |
 
-## 📦 Diğer (14)
+## 📦 Diğer (15)
 
 | Uygulama | Ne yapar |
 |---|---|
 | [**Cam Kanat — Kelebek Girişi**](numex-cam-kanat/) | Tek ekranlık, siyah sahnede geçen Türkçe bir kelebek girişi. Ortada kullanıcının verdiği |
 | [**Foto — İkinci El Fotoğraf Makinesi**](foto/) | İkinci el fotoğraf makinesi alım–satımı için tek sayfalık tanıtım/vitrin sitesi. |
 | [**Işık Atölyesi — Ayna ve Işık Bulmacası**](isik-atolyesi/) | Işık Atölyesi — aynaları döndürüp ışığı vitrayla buluşturan tek ekranlık Türkçe bulmaca |
+| [**ikonlar**](ikonlar/) | Tek dosyalık (`index.html`), koyu temalı, Türkçe bir mikro etkileşim galerisi. Referans olarak guanmo-ai/ui-moments ekranındaki düzen alındı: üstte başlık + sayaç + etiket, ortada 6 sütunluk numaralı hücre ızgarası, altta tek satır alt bilgi. |
 | [**Karagöz ile Hacivat — Etkileşimli Gölge Oyunu**](hacivat-ile-karagoz/) | Karagöz ile Hacivat'ı tarayıcıda kendin oynat: perdeye dokun, kandil yansın, kuklaları ve kollarını sürükle ya da "Kandil Kimin?" adlı kısa gölge oyununu izle. |
 | [**Kaya Mermer**](kaya-mermer/) | Gezilebilir 3B mermer atölyesi: çalışan vinç, ham bloklar, tezgâh, hayvan figürleri ve süit odası; hakkımızda ve galeri bölümleriyle tek sayfalık tanıtım sitesi. |
 | [**Kor Ateş — Mangal Ekibi**](kor-ates-mangal-ekibi/) | İstek: İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web sitesi canlı olacak mouse ile ateşin üzerine geldiğimizde ateş daha çok kızacak karanlık tema yazıların böyle okunaklı olmasını istiyorum senin de böyle dolu dolu güzel görünmesini istiyorum animasyonunu site bekl |
