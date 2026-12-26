@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceviz Mobilya — Taksitli Satış Defteri</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">C</div>
+      <div>
+        <strong id="brandName">Ceviz Mobilya</strong>
+        <span>Taksitli Satış Defteri</span>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Bölümler"></nav>
+    <div class="role-box" id="roleBox"></div>
+  </aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<div id="modal" hidden role="dialog" aria-modal="true"></div>
+<div id="printArea" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

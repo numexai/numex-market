@@ -1,0 +1,18 @@
+{
+  "surum": 1,
+  "ayarlar": {
+    "magazaAdi": "Beyaz Düş",
+    "sahipPinHash": null,
+    "sahipPinTuz": null,
+    "sozlesmeNotu": ""
+  },
+  "elbiseler": [],
+  "musteriler": [],
+  "kayitlar": [],
+  "sayaclar": {
+    "kayit": {},
+    "elbise": 0,
+    "musteri": 0
+  },
+  "olaylar": []
+}

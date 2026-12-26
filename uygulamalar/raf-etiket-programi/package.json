@@ -1,0 +1,11 @@
+{
+  "name": "raf-etiketi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mahalle marketi için çevrimdışı raf etiketi programı (A4 yazdırma, kilo fiyatı, fiyat değişimi takibi)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/core.test.js",
+    "kurulum": "node arac/kurulum-uret.js"
+  }
+}

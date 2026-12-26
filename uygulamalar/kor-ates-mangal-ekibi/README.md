@@ -1,19 +1,18 @@
-# İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web…
+# Kor Ateş — Mangal Ekibi
 
-İstek: İşimiz belli kor ateş mangal ekibi diye bir web sitesi yapacağız ama burada web sitesi canlı olacak mouse ile ateşin üzerine geldiğimizde ateş daha çok kızacak karanlık tema yazıların böyle okunaklı olmasını istiyorum senin de böyle dolu dolu güzel görünmesini istiyorum animasyonunu site bekliyorum senden verdiğin fotoğrafı kullan <sistem-notu> [KULLANICI SEÇTİ — yol] Kullanıcı sözünde görseli kul
+Mangal ekibi için hazırlanmış, karanlık temalı bir tanıtım sitesi. İmleci ateşin üstüne getirdiğinde kor canlanır, sıcaklık yükselir.
 
-## Nasıl açılır
+## Neler var
 
-Klasörde bir statik sunucu aç (ör. `python -m http.server 8080`) ve tarayıcıda `index.html` dosyasını aç.
+- Ateşi ve közü hareketli açılış ekranı
+- Hikâye, menü ve ekip bölümleri
+- Masa ayırmak için rezervasyon formu
 
-## Dosyalar
+Sitedeki telefon numarası ve bilgiler örnektir. Kendi işin için kullanırken değiştirmen gerekir.
 
-- `css/style.css`
-- `index.html`
-- `js/fire.js`
-- `js/main.js`
+## Kodunu indirdiysen
 
-Ayrıntılı dosya haritası: `.numex/PROJECT_MAP.md`
+Kurulum istemez, `index.html` dosyasını tarayıcıda aç. Sayfanın yazıları `index.html`, ateşi `js/fire.js` dosyasındadır.
 
 ---
 

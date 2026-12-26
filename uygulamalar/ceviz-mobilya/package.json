@@ -1,0 +1,11 @@
+{
+  "name": "ceviz-mobilya",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Ceviz Mobilya taksitli satış ve tahsilat defteri",
+  "scripts": {
+    "test": "node --test test/core.test.js",
+    "start": "node sunucu.js"
+  }
+}

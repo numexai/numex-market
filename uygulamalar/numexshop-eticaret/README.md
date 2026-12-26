@@ -2,7 +2,7 @@
 
 > **NumexShop — E-Ticaret Vitrini** — Numex AI'nın otonom olarak yazıp test ettiği ücretsiz, açık kaynak bir **web masaüstü uygulaması**. Kurulum yok, tarayıcıda çalışır.
 
-Saf mantık e-ticaret vitrin demosu — ürün listeleme, sepet, kategori.
+Ürün listesi, kategorileri ve sepeti olan örnek mağaza vitrini.
 
 [![StackBlitz'te aç](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/numexshop-eticaret) [![CodeSandbox'ta aç](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/numexshop-eticaret)
 

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1420">
+<title>Sinan'ın Kemeri</title>
+<meta name="description" content="Mimar Sinan'ın taş kemerlerinin yüzlerce yıl nasıl ayakta kaldığını oynayarak öğreten uygulama.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1420'/%3E%3Cpath d='M10 52V34a22 22 0 0 1 44 0v18h-8V34a14 14 0 0 0-28 0v18z' fill='%23e8b464'/%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="bar">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 54V36a24 24 0 0 1 48 0v18h-7V36a17 17 0 0 0-34 0v18z" fill="currentColor"/>
+        <circle cx="32" cy="12" r="3" fill="currentColor"/>
+      </svg>
+      <div class="brand-text">
+        <h1>Sinan'ın Kemeri</h1>
+        <p>Taşın yükünü elinle dene</p>
+      </div>
+    </div>
+    <div class="bar-actions">
+      <button id="btnLevels" class="pill" aria-controls="side" aria-expanded="false">
+        <span class="pill-label">Görevler</span><span class="pill-tag" id="levelTag">1/5</span>
+      </button>
+      <button id="btnSound" class="icon-btn" aria-label="Sesi aç veya kapat" aria-pressed="true" title="Ses">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-8v2.1a6 6 0 0 1 0 11.8V20a8 8 0 0 0 0-16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div class="canvas-wrap" id="canvasWrap">
+      <canvas id="stage" aria-label="Taş kemer sahnesi"></canvas>
+
+      <div class="hud hud-left">
+        <div class="card objective">
+          <div class="kicker" id="objKicker">Görev 1 / 5</div>
+          <h2 id="objName">Çeşme Kemeri</h2>
+          <p id="objSub" class="sub"></p>
+          <div class="budget">
+            <div class="budget-row">
+              <span class="budget-label">Harcanan taş</span>
+              <span class="budget-num"><b id="stoneCost">0.0 m³</b> <i id="stonePar">hedef 0.0 m³</i></span>
+            </div>
+            <div class="budget-bar"><div class="budget-fill" id="budgetFill"></div><div class="budget-mark" id="budgetMark"></div></div>
+            <div class="budget-foot"><span id="stoneCount">— taş</span><span id="shapeName">Yuvarlak kemer</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud hud-right">
+        <div class="card gauge">
+          <div class="gauge-head"><span>Sağlamlık</span><b id="gaugeWord">—</b></div>
+          <div class="gauge-bar"><div class="gauge-fill" id="gaugeFill"></div></div>
+          <div class="gauge-foot" id="gaugeFoot">İskele altında</div>
+        </div>
+      </div>
+
+      <div class="banner" id="banner" hidden>
+        <div class="banner-stars" id="bannerStars" aria-hidden="true"></div>
+        <p class="banner-text" id="bannerText"></p>
+        <div class="banner-actions">
+          <button class="btn ghost" id="btnRebuild">Yeniden kur</button>
+          <button class="btn gold" id="btnNext">Sonraki görev</button>
+        </div>
+      </div>
+
+      <div class="hint" id="hint">Kemerin biçimini ve taşını değiştir; yükün taşlardan nasıl aktığını izle. Hazır olunca iskeleyi çek.</div>
+    </div>
+
+    <div class="dock" id="dock">
+      <div class="dock-group shapes" id="shapeChips" role="group" aria-label="Kemer biçimi">
+        <button class="chip" data-shape="yuvarlak" title="Yarım daire kemer">
+          <svg viewBox="0 0 40 26" aria-hidden="true"><path d="M4 24V13a16 16 0 0 1 32 0v11h-5V13a11 11 0 0 0-22 0v11z" fill="currentColor"/></svg>
+          <span>Yuvarlak</span>
+        </button>
+        <button class="chip" data-shape="sivri" title="Sivri kemer (Sinan kemeri)">
+          <svg viewBox="0 0 40 26" aria-hidden="true"><path d="M4 24V15C4 7 14 3 20 1c6 2 16 6 16 14v9h-5v-9c0-5-6-8-11-11-5 3-11 6-11 11v9z" fill="currentColor"/></svg>
+          <span>Sivri</span>
+        </button>
+        <button class="chip" data-shape="basik" title="Basık (segit) kemer">
+          <svg viewBox="0 0 40 26" aria-hidden="true"><path d="M4 24V19C4 10 12 7 20 7s16 3 16 12v5h-5v-5c0-6-5-8-11-8s-11 2-11 8v5z" fill="currentColor"/></svg>
+          <span>Basık</span>
+        </button>
+      </div>
+
+      <div class="dock-group sliders" id="sliders">
+        <label class="sl">
+          <span class="sl-name">Kemer yüksekliği</span>
+          <input type="range" id="sRise" step="0.01">
+          <output class="sl-val" id="oRise">—</output>
+        </label>
+        <label class="sl">
+          <span class="sl-name">Taş kalınlığı</span>
+          <input type="range" id="sThick" min="0.14" max="0.8" step="0.01">
+          <output class="sl-val" id="oThick">—</output>
+        </label>
+        <label class="sl">
+          <span class="sl-name">Ayak genişliği</span>
+          <input type="range" id="sPier" min="0.35" max="2.4" step="0.05">
+          <output class="sl-val" id="oPier">—</output>
+        </label>
+        <label class="sl" id="loadSl">
+          <span class="sl-name">Üstündeki yük</span>
+          <input type="range" id="sLoad" min="0" max="60" step="1">
+          <output class="sl-val" id="oLoad">—</output>
+        </label>
+      </div>
+
+      <button class="pull" id="btnPull">
+        <span class="pull-main" id="pullMain">İskeleyi çek</span>
+        <span class="pull-sub" id="pullSub">Kemer kendi başına dursun</span>
+      </button>
+    </div>
+  </main>
+
+  <aside class="side" id="side" aria-label="Görevler">
+    <div class="side-head">
+      <h3>Görevler</h3>
+      <button class="icon-btn side-close" id="btnSideClose" aria-label="Paneli kapat">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="side-lead">Kolaydan zora beş kemer. Az taş harcayan daha çok yıldız alır.</p>
+    <ol class="levels" id="levelList"></ol>
+    <button class="free-card" id="btnFree">
+      <span class="free-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 20v-7a8 8 0 0 1 16 0v7h-3v-7a5 5 0 0 0-10 0v7z" fill="currentColor"/></svg>
+      </span>
+      <span class="free-text"><b>Serbest Atölye</b><i>Her şey elinde: biçim, taş, ayak, yük</i></span>
+    </button>
+    <div class="note">
+      <b>Neden ayakta kalır?</b>
+      Taşlar birbirine yaslanarak yükü kemerin sırtından ayaklara doğru eğri bir çizgi boyunca aktarır: <em>itki çizgisi</em>. Bu çizgi taşların içinden geçtiği sürece kemer ayaktadır; taştan çıktığı an çöker. Mimar Sinan’ın kemerleri bu yüzden yüzyıllardır ayakta.
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop"></div>
+</div>
+
+<script src="arch-engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

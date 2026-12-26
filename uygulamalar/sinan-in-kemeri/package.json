@@ -1,0 +1,11 @@
+{
+  "name": "sinan-in-kemeri",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Sinan'ın Kemeri — Mimar Sinan'ın taş kemerlerinin nasıl ayakta kaldığını oynayarak öğreten çevrimdışı uygulama",
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "node tools/serve.js"
+  }
+}

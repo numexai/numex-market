@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Köpük Halı — Halı Takip</title>
+  <style>
+    :root {
+      --zemin: #f5f1e8;
+      --kart: #fffdf9;
+      --cizgi: #e0d8c6;
+      --metin: #24302c;
+      --soluk: #69756e;
+      --ana: #14524a;
+      --ana-koyu: #0c3d37;
+      --vurgu: #bf5f2a;
+      --r: 12px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--zemin); color: var(--metin); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+    .sayfa { max-width: 520px; margin: 0 auto; padding-bottom: 36px; }
+    .kapak { position: relative; margin: 0 0 14px; overflow: hidden; border-radius: 0 0 var(--r) var(--r); background: var(--ana-koyu); }
+    .kapak-foto { display: block; width: 100%; height: clamp(170px, 42vw, 230px); object-fit: cover; opacity: .92; }
+    .kapak-yazi { position: absolute; left: 0; right: 0; bottom: 0; padding: 34px 18px 14px; color: #fff; background: linear-gradient(transparent, rgba(8, 34, 31, .82)); }
+    .kapak-yazi h1 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.6rem, 6vw, 2rem); letter-spacing: -.01em; }
+    .kapak-yazi p { margin: 2px 0 0; font-size: .92rem; color: #d6e6e2; }
+    main { padding: 0 14px; }
+    .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(36, 48, 44, .06), 0 4px 14px rgba(36, 48, 44, .05); }
+    label { display: block; font-size: .84rem; font-weight: 700; color: var(--soluk); margin-bottom: 5px; }
+    .arama-satir { display: flex; gap: 8px; }
+    input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; letter-spacing: .08em; text-transform: uppercase; padding: 11px 12px; min-height: 48px; border: 1px solid #bdb49c; border-radius: 10px; background: #fff; color: var(--metin); }
+    input:focus { outline: 2px solid var(--ana); outline-offset: 1px; }
+    button { font: inherit; font-weight: 700; font-size: 1rem; padding: 0 18px; min-height: 48px; border: 0; border-radius: 10px; background: var(--vurgu); color: #fff; cursor: pointer; }
+    button:hover { background: #9a4a1c; }
+    button:disabled { opacity: .6; cursor: default; }
+    .ipucu { font-size: .82rem; color: var(--soluk); margin: 8px 0 0; }
+    .hata { color: #a33a31; font-size: .9rem; margin-top: 10px; font-weight: 600; }
+    .ozet { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .ozet h2 { font-family: Georgia, 'Times New Roman', serif; font-size: 1.25rem; margin: 0; }
+    .fis-no { font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: .1em; color: var(--ana-koyu); }
+    .hali { border: 1px solid var(--cizgi); border-radius: 10px; padding: 12px; margin-top: 10px; background: #fff; }
+    .hali-bas { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .hali-bas strong { font-size: 1rem; }
+    .hali-bas span { font-size: .84rem; color: var(--soluk); }
+    .simdiki { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; font-size: .9rem; font-weight: 700; color: var(--ana-koyu); background: #e2efec; border-radius: 999px; padding: 4px 11px; }
+    .simdiki::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ana); }
+    .simdiki.teslim { color: #1f5c3b; background: #e3f1e8; }
+    .simdiki.teslim::before { background: #2e7a4f; }
+    .yeniden { margin-top: 6px; font-size: .8rem; font-weight: 700; color: #9a4a1c; background: #fbeadf; border-radius: 6px; padding: 3px 8px; display: inline-block; }
+    .adimlar { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 14px 0 0; padding: 0; }
+    .adimlar li { position: relative; text-align: center; font-size: 11px; color: #8a948e; padding-top: 18px; line-height: 1.2; }
+    .adimlar li::before { content: ''; position: absolute; top: 3px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; background: #d8d2c4; }
+    .adimlar li::after { content: ''; position: absolute; top: 7px; right: 50%; width: 100%; height: 2px; background: #e0d8c6; }
+    .adimlar li:first-child::after { display: none; }
+    .adimlar li.gecti::before, .adimlar li.simdi::before { background: var(--ana); }
+    .adimlar li.gecti::after { background: var(--ana); }
+    .adimlar li.gecti { color: var(--metin); }
+    .adimlar li.simdi { color: var(--ana-koyu); font-weight: 700; }
+    .alt { padding: 0 14px; font-size: .84rem; color: var(--soluk); text-align: center; }
+    .alt a { color: var(--ana); font-weight: 700; text-decoration: none; }
+    .yukleniyor { font-size: .85rem; color: var(--soluk); margin-top: 10px; }
+  </style>
+</head>
+<body>
+<main class="sayfa">
+  <header class="kapak">
+    <img class="kapak-foto" src="/assets/foto/dukkan.png" alt="Köpük Halı atölyesi: yıkanmak üzere istiflenmiş desenli halılar, sabun köpüğü ve kurutma rafları">
+    <div class="kapak-yazi">
+      <h1 id="dukkan-ad">Köpük Halı</h1>
+      <p>Halınız hangi aşamada? Fiş numaranızla görün.</p>
+    </div>
+  </header>
+
+  <main style="padding:0 14px">
+    <form id="takip-form" class="kart" novalidate>
+      <label for="fis">Fiş numarası</label>
+      <div class="arama-satir">
+        <input id="fis" name="fis" placeholder="KH-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" required>
+        <button type="submit" id="sorgula-dugme">Sorgula</button>
+      </div>
+      <p class="ipucu">Fiş numarası, halılarınızı alırken verdiğimiz fişin üzerinde yazar. Başka müşterilerin bilgileri asla görünmez.</p>
+    </form>
+
+    <div id="sonuc" aria-live="polite"></div>
+    <footer id="alt" class="alt"></footer>
+  </main>
+</main>
+
+<script>
+  const DURUM_SIRASI = ['alim_bekliyor', 'yikamada', 'kurutmada', 'paketlendi', 'teslim_edildi'];
+  const ADIM_ADI = { alim_bekliyor: 'Alım', yikamada: 'Yıkama', kurutmada: 'Kuruma', paketlendi: 'Paket', teslim_edildi: 'Teslim' };
+
+  const form = document.getElementById('takip-form');
+  const girdi = document.getElementById('fis');
+  const sonuc = document.getElementById('sonuc');
+  const alt = document.getElementById('alt');
+  const dugme = document.getElementById('sorgula-dugme');
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (k) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[k];
+    });
+  }
+  function m2Yaz(n) {
+    return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(n) || 0) + ' m²';
+  }
+  function tarihYaz(iso) {
+    if (!iso) return '';
+    const p = String(iso).slice(0, 10).split('-');
+    return p[2] + '.' + p[1] + '.' + p[0];
+  }
+
+  function haliCiz(h) {
+    const sira = DURUM_SIRASI.indexOf(h.durum);
+    const adimlar = DURUM_SIRASI.map(function (d, i) {
+      const sinif = i < sira ? 'gecti' : i === sira ? 'simdi' : '';
+      return '<li class="' + sinif + '">' + ADIM_ADI[d] + '</li>';
+    }).join('');
+    const teslimMi = h.durum === 'teslim_edildi';
+    return '<article class="hali">' +
+      '<div class="hali-bas"><strong>' + esc(h.cins_etiket) + '</strong><span>' + h.en_cm + ' × ' + h.boy_cm + ' cm · ' + m2Yaz(h.m2) + '</span></div>' +
+      '<div class="simdiki' + (teslimMi ? ' teslim' : '') + '">' + esc(h.durum_etiket) + (teslimMi && h.teslim_tarihi ? ' · ' + tarihYaz(h.teslim_tarihi) : '') + '</div>' +
+      (h.yeniden_yikama && !teslimMi ? '<div class="yeniden">Ücretsiz yeniden yıkama yapılıyor (ücret alınmaz)</div>' : '') +
+      '<ol class="adimlar">' + adimlar + '</ol>' +
+    '</article>';
+  }
+
+  function sonucCiz(v) {
+    const kalan = v.toplam_hali - v.teslim_sayisi;
+    const baslik = v.tamamlandi
+      ? 'Tüm halılarınız teslim edildi.'
+      : v.teslim_sayisi > 0
+        ? v.teslim_sayisi + ' halınız teslim edildi, ' + kalan + ' halı işlemde.'
+        : v.toplam_hali + ' halınız şu an işlemde.';
+    sonuc.innerHTML =
+      '<section class="kart">' +
+        '<div class="ozet"><h2>' + esc(baslik) + '</h2><span class="fis-no">' + esc(v.fis_no) + '</span></div>' +
+        '<p class="ipucu" style="margin-top:0">Sayın ' + esc(v.musteri) + ' · Fiş tarihi: ' + tarihYaz(v.olusturma) + ' · ' + v.toplam_hali + ' halı</p>' +
+        v.halilar.map(haliCiz).join('') +
+      '</section>';
+    alt.innerHTML = v.dukkan_telefon
+      ? 'Sorunuz mu var? <a href="tel:' + esc(v.dukkan_telefon) + '">' + esc(v.dukkan_telefon) + '</a>'
+      : '';
+    document.getElementById('dukkan-ad').textContent = v.dukkan_adi || 'Köpük Halı';
+  }
+
+  async function sorgula(fis) {
+    const kod = String(fis || '').trim().toUpperCase();
+    if (!kod) return;
+    dugme.disabled = true;
+    sonuc.innerHTML = '<p class="yukleniyor">Sorgulanıyor…</p>';
+    try {
+      const yanit = await fetch('/api/takip/' + encodeURIComponent(kod));
+      const veri = await yanit.json();
+      if (!yanit.ok) {
+        sonuc.innerHTML = '<div class="kart"><p class="hata">' + esc(veri.hata || 'Kayıt bulunamadı.') + '</p></div>';
+        return;
+      }
+      sonucCiz(veri);
+    } catch (e) {
+      sonuc.innerHTML = '<div class="kart"><p class="hata">Bağlantı kurulamadı. İnternetinizi kontrol edip tekrar deneyin.</p></div>';
+    } finally {
+      dugme.disabled = false;
+    }
+  }
+
+  form.addEventListener('submit', function (olay) {
+    olay.preventDefault();
+    sorgula(girdi.value);
+  });
+
+  // Bağlantıdan gelindiyse (?fis=KH-XXXXXX) otomatik sorgula
+  const baslangic = new URLSearchParams(location.search).get('fis');
+  if (baslangic) {
+    girdi.value = baslangic;
+    sorgula(baslangic);
+  }
+</script>
+</body>
+</html>

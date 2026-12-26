@@ -1,8 +1,8 @@
-# canlı ebru tenesi
+# Ebru Teknesi — Sudan Kâğıda
 
-> **canlı ebru tenesi** — Numex AI'nın otonom olarak yazıp test ettiği ücretsiz, açık kaynak bir **web uygulaması**. Kurulum yok, tarayıcıda çalışır.
+> **Ebru Teknesi — Sudan Kâğıda** — Numex AI'nın otonom olarak yazıp test ettiği ücretsiz, açık kaynak bir **web uygulaması**. Kurulum yok, tarayıcıda çalışır.
 
-Ebru Teknesi — Sudan Kâğıda: tek sahnelik tarayıcı uygulaması
+Tekneye boya damlat, tarakla şekil ver, ebrunu kâğıda al.
 
 [![StackBlitz'te aç](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/canli-ebru-tenesi) [![CodeSandbox'ta aç](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/canli-ebru-tenesi)
 

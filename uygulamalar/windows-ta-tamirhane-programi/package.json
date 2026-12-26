@@ -1,0 +1,47 @@
+{
+  "name": "tamirhane",
+  "productName": "Tamirhane",
+  "version": "1.0.0",
+  "description": "Oto tamirhane iş takip programı",
+  "author": "Tamirhane",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/store.test.js test/fis.test.js",
+    "ikon": "electron scripts/make-icon.js",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "tr.tamirhane.program",
+    "productName": "Tamirhane",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Tamirhane",
+      "artifactName": "Tamirhane-Kurulum-${version}.exe",
+      "uninstallDisplayName": "Tamirhane"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}
