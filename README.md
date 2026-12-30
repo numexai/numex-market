@@ -1,14 +1,14 @@
 <!-- Bu dosya scripts/README.sablon.md şablonundan Market listesiyle (scripts/market-esitle.mjs) üretilir; elle değiştirme, şablonu değiştir. -->
 <div align="center">
 
-<img src="gorseller/banner.png" alt="Numex Market — 136 açık kaynak uygulama" width="100%">
+<img src="gorseller/banner.png" alt="Numex Market — 138 açık kaynak uygulama" width="100%">
 
 # 🛍️ Numex Market
 
-### Numex'in kendi yazdığı 136 uygulama — hepsi ücretsiz ve açık kaynak.
+### Numex'in kendi yazdığı 138 uygulama — hepsi ücretsiz ve açık kaynak.
 
 [![Web](https://img.shields.io/badge/market.numexai.com.tr-00C9A7?style=for-the-badge)](https://market.numexai.com.tr)
-[![Uygulama](https://img.shields.io/badge/136-uygulama-0A1628?style=for-the-badge)](https://market.numexai.com.tr)
+[![Uygulama](https://img.shields.io/badge/138-uygulama-0A1628?style=for-the-badge)](https://market.numexai.com.tr)
 [![Dene](https://img.shields.io/badge/canlı_dene-dene.numexai.com.tr-0A1628?style=for-the-badge)](https://dene.numexai.com.tr/cyberbeats/)
 
 </div>
@@ -21,7 +21,7 @@
 > **Numex AI'nın sıfırdan kodladığı uygulamalar — hepsi ücretsiz ve açık kaynak.**
 > İster çalışan halini indir, ister kodunu incele, ister kendine göre değiştir.
 
-| **136** | **8** | **₺0** |
+| **138** | **8** | **₺0** |
 |:---:|:---:|:---:|
 | Uygulama | Kategori | Her zaman ücretsiz |
 
@@ -41,21 +41,22 @@ Bu yüzden Market aynı zamanda Numex'in ne üretebildiğinin **canlı kanıtıd
 
 | Kategori | Uygulama | Neler var? |
 |---|:---:|---|
-| 🎮 **Oyunlar** | 17 | Hız Yarışı, Işık Atölyesi, Işın İzleyici 3D Labirent ve 14 uygulama daha |
+| 🎮 **Oyunlar** | 18 | Büyükada Oyun Salonu, Hız Yarışı, Işık Atölyesi ve 15 uygulama daha |
 | 🧪 **Simülasyon** | 22 | 18.000 Âlem, Akıllı Bina 3D, Aqua World ve 19 uygulama daha |
 | 🤖 **Yapay Zekâ** | 5 | Sinir Ağı Çekirdeği, Sinir Ağı Görselleştirici, Sinir Ağı Laboratuvarı ve 2 uygulama daha |
 | 🛠️ **Araçlar** | 31 | Aidat Takip, Canlı Döviz, CMB Döviz Kuru Takip Aracı ve 28 uygulama daha |
 | ⚡ **Üretkenlik** | 15 | Aura, Markdown Not Defteri, Nexus Komuta Merkezi ve 12 uygulama daha |
-| 🖥️ **Web / OS** | 32 | Ada Lune, Atelier, Beyaz Düş ve 29 uygulama daha |
+| 🖥️ **Web / OS** | 33 | Ada Lune, Atelier, Beyaz Düş ve 30 uygulama daha |
 | 🎓 **Eğitim** | 6 | İnsan Vücudu, Kalp & Dolaşım Simülasyonu, Kuantum Devre Laboratuvarı ve 3 uygulama daha |
 | 📦 **Diğer** | 8 | Anadolu Atölyesi, Ebru Teknesi, Hareket Anları ve 5 uygulama daha |
 
 ### Tüm uygulamalar
 
-<details><summary>🎮 <b>Oyunlar</b> (17)</summary>
+<details><summary>🎮 <b>Oyunlar</b> (18)</summary>
 
 | Uygulama | Ne yapar |
 |---|---|
+| [**Büyükada Oyun Salonu**](https://market.numexai.com.tr/market/app/buyukada-oyun-salonu) · [kod](uygulamalar/buyukada-oyun-salonu/) | Tek sayfadan açılan üç küçük oyun (Vapur, Martı, Âşıklar Tepesi) ve hepsinin skorunu toplayan ortak bir salon: giriş sayfası, oyuncu adı, skor sunucusu, günün en iyileri tablosu. Ada havası: akşamüstü, çamlar, deniz, vapur (atölyede üretilmiş `salon/assets/ada-aksam.png`). |
 | [**Hız Yarışı**](https://market.numexai.com.tr/market/app/hiz-yarisi) · [kod](uygulamalar/hiz-yarisi/) | PWA destekli tarayıcı yarış oyunu — skor tablosu ve mobil dokunmatik kontroller. |
 | [**Işık Atölyesi — Ayna ve Işık Bulmacası**](https://market.numexai.com.tr/market/app/isik-atolyesi) · [kod](uygulamalar/isik-atolyesi/) | Işık Atölyesi — aynaları döndürüp ışığı vitrayla buluşturan tek ekranlık Türkçe bulmaca |
 | [**Işın İzleyici 3D Labirent**](https://market.numexai.com.tr/market/app/raycaster-3d) · [kod](uygulamalar/raycaster-3d/) | Duvarların arasında birinci gözden gezdiğin 3D labirent. |
@@ -177,7 +178,7 @@ Bu yüzden Market aynı zamanda Numex'in ne üretebildiğinin **canlı kanıtıd
 
 </details>
 
-<details><summary>🖥️ <b>Web / OS</b> (32)</summary>
+<details><summary>🖥️ <b>Web / OS</b> (33)</summary>
 
 | Uygulama | Ne yapar |
 |---|---|
@@ -191,6 +192,7 @@ Bu yüzden Market aynı zamanda Numex'in ne üretebildiğinin **canlı kanıtıd
 | [**İlan Platformu**](https://market.numexai.com.tr/market/app/numex-ilan) · [kod](uygulamalar/numex-ilan/) | İlan verme, arama ve listeleme özellikli örnek ilan/pazar platformu: emlak, vasıta, ikinci el ve hizmet kategorileri, filtreler, ilan detayı ve mesajlaşma. Express sunucusu; canlı demoda eklenen ilanlar 30 dakikada bir silinir. |
 | [**Kaya Mermer**](https://market.numexai.com.tr/market/app/kaya-mermer) · [kod](uygulamalar/kaya-mermer/) | Gezilebilir 3B mermer atölyesi: çalışan vinç, ham bloklar, tezgâh, hayvan figürleri ve süit odası; hakkımızda ve galeri bölümleriyle tek sayfalık tanıtım sitesi. |
 | [**Kazan Başı — Esnaf Lokantası Sipariş Sistemi**](https://market.numexai.com.tr/market/app/esnaf-lokantasi) · [kod](uygulamalar/esnaf-lokantasi/) | Müşteri masadan sipariş verir, mutfak ve garson kendi ekranında görür, patron hesabı takip eder. |
+| [**Konak pansiton**](https://market.numexai.com.tr/market/app/konak-pansiton) · [kod](uygulamalar/konak-pansiton/) | Konak — küçük otel ve pansiyonlar için rezervasyon, resepsiyon, kat hizmetleri ve gelir programı |
 | [**Kor Ateş — Mangal Ekibi**](https://market.numexai.com.tr/market/app/kor-ates-mangal-ekibi) · [kod](uygulamalar/kor-ates-mangal-ekibi/) | Mangal ekibi için karanlık temalı site: imleci ateşe yaklaştır, kor canlansın. Menü, ekip ve rezervasyon bölümleri var. |
 | [**Kor Ateş — Restoran Sitesi**](https://market.numexai.com.tr/market/app/kor-ates) · [kod](uygulamalar/kor-ates/) | Sıfırdan yazılmış tek sayfalık restoran arayüzü: piksellerden çözülerek açılan giriş ekranı ve imlecin boyadığı kor efekti. |
 | [**Köprü İşletme — Kurumsal Tanıtım Sitesi**](https://market.numexai.com.tr/market/app/kopru-isletme) · [kod](uygulamalar/kopru-isletme/) | Köprü işletmeciliği yapan bir firma için hizmet, iş birliği ve teklif bölümleri olan örnek site. |
@@ -260,7 +262,7 @@ Market uygulamaları **dene.numexai.com.tr** üzerinde kurulum gerektirmeden can
 | 🔊 **Ses motoru** | Tüm sesler **saf Web Audio API** ile sentezlenir — tek bir ses dosyası yok |
 | 🎨 **Tasarım** | Neon siberpunk arayüz, durum göstergesi (● ÇALIYOR) |
 
-Bir cümlelik istekten çalışan, test edilmiş ve yayınlanmış bir uygulamaya: Market'teki 136
+Bir cümlelik istekten çalışan, test edilmiş ve yayınlanmış bir uygulamaya: Market'teki 138
 uygulamanın her biri bu hattan geçti.
 
 ## Nasıl kullanılır?
@@ -281,7 +283,7 @@ Uygulama kodları **[MIT lisanslı](uygulamalar/LICENSE)** — kullan, değişti
 ```mermaid
 flowchart LR
   CORE[🧠 Core — Beyin<br/>otonom üretim] --> FORGE[(🏗️ Forge<br/>kaynak kod)]
-  FORGE --> MARKET[🛍️ Market<br/>136 uygulama]
+  FORGE --> MARKET[🛍️ Market<br/>138 uygulama]
   MARKET -->|indir| USER[👤 Kullanıcı]
   MARKET -->|çatalla| HUB[📦 Hub]
   HUB -->|düzenle| CODEX[🧩 Codex]

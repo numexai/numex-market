@@ -1,0 +1,10 @@
+{
+  "name": "buyukada-vapur",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Büyükada Oyun Salonu — Vapur oyunu (tek HTML, bağımlılık yok)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/oyun.test.js"
+  }
+}

@@ -8,7 +8,6 @@ Mini fabrika yönetim merkezi: üretim emirleri, kuyruk, stok ve maliyet; hızla
 
 **Kategori:** Simülasyon · Numex AI tarafından otonom üretildi ve test edildi.
 
-- ▶️ [Canlı demo](https://dene.numexai.com.tr/operasyon-merkezi/)
 - ⚡ Tarayıcıda aç ve düzenle: [StackBlitz](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/operasyon-merkezi) · [CodeSandbox](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/operasyon-merkezi) — kurulum yok
 - 🛍️ [Numex Market'te gör](https://market.numexai.com.tr) · 🏗️ [Numex Forge](https://forge.numexai.com.tr/explore/repos)
 - 💬 [Numex AI ile kendi uygulamanı yap](https://numexai.com.tr) — Türkçe yapay zekâ asistanı

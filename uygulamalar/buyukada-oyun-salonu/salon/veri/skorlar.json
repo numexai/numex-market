@@ -1,0 +1,54 @@
+{
+ "surum": 1,
+ "kayitlar": [
+  {
+   "id": "e1879ac7-19c2-496c-b8ef-1e099a7cef1e",
+   "oyun": "vapur",
+   "oyuncu": "Ustabaşı",
+   "skor": 0,
+   "zaman": "2026-12-29T17:14:43.661Z"
+  },
+  {
+   "id": "dbd47f1f-f236-4917-8354-d1c7e8b6612e",
+   "oyun": "vapur",
+   "oyuncu": "Ustabaşı",
+   "skor": 1349,
+   "zaman": "2026-12-29T17:15:55.313Z"
+  },
+  {
+   "id": "93c41994-2f3b-4ef5-b404-d91bcfde5d50",
+   "oyun": "marti",
+   "oyuncu": "Ustabaşı",
+   "skor": 82,
+   "zaman": "2026-12-29T17:17:45.411Z"
+  },
+  {
+   "id": "fa6896fc-d3d4-48fd-8f9c-b53e012f1d30",
+   "oyun": "asiklar",
+   "oyuncu": "Ustabaşı",
+   "skor": 1,
+   "zaman": "2026-12-29T17:18:49.388Z"
+  },
+  {
+   "id": "e2ce178b-e363-4dba-beaa-8f4120020ece",
+   "oyun": "asiklar",
+   "oyuncu": "Ustabaşı",
+   "skor": 72,
+   "zaman": "2026-12-29T17:19:41.468Z"
+  },
+  {
+   "id": "588cd2fe-e68f-4b82-a10a-7b49adbdba6c",
+   "oyun": "asiklar",
+   "oyuncu": "Ustabaşı",
+   "skor": 603,
+   "zaman": "2026-12-29T17:21:11.662Z"
+  },
+  {
+   "id": "708f896f-c34c-4ad8-84f8-c3f064e3ecfc",
+   "oyun": "asiklar",
+   "oyuncu": "Ustabaşı",
+   "skor": 495,
+   "zaman": "2026-12-29T17:21:59.019Z"
+  }
+ ]
+}

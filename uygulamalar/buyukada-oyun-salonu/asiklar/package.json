@@ -1,0 +1,10 @@
+{
+  "name": "buyukada-asiklar",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Büyükada Oyun Salonu — Âşıklar Tepesi oyunu (tek HTML, bağımlılık yok)",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/oyun.test.js"
+  }
+}

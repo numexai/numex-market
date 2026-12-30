@@ -1,15 +1,16 @@
 # Numex Market uygulamaları — ücretsiz, açık kaynak, Türkçe
 
-Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **136 uygulamanın** kaynak kodu:
+Numex AI'nın otonom olarak yazdığı, test ettiği ve [Numex Market](https://market.numexai.com.tr)'te yayımladığı **138 uygulamanın** kaynak kodu:
 tarayıcı oyunları, simülasyonlar, yapay zekâ demoları, günlük araçlar, iş uygulamaları ve web masaüstleri.
 Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eşitlenir. Hepsi [MIT lisanslı](LICENSE): dene, incele, çatalla.
 
 **Etiketler:** `açık kaynak` · `türkçe` · `yapay zeka ile yapıldı` · `open source` · `javascript` · `ai generated` · `numex ai` · `html5` · `web apps` · `free apps`
 
-## 🎮 Oyunlar (17)
+## 🎮 Oyunlar (18)
 
 | Uygulama | Ne yapar |
 |---|---|
+| [**Büyükada Oyun Salonu**](buyukada-oyun-salonu/) | Tek sayfadan açılan üç küçük oyun (Vapur, Martı, Âşıklar Tepesi) ve hepsinin skorunu toplayan ortak bir salon: giriş sayfası, oyuncu adı, skor sunucusu, günün en iyileri tablosu. Ada havası: akşamüstü, çamlar, deniz, vapur (atölyede üretilmiş `salon/assets/ada-aksam.png`). |
 | [**Hız Yarışı**](hiz-yarisi/) | PWA destekli tarayıcı yarış oyunu — skor tablosu ve mobil dokunmatik kontroller. |
 | [**Işık Atölyesi — Ayna ve Işık Bulmacası**](isik-atolyesi/) | Işık Atölyesi — aynaları döndürüp ışığı vitrayla buluşturan tek ekranlık Türkçe bulmaca |
 | [**Işın İzleyici 3D Labirent**](raycaster-3d/) | Duvarların arasında birinci gözden gezdiğin 3D labirent. |
@@ -121,7 +122,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**PulseDesk — Destek Operasyon Merkezi**](pulsedesk-destek/) | Mini destek/ticket operasyon merkezi paneli. |
 | [**Yapılacaklar Listesi**](yapilacaklar/) | Görevlerini ekle, tamamla ve takip et — sade ve hızlı bir yapılacaklar (to-do) uygulaması. |
 
-## 🖥️ Web / OS (32)
+## 🖥️ Web / OS (33)
 
 | Uygulama | Ne yapar |
 |---|---|
@@ -135,6 +136,7 @@ Her gün [numexai.com.tr](https://numexai.com.tr) vitrininden kendiliğinden eş
 | [**İlan Platformu**](numex-ilan/) | İlan verme, arama ve listeleme özellikli örnek ilan/pazar platformu: emlak, vasıta, ikinci el ve hizmet kategorileri, filtreler, ilan detayı ve mesajlaşma. Express sunucusu; canlı demoda eklenen ilanlar 30 dakikada bir silinir. |
 | [**Kaya Mermer**](kaya-mermer/) | Gezilebilir 3B mermer atölyesi: çalışan vinç, ham bloklar, tezgâh, hayvan figürleri ve süit odası; hakkımızda ve galeri bölümleriyle tek sayfalık tanıtım sitesi. |
 | [**Kazan Başı — Esnaf Lokantası Sipariş Sistemi**](esnaf-lokantasi/) | Müşteri masadan sipariş verir, mutfak ve garson kendi ekranında görür, patron hesabı takip eder. |
+| [**Konak pansiton**](konak-pansiton/) | Konak — küçük otel ve pansiyonlar için rezervasyon, resepsiyon, kat hizmetleri ve gelir programı |
 | [**Kor Ateş — Mangal Ekibi**](kor-ates-mangal-ekibi/) | Mangal ekibi için karanlık temalı site: imleci ateşe yaklaştır, kor canlansın. Menü, ekip ve rezervasyon bölümleri var. |
 | [**Kor Ateş — Restoran Sitesi**](kor-ates/) | Sıfırdan yazılmış tek sayfalık restoran arayüzü: piksellerden çözülerek açılan giriş ekranı ve imlecin boyadığı kor efekti. |
 | [**Köprü İşletme — Kurumsal Tanıtım Sitesi**](kopru-isletme/) | Köprü işletmeciliği yapan bir firma için hizmet, iş birliği ve teklif bölümleri olan örnek site. |

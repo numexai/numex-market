@@ -1,0 +1,12 @@
+{
+  "name": "buyukada-oyun-salonu-sunucu",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Büyükada Oyun Salonu skor sunucusu (bağımlılık yok)",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "baslat": "node server.js",
+    "test": "node --test test/server.test.js"
+  }
+}

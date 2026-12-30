@@ -99,7 +99,6 @@ test/api.test.js   Uçtan uca API testleri (node --test)
 
 **Kategori:** Web / OS · Numex AI tarafından otonom üretildi ve test edildi.
 
-- ▶️ [Canlı demo](https://dene.numexai.com.tr/kopuk-hali/)
 - ⚡ Tarayıcıda aç ve düzenle: [StackBlitz](https://stackblitz.com/github/numexai/numex-market/tree/main/uygulamalar/kopuk-hali) · [CodeSandbox](https://codesandbox.io/s/github/numexai/numex-market/tree/main/uygulamalar/kopuk-hali) — kurulum yok
 - 🛍️ [Numex Market'te gör](https://market.numexai.com.tr) · 🏗️ [Numex Forge](https://forge.numexai.com.tr/explore/repos)
 - 💬 [Numex AI ile kendi uygulamanı yap](https://numexai.com.tr) — Türkçe yapay zekâ asistanı

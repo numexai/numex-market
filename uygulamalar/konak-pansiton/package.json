@@ -1,0 +1,14 @@
+{
+  "name": "konak",
+  "version": "1.0.0",
+  "description": "Konak — küçük otel ve pansiyonlar için rezervasyon, resepsiyon, kat hizmetleri ve gelir programı",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

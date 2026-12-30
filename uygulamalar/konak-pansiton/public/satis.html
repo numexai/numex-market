@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konak — küçük oteller ve pansiyonlar için resepsiyon programı</title>
+  <link rel="stylesheet" href="/assets/css/konak.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238a4b2a'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' fill='%23fff' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="site-head">
+    <div class="site-head-in">
+      <a class="brand" href="#top"><span class="mono">K</span><span>Konak</span></a>
+      <nav>
+        <a href="#ekranlar">Ekranlar</a>
+        <a href="#kurallar">Kurallar</a>
+        <a href="#kurulum">Kurulum</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top" style="min-height:min(64vh,520px)">
+    <img class="bg" src="/foto/hero.png" alt="Taş konağın akşam görünümü">
+    <div class="hero-in">
+      <div class="eyebrow" style="color:#fff">Küçük otel ve pansiyonlar için</div>
+      <h1>Konak</h1>
+      <p>Otel adınızı, odalarınızı ve fiyatlarınızı yazın; aynı gün kullanmaya başlayın. Tanıtım siteniz, resepsiyon takvimi, misafir hesapları, kat görevlisi ekranı ve patron raporu tek pakette.</p>
+    </div>
+  </section>
+
+  <div class="wrap" style="margin-top:-34px;position:relative;z-index:5">
+    <div class="card" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+      <div>
+        <b style="font-family:var(--serif);font-size:20px">Tek dosyalık kurulum, bağımlılık yok</b>
+        <div class="small muted">Bilgisayarda Node.js kuruluysa <code>node server.js</code> yeter. İnternet hesabı, abonelik, ek paket gerekmez.</div>
+      </div>
+      <a class="btn primary lg" href="/kurulum">Kurulumu başlat</a>
+    </div>
+  </div>
+
+  <section class="section" id="ozellikler">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Neler var</div>
+        <h2>Otelin bütün günlük işi tek yerde</h2>
+      </div>
+      <div class="why">
+        <div class="card"><h3>Tanıtım sitesi</h3><p>Odalar, fotoğraflar, boş oda arama ve kayıt isteği. Türkçe ve İngilizce; istekler doğrudan resepsiyon takvimine düşer.</p></div>
+        <div class="card"><h3>Resepsiyon takvimi</h3><p>Odaların aylık görünümü. Kaydı sürükleyerek başka güne ya da odaya taşıyın; giriş, çıkış, iptal tek tıkla.</p></div>
+        <div class="card"><h3>Misafir hesabı</h3><p>Oda ücreti, minibar, yemek gibi eklemeler, alınan ödemeler, kalan borç ve yazdırılabilir hesap dökümü.</p></div>
+        <div class="card"><h3>Kat görevlisi</h3><p>Telefonda büyük düğmelerle hangi oda kirli, hangisi temiz. Temizlenmeden odaya yeni misafir yerleşmez.</p></div>
+        <div class="card"><h3>Patron paneli</h3><p>Günlük doluluk, gelir, tahsilat, en çok kazandıran oda; tek düğmeyle Excel'e aktarma.</p></div>
+        <div class="card"><h3>Ayarlar ve yedek</h3><p>Otel adı, logo, renk, odalar, fiyatlar, oranlar; yedek alma, geri yükleme ve tek düğmeyle sıfırlama.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ekranlar" style="padding-top:24px">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Ekranlar</div>
+        <h2>Beş ekran, beş dakikada anlaşılır</h2>
+        <p>Görüntüler, kurulumda “örnek otelle dene” seçilerek yüklenen 6 odalı örnek konaktan alınmıştır. Kendi otelinizi yazınca bütün ekranlar sizin adınız, odalarınız ve fiyatlarınızla görünür.</p>
+      </div>
+
+      <div class="stack" style="gap:28px">
+        <figure style="margin:0">
+          <img src="/ekran/00-tanitim.png" alt="Tanıtım sitesi: hero, boş oda arama, oda kartları" style="border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)">
+          <figcaption class="small muted" style="margin-top:8px"><b style="color:var(--ink)">1. Otelin tanıtım sitesi</b> — odalar, fotoğraflar, Türkçe/İngilizce, boş oda arama ve kayıt isteği.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="/ekran/02-resepsiyon.png" alt="Resepsiyon: odaların aylık takvimi" style="border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)">
+          <figcaption class="small muted" style="margin-top:8px"><b style="color:var(--ink)">2. Resepsiyon takvimi</b> — odalar satırlarda, aylık günler sütunlarda; bugün gelenler, gidenler ve kirli odalar üstte.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="/ekran/03-misafir-hesabi.png" alt="Misafir hesabı: konaklama, eklemeler, ödemeler, kalan borç" style="border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)">
+          <figcaption class="small muted" style="margin-top:8px"><b style="color:var(--ink)">3. Misafir hesabı</b> — gecelik konaklama dökümü, minibar/yemek eklemeleri, alınan ödemeler, kalan borç ve yazdırma.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="/ekran/04-kat-gorevlisi.png" alt="Kat görevlisi: büyük düğmeli oda kartları" style="border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)">
+          <figcaption class="small muted" style="margin-top:8px"><b style="color:var(--ink)">4. Kat görevlisi</b> — telefonda kullanmak için büyük düğmeler: kirli odayı “Temizlendi” diye işaretleyin, resepsiyon anında görsün.</figcaption>
+        </figure>
+        <figure style="margin:0">
+          <img src="/ekran/05-patron-panel.png" alt="Patron paneli: doluluk, gelir, en çok kazandıran oda" style="border-radius:20px;border:1px solid var(--line);box-shadow:var(--shadow)">
+          <figcaption class="small muted" style="margin-top:8px"><b style="color:var(--ink)">5. Patron paneli</b> — günlük doluluk, gelir, tahsilat, en çok kazandıran oda ve Excel'e aktarma. <i>Görüntüdeki rakamlar örnek otelden gelir.</i></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kurallar">
+    <div class="wrap">
+      <div class="grid-2">
+        <div>
+          <div class="eyebrow">Kurallar</div>
+          <h2>Otel kuralları programa gömülü</h2>
+          <p class="muted">Aşağıdaki kurallar açılışta hazır gelir ve Ayarlar’dan değiştirilebilir; program fiyatı, çakışmayı, iptali ve oda temizliğini bu kurallara göre kendisi denetler.</p>
+        </div>
+        <div class="card">
+          <ul class="stack" style="list-style:none;padding:0;margin:0;gap:10px;font-size:14.5px">
+            <li>Giriş 14.00, çıkış 11.00. Misafirin çıktığı gün başka misafir aynı odaya girebilir.</li>
+            <li>Aynı odaya aynı gece iki kayıt açılamaz.</li>
+            <li>Cuma ve cumartesi geceleri %20 zamlı.</li>
+            <li>6 yaşından küçük çocuk ücretsiz, 6–12 yaş yarı ücret; fiyat kişi başı gecelik.</li>
+            <li>7 gece ve üstü konaklamaya %10 indirim.</li>
+            <li>Girişe 3 günden az kala iptal edenden bir gecelik ücret alınır.</li>
+            <li>Çıkış yapılan oda “kirli” olur; temizlenmeden yeni misafir yerleştirilemez.</li>
+            <li>Üç ayrı şifre: resepsiyon, kat görevlisi, patron — herkes yalnız kendi ekranını görür.</li>
+            <li>Tarihler 30.12.2026, para 1.250,00 ₺ biçiminde görünür.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kurulum" style="padding-top:24px">
+    <div class="wrap">
+      <div class="card" style="text-align:center;padding:36px 24px">
+        <div class="eyebrow">Kurulum</div>
+        <h2 style="margin-bottom:8px">Üç adımda kendi otelinizde</h2>
+        <p class="muted" style="max-width:60ch;margin:0 auto 18px">Node.js 20+ kurulu bir bilgisayarda <code>node server.js</code> çalıştırın, tarayıcıda <code>http://localhost:4310</code> açın ve kurulum sihirbazını izleyin. İsterseniz önce örnek otelle deneyin; sonra tek düğmeyle silersiniz.</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <a class="btn primary lg" href="/kurulum">Kurulum sihirbazı</a>
+          <a class="btn lg" href="/">Örnek tanıtım sitesi</a>
+        </div>
+        <p class="small muted" style="margin:16px 0 0">Ekran görüntülerindeki misafir adları, fiyatlar ve rakamlar örnek veridir. Bu sayfada uydurma yorum, uydurma kullanım sayısı ya da uydurma tasarruf iddiası yoktur.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <div><b>Konak</b> — küçük otel ve pansiyonlar için resepsiyon programı</div>
+      <div><a href="/">Tanıtım sitesi</a> · <a href="/panel">Personel girişi</a></div>
+    </div>
+  </footer>
+</body>
+</html>
